@@ -1,0 +1,13 @@
+{
+  "note_id": "n07_mdd_gad_history",
+  "setting": "outpatient",
+  "text": "HPI: Mood is improving on sertraline. Sleep is fair.\nSocial history: Former smoker, quit 10 years ago.\nFamily history: Colon cancer in father.\nAssessment: Major depressive disorder, recurrent, moderate. Generalized anxiety disorder.\nPlan: continue sertraline, follow up in 6 weeks.",
+  "gold_codes": [
+    "F33.1",
+    "F41.1",
+    "Z87.891",
+    "Z80.0"
+  ],
+  "gold_first": "F33.1",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

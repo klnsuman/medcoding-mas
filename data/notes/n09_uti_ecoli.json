@@ -1,0 +1,11 @@
+{
+  "note_id": "n09_uti_ecoli",
+  "setting": "outpatient",
+  "text": "HPI: 34-year-old with dysuria and urinary frequency for 2 days. No fever.\nUrinalysis: positive nitrites; urine culture grew E. coli.\nAssessment: Urinary tract infection due to E. coli.\nPlan: nitrofurantoin for 5 days.",
+  "gold_codes": [
+    "N39.0",
+    "B96.20"
+  ],
+  "gold_first": "N39.0",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

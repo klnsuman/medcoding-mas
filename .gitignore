@@ -1,0 +1,27 @@
+# Caches and build artifacts
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.pkl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+secrets*
+credentials*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

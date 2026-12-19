@@ -1,0 +1,13 @@
+{
+  "note_id": "n01_dm_ckd_htn",
+  "setting": "outpatient",
+  "text": "Chief complaint: Diabetes follow-up.\nHPI: 62-year-old with type 2 diabetes and hypertension here for routine follow-up. Denies chest pain.\nMedications: metformin 1000 mg twice daily, lisinopril 20 mg daily.\nAssessment:\n1. Type 2 diabetes with diabetic chronic kidney disease, CKD stage 3a.\n2. Hypertension.\nPlan: continue metformin, recheck A1c in 3 months.",
+  "gold_codes": [
+    "E11.22",
+    "I12.9",
+    "N18.31",
+    "Z79.84"
+  ],
+  "gold_first": "E11.22",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

@@ -1,0 +1,11 @@
+{
+  "note_id": "h01_copd_smoker",
+  "setting": "outpatient",
+  "text": "HPI: 66-year-old with worsening shortness of breath and wheezing for 4 days.\nSocial history: Current smoker, 1 pack of cigarettes per day.\nAssessment: COPD with acute exacerbation. Nicotine dependence, cigarettes.\nPlan: prednisone burst, increase inhaler use, smoking cessation counseling.",
+  "gold_codes": [
+    "J44.1",
+    "F17.210"
+  ],
+  "gold_first": "J44.1",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

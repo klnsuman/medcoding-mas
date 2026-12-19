@@ -1,0 +1,12 @@
+{
+  "note_id": "n08_ankle_t1dm",
+  "setting": "ed",
+  "text": "HPI: 28-year-old with type 1 diabetes on an insulin pump injured the left ankle today.\nExam: swelling over the lateral left ankle, able to bear weight. X-ray negative for fracture.\nAssessment: Sprain of left ankle, initial encounter. Type 1 diabetes without complications, on insulin pump.\nPlan: rest, ice, ankle brace.",
+  "gold_codes": [
+    "S93.402A",
+    "E10.9",
+    "Z96.41"
+  ],
+  "gold_first": "S93.402A",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

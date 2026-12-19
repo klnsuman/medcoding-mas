@@ -1,0 +1,11 @@
+{
+  "note_id": "n11_probable_pneumonia_inpt",
+  "setting": "inpatient",
+  "text": "Discharge summary.\nAdmitted for fever and productive cough.\nChest X-ray: left lower lobe opacity.\nHospital course: treated with IV ceftriaxone and azithromycin, improved.\nDischarge diagnoses: Probable community-acquired pneumonia. Hypertension.",
+  "gold_codes": [
+    "J18.9",
+    "I10"
+  ],
+  "gold_first": "J18.9",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

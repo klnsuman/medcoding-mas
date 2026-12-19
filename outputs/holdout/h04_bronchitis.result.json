@@ -1,0 +1,99 @@
+{
+  "note_id": "h04_bronchitis",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J20.9",
+      "description": "Acute bronchitis, unspecified",
+      "finding_ids": [
+        "F3"
+      ],
+      "path": [
+        "10",
+        "J20-J22",
+        "J20",
+        "J20.9"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.85,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J20.9"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R05.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J20.9 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "38-year-old with cough",
+      "start": 5,
+      "end": 27,
+      "concept": "38-year-old with cough",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "Denies fever",
+      "start": 61,
+      "end": 73,
+      "concept": "denies fever",
+      "assertion": "negated",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Acute bronchitis",
+      "start": 115,
+      "end": 131,
+      "concept": "acute bronchitis",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

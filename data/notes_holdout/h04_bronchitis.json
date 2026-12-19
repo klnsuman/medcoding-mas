@@ -1,0 +1,10 @@
+{
+  "note_id": "h04_bronchitis",
+  "setting": "ed",
+  "text": "HPI: 38-year-old with cough and chest congestion for 5 days. Denies fever.\nChest X-ray: no infiltrate.\nAssessment: Acute bronchitis.\nPlan: supportive care.",
+  "gold_codes": [
+    "J20.9"
+  ],
+  "gold_first": "J20.9",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

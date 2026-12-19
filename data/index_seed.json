@@ -1,0 +1,189 @@
+{
+  "_about": "A small hand-entered subset in the style of the public ICD-10-CM Alphabetic Index (main term + modifiers -> entry code). It is a demo stand-in for the full CDC index XML (icd10cm_index_YYYY.xml), which this sandbox could not download. Entry codes are starting points: the Tabular navigator still descends to a billable leaf. Verify against the official index before any real use.",
+  "entries": [
+    {
+      "term": "hypertension",
+      "code": "I10"
+    },
+    {
+      "term": "essential hypertension",
+      "code": "I10"
+    },
+    {
+      "term": "high blood pressure",
+      "code": "I10"
+    },
+    {
+      "term": "pneumonia",
+      "code": "J18.9"
+    },
+    {
+      "term": "community acquired pneumonia",
+      "code": "J18.9"
+    },
+    {
+      "term": "lobar pneumonia",
+      "code": "J18.1"
+    },
+    {
+      "term": "asthma",
+      "code": "J45.909"
+    },
+    {
+      "term": "asthma mild intermittent",
+      "code": "J45.2"
+    },
+    {
+      "term": "asthma moderate persistent",
+      "code": "J45.4"
+    },
+    {
+      "term": "appendicitis acute",
+      "code": "K35.8"
+    },
+    {
+      "term": "urinary tract infection",
+      "code": "N39.0"
+    },
+    {
+      "term": "migraine",
+      "code": "G43.9"
+    },
+    {
+      "term": "migraine without aura",
+      "code": "G43.0"
+    },
+    {
+      "term": "former smoker",
+      "code": "Z87.891"
+    },
+    {
+      "term": "history nicotine dependence",
+      "code": "Z87.891"
+    },
+    {
+      "term": "family history colon cancer",
+      "code": "Z80.0"
+    },
+    {
+      "term": "family history malignant neoplasm colon",
+      "code": "Z80.0"
+    },
+    {
+      "term": "insulin pump",
+      "code": "Z96.41"
+    },
+    {
+      "term": "metformin",
+      "code": "Z79.84"
+    },
+    {
+      "term": "oral hypoglycemic",
+      "code": "Z79.84"
+    },
+    {
+      "term": "insulin",
+      "code": "Z79.4"
+    },
+    {
+      "term": "fracture radius distal",
+      "code": "S52.50"
+    },
+    {
+      "term": "fracture lower end radius",
+      "code": "S52.50"
+    },
+    {
+      "term": "sprain ankle",
+      "code": "S93.40"
+    },
+    {
+      "term": "fall ladder",
+      "code": "W11"
+    },
+    {
+      "term": "heart failure",
+      "code": "I50.9"
+    },
+    {
+      "term": "congestive heart failure",
+      "code": "I50.9"
+    },
+    {
+      "term": "systolic heart failure",
+      "code": "I50.2"
+    },
+    {
+      "term": "diastolic heart failure",
+      "code": "I50.3"
+    },
+    {
+      "term": "depression",
+      "code": "F32.A"
+    },
+    {
+      "term": "major depressive disorder",
+      "code": "F32.9"
+    },
+    {
+      "term": "major depressive disorder recurrent",
+      "code": "F33"
+    },
+    {
+      "term": "generalized anxiety disorder",
+      "code": "F41.1"
+    },
+    {
+      "term": "chest pain",
+      "code": "R07.9"
+    },
+    {
+      "term": "fever",
+      "code": "R50.9"
+    },
+    {
+      "term": "cough",
+      "code": "R05.9"
+    },
+    {
+      "term": "nausea",
+      "code": "R11.0"
+    },
+    {
+      "term": "dysuria",
+      "code": "R30.0"
+    },
+    {
+      "term": "abdominal pain right lower quadrant",
+      "code": "R10.31"
+    },
+    {
+      "term": "type 2 diabetes mellitus",
+      "code": "E11"
+    },
+    {
+      "term": "type 1 diabetes mellitus",
+      "code": "E10"
+    },
+    {
+      "term": "diabetes mellitus",
+      "code": "E11"
+    },
+    {
+      "term": "chronic kidney disease",
+      "code": "N18"
+    },
+    {
+      "term": "escherichia coli",
+      "code": "B96.20"
+    },
+    {
+      "term": "head injury",
+      "code": "S09.90"
+    },
+    {
+      "term": "colon cancer",
+      "code": "C18.9"
+    }
+  ]
+}

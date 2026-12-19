@@ -1,0 +1,10 @@
+{
+  "note_id": "n10_migraine",
+  "setting": "ed",
+  "text": "HPI: 31-year-old with a typical migraine headache, no aura, for 12 hours. No fever, no neck stiffness.\nAssessment: Migraine without aura, not intractable, without status migrainosus.\nPlan: IV fluids and metoclopramide; discharged home.",
+  "gold_codes": [
+    "G43.009"
+  ],
+  "gold_first": "G43.009",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

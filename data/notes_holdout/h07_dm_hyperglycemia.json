@@ -1,0 +1,11 @@
+{
+  "note_id": "h07_dm_hyperglycemia",
+  "setting": "ed",
+  "text": "HPI: 55-year-old with type 2 diabetes on insulin, blood glucose 420 at home, polyuria. No ketones.\nAssessment: Type 2 diabetes with hyperglycemia. Long-term use of insulin.\nPlan: IV fluids, insulin adjustment, discharge with endocrinology follow-up.",
+  "gold_codes": [
+    "E11.65",
+    "Z79.4"
+  ],
+  "gold_first": "E11.65",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

@@ -1,0 +1,11 @@
+{
+  "note_id": "h05_sepsis_uti",
+  "setting": "inpatient",
+  "text": "Discharge summary.\nAdmitted with fever, hypotension and confusion.\nHospital course: blood cultures negative; urine culture without growth after antibiotics. Treated with IV fluids and ceftriaxone.\nDischarge diagnoses: Sepsis due to urinary tract infection, organism not identified.",
+  "gold_codes": [
+    "A41.9",
+    "N39.0"
+  ],
+  "gold_first": "A41.9",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

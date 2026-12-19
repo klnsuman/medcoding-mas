@@ -1,0 +1,11 @@
+{
+  "note_id": "h02_finger_laceration",
+  "setting": "ed",
+  "text": "HPI: 24-year-old cut the left index finger with a kitchen knife while cooking.\nExam: 2 cm laceration of the left index finger, no foreign body, nail intact.\nAssessment: Laceration of left index finger without foreign body, without damage to nail, initial encounter. Contact with kitchen knife.\nPlan: wound irrigated and closed with sutures.",
+  "gold_codes": [
+    "S61.211A",
+    "W26.0XXA"
+  ],
+  "gold_first": "S61.211A",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

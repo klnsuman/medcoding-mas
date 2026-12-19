@@ -1,0 +1,11 @@
+{
+  "note_id": "n03_radius_fracture",
+  "setting": "ed",
+  "text": "HPI: 70-year-old fell from a ladder while cleaning gutters at home. Complains of right wrist pain. No head injury, no loss of consciousness.\nImaging: fracture of the distal right radius, closed.\nAssessment: Closed fracture of distal right radius, initial encounter. Fall from ladder.\nPlan: splint, orthopedics follow-up in 1 week.",
+  "gold_codes": [
+    "S52.501A",
+    "W11.XXXA"
+  ],
+  "gold_first": "S52.501A",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

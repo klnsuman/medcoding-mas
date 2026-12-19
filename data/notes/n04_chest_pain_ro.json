@@ -1,0 +1,10 @@
+{
+  "note_id": "n04_chest_pain_ro",
+  "setting": "outpatient",
+  "text": "HPI: 50-year-old with intermittent chest pain for two weeks. No shortness of breath.\nEKG: normal sinus rhythm.\nAssessment: Chest pain, rule out angina.\nPlan: stress test.",
+  "gold_codes": [
+    "R07.9"
+  ],
+  "gold_first": "R07.9",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

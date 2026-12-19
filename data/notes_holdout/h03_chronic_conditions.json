@@ -1,0 +1,12 @@
+{
+  "note_id": "h03_chronic_conditions",
+  "setting": "outpatient",
+  "text": "HPI: Annual follow-up of chronic conditions. Feels well.\nAssessment:\n1. Hyperlipidemia.\n2. Hypothyroidism.\n3. Vitamin D deficiency.\nPlan: continue atorvastatin and levothyroxine, start vitamin D.",
+  "gold_codes": [
+    "E78.5",
+    "E03.9",
+    "E55.9"
+  ],
+  "gold_first": "E78.5",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

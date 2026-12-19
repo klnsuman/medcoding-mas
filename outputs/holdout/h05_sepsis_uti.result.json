@@ -1,0 +1,143 @@
+{
+  "note_id": "h05_sepsis_uti",
+  "setting": "inpatient",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "N39.0",
+      "description": "Urinary tract infection, site not specified",
+      "finding_ids": [
+        "F3"
+      ],
+      "path": [
+        "14",
+        "N30-N39",
+        "N39",
+        "N39.0"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "I95.9",
+      "description": "Hypotension, unspecified",
+      "finding_ids": [
+        "F2"
+      ],
+      "path": [
+        "9",
+        "I95-I99",
+        "I95",
+        "I95.9"
+      ],
+      "decisiveness": 0.48,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.74,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "confidence 0.74"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "R50.9",
+      "description": "Fever, unspecified",
+      "finding_ids": [
+        "F1"
+      ],
+      "path": [
+        "18",
+        "R50-R69",
+        "R50",
+        "R50.9"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.9,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['I95.9', 'N39.0']; confirm it is not integral"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "N39.0"
+  ],
+  "review_codes": [
+    "I95.9",
+    "R50.9"
+  ],
+  "rejected": [],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "Admitted with fever",
+      "start": 19,
+      "end": 38,
+      "concept": "with fever",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "hypotension",
+      "start": 40,
+      "end": 51,
+      "concept": "hypotension",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Sepsis due to urinary tract infection",
+      "start": 218,
+      "end": 255,
+      "concept": "sepsis due to urinary tract infection",
+      "assertion": "present",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "I95.9",
+      "R50.9"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

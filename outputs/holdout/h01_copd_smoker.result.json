@@ -1,0 +1,146 @@
+{
+  "note_id": "h01_copd_smoker",
+  "setting": "outpatient",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J44.1",
+      "description": "Chronic obstructive pulmonary disease with (acute) exacerbation",
+      "finding_ids": [
+        "F2"
+      ],
+      "path": [
+        "10",
+        "J40-J4A",
+        "J44",
+        "J44.1"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "F17.200",
+      "description": "Nicotine dependence, unspecified, uncomplicated",
+      "finding_ids": [
+        "F3"
+      ],
+      "path": [
+        "5",
+        "F10-F19",
+        "F17",
+        "F17.2",
+        "F17.20",
+        "F17.200"
+      ],
+      "decisiveness": 0.988,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.994,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "R06.2",
+      "description": "Wheezing",
+      "finding_ids": [
+        "F1"
+      ],
+      "path": [
+        "18",
+        "R00-R09",
+        "R06",
+        "R06.2"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.9,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J44.1', 'F17.200']; confirm it is not integral"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J44.1",
+    "F17.200"
+  ],
+  "review_codes": [
+    "R06.2"
+  ],
+  "rejected": [],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "wheezing for 4 days",
+      "start": 56,
+      "end": 75,
+      "concept": "wheezing for 4",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "COPD with acute exacerbation",
+      "start": 151,
+      "end": 179,
+      "concept": "copd with acute exacerbation",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute",
+        "exacerbation"
+      ],
+      "in_assessment": true
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Nicotine dependence",
+      "start": 181,
+      "end": 200,
+      "concept": "nicotine dependence",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "R06.2"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

@@ -1,0 +1,12 @@
+{
+  "note_id": "h06_gerd_obesity",
+  "setting": "outpatient",
+  "text": "HPI: Heartburn after meals, improved with omeprazole.\nAssessment: Gastroesophageal reflux disease without esophagitis. Obesity, BMI 32.\nPlan: continue omeprazole, diet and exercise counseling.",
+  "gold_codes": [
+    "K21.9",
+    "E66.9",
+    "Z68.32"
+  ],
+  "gold_first": "K21.9",
+  "source": "synthetic held-out note, written after the offline heuristics were frozen; not used for tuning"
+}

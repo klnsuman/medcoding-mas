@@ -1,0 +1,7 @@
+{"t": 0.014, "note_id": "n04_chest_pain_ro", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 2}
+{"t": 0.014, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "plan", "n_findings": 2, "n_workers": 2, "effort": "small"}
+{"t": 0.033, "note_id": "n04_chest_pain_ro", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "50-year-old with intermittent chest pain for two intermittent", "mode": "offline-heuristic", "top": [["R07.9", 0.618], ["R07.89", 0.248], ["R52", 0.133], ["R07.1", 0.055], ["R07.82", -0.036]], "chosen": "R07.9"}
+{"t": 0.034, "note_id": "n04_chest_pain_ro", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F2", "query": "chest pain", "mode": "offline-heuristic", "top": [["R07.9", 1.37], ["R07.89", 1.0], ["R07.1", 0.807], ["R07.82", 0.716], ["R07.0", 0.716]], "chosen": "R07.9"}
+{"t": 0.035, "note_id": "n04_chest_pain_ro", "agent": "guideline_engine", "action": "check", "issues": []}
+{"t": 0.035, "note_id": "n04_chest_pain_ro", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"R07.9": ["accepted", 0.85]}, "repairs": []}
+{"t": 0.036, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["R07.9"], "review": []}

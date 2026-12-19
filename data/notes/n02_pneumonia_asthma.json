@@ -1,0 +1,11 @@
+{
+  "note_id": "n02_pneumonia_asthma",
+  "setting": "ed",
+  "text": "HPI: 45-year-old presents with fever and productive cough for 3 days. Denies chest pain.\nPMH: Asthma, mild intermittent, stable.\nExam: crackles at the right base.\nChest X-ray: right lower lobe infiltrate.\nAssessment: Community-acquired pneumonia, right lower lobe. Mild intermittent asthma, uncomplicated.\nPlan: oral antibiotics, discharge home.",
+  "gold_codes": [
+    "J18.9",
+    "J45.20"
+  ],
+  "gold_first": "J18.9",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

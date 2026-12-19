@@ -1,0 +1,12 @@
+{
+  "note_id": "n05_hf_htn_ckd",
+  "setting": "inpatient",
+  "text": "Discharge summary.\nAdmitted with shortness of breath and leg swelling.\nHospital course: diuresed with IV furosemide, weight down 4 kg.\nDischarge diagnoses:\n1. Acute on chronic systolic congestive heart failure.\n2. Hypertension.\n3. Chronic kidney disease stage 4.",
+  "gold_codes": [
+    "I13.0",
+    "I50.23",
+    "N18.4"
+  ],
+  "gold_first": "I13.0",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

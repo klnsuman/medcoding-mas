@@ -1,0 +1,170 @@
+{
+  "note_id": "n05_hf_htn_ckd",
+  "setting": "inpatient",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "I13.0",
+      "description": "Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",
+      "finding_ids": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "path": [
+        "I13.0"
+      ],
+      "decisiveness": 0.827,
+      "used_default": false,
+      "source": "guideline_rule",
+      "rule_ids": [
+        "HTN_HEART_CKD"
+      ],
+      "confidence": 0.913,
+      "status": "accepted",
+      "reasons": [
+        "combined from I10, N18.4, I50.23"
+      ],
+      "anchor_ids": [
+        "F3"
+      ]
+    },
+    {
+      "code": "I50.23",
+      "description": "Acute on chronic systolic (congestive) heart failure",
+      "finding_ids": [
+        "F2"
+      ],
+      "path": [
+        "9",
+        "I30-I5A",
+        "I50",
+        "I50.2",
+        "I50.23"
+      ],
+      "decisiveness": 0.827,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.913,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "N18.4",
+      "description": "Chronic kidney disease, stage 4 (severe)",
+      "finding_ids": [
+        "F4"
+      ],
+      "path": [
+        "14",
+        "N17-N19",
+        "N18",
+        "N18.4"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "I13.0",
+    "I50.23",
+    "N18.4"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R06.02",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of I50.23, I13.0 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "Admitted with shortness of breath",
+      "start": 19,
+      "end": 52,
+      "concept": "with shortness of breath",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "Acute on chronic systolic congestive heart failure",
+      "start": 159,
+      "end": 209,
+      "concept": "acute on chronic systolic congestive heart failure",
+      "assertion": "present",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute on chronic",
+        "acute",
+        "chronic",
+        "systolic"
+      ],
+      "in_assessment": true
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Hypertension",
+      "start": 214,
+      "end": 226,
+      "concept": "hypertension",
+      "assertion": "present",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Chronic kidney disease stage 4",
+      "start": 231,
+      "end": 261,
+      "concept": "chronic kidney disease stage 4",
+      "assertion": "present",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "chronic",
+        "stage 4"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

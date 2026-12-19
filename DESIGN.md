@@ -1,0 +1,171 @@
+# Design: a smarter multi-agent ICD-10-CM coder
+
+## 1. Starting point and what goes wrong with it
+
+A common LLM coding design is the **Actor–Critic–Arbiter debate**: an Actor proposes codes from classifier
+candidates, a Critic challenges them using guideline retrieval and sends reasons back, they loop for a few rounds,
+and an Arbiter settles disagreements with "when in doubt, exclude". It works, but it has six structural weaknesses:
+
+| Weakness | Why it hurts |
+|---|---|
+| Codes are free text from the model | Invalid, header (non-billable) or invented codes have to be caught after the fact |
+| Evidence is a rationale, not a pointer | An auditor cannot click from a code to the exact words that justify it; hallucinated support looks the same as real support |
+| Guideline rules are enforced by an LLM reading retrieved text | Deterministic rules (Excludes1, combination codes, uncertain dx in outpatient) are applied non-deterministically |
+| Debate rounds re-argue the whole chart | Cost grows with rounds × codes, even when only one code is in doubt; Actor and Critic share the same blind spots |
+| "When in doubt, exclude" | Recall is lost silently; a code nobody is sure about disappears instead of reaching a coder |
+| One confidence for everything | No calibrated per-code score, so there is no principled auto-finalize gate |
+
+## 2. The design in one picture
+
+```mermaid
+flowchart LR
+  N[Note] --> X[Evidence Extractor<br/>grounded spans + assertion]
+  X --> S[Supervisor<br/>assertion policy, fan-out, budget]
+  S -->|one worker per finding, parallel| V[Hierarchy Navigator<br/>Index -> Tabular, closed world]
+  V --> G[Guideline Engine<br/>combine + check, deterministic]
+  G --> C[Evidence Critic<br/>only unsettled codes, one batched call]
+  C --> A[Arbiter<br/>confidence + accept / repair / review / reject]
+  A -->|repair: typed hint, max 2 rounds| V
+  A --> F[Finalize<br/>sequence + chart route + audit]
+```
+
+## 3. Agents and why each one makes the system smarter
+
+| Agent | LLM? | Does | Smarter because |
+|---|---|---|---|
+| **Evidence Extractor** | yes (effort medium) | Lists every codeable statement with a *verbatim* quote, a normalised concept, assertion (present / negated / uncertain / historical / family), laterality, episode of care | Every quote is **grounded** to a character span; quotes that are not in the note are dropped (hallucination guard). A rule-based NegEx pass gives a second opinion on assertion; disagreement lowers confidence |
+| **Supervisor** | no | Applies assertion policy before any spend (negated: skip; uncertain in outpatient/ED: skip, OGCR IV.H), fans out one Navigator per finding in parallel, holds the per-chart budget | Orchestrator–worker pattern: parallel, isolated contexts per finding; effort scales with the chart, not with a fixed number of rounds |
+| **Hierarchy Navigator** | yes (effort low) | Alphabetic Index entry point + BM25 over the tabular list, then picks a billable leaf. Small subtrees (≤40 leaves) in one flat call; big ones category → child → leaf | **Closed world**: the model can only choose codes that exist, so invalid or header codes are impossible by construction. Defaults to the "unspecified" child when the note lacks detail, and flags it |
+| **Guideline Engine** | no | Combination conventions (HTN+CKD→I12, HTN+HF→I11, HTN+HF+CKD→I13, DM+CKD→E1x.22, no Z79.4 with type 1, drop unspecified siblings) and checks (billable, grounded, negated, family vs patient, history vs current, uncertain by setting, laterality, 7th character, integral symptoms, Excludes1 pairs, redundant parents, "use additional code" hints), each with a rule id and OGCR citation; first-listed sequencing using the tabular "code first" / "use additional" notes | Rules that are deterministic are run as code: same input, same answer, testable, cheap. Tabular instructional notes are **parsed from the code set itself**, so they update when the code set updates |
+| **Evidence Critic** | yes (effort high) | One batched call reviewing only codes with warnings or low confidence: support / reject / more_specific + hint | Targeted review instead of N debate rounds over the whole chart; the critic sees the *specific concern* and the *exact evidence clause* |
+| **Arbiter** | no | Per-code confidence; accept, repair (typed hint back to the Navigator), review (human queue) or reject (rule + citation); chart-level auto-finalize gate | **"When in doubt, route"**: uncertain codes go to a coder instead of vanishing, so recall is kept while auto-finalized charts stay precise |
+
+The audit trail records every step: finding spans, navigator candidates and choice, rules fired, critic verdicts,
+arbiter decisions per round, token use. See `outputs/dev/n07_mdd_gad_history.audit.jsonl` for a repair in action:
+"Colon cancer in father" first lands on C18.9, the engine blocks it (family history must be Z80–Z84), the Arbiter
+sends it back with the hint "family history of", and it lands on Z80.0.
+
+## 4. Seven design choices, with the reasoning
+
+1. **Ground, don't justify.** A code is only as good as the span behind it. Spans make audit trivial, make
+   hallucinated evidence detectable, and give you a training signal later (span-level supervision).
+2. **Navigate the hierarchy like a coder.** Index → Tabular → leaf mirrors how certified coders work and matches
+   recent research (tree search over ICD in Boyle et al.; Analyze-Locate-Assign-Verify in "Code Like Humans").
+   Closed-world choices remove a whole error class.
+3. **Rules as code, LLM for judgment.** Excludes1, combination categories and setting-specific uncertain-diagnosis
+   rules are not matters of opinion. Running them deterministically before any critic halves what the LLM has to
+   judge and makes regressions testable on every guideline update (each October).
+4. **Targeted critique, typed repair.** The critic gets one concern per code; a failed check returns a typed fix
+   (`renavigate` with a hint and an excluded code, or `drop` with a citation), not prose to re-argue.
+5. **Route, don't exclude.** The Arbiter's thresholds are set from a calibration curve so that auto-accepted codes
+   meet a precision target; everything else goes to review. Chart-level auto-finalize = every code accepted.
+6. **Spend in proportion to ambiguity.** Negated and outpatient-uncertain findings cost nothing; flat subtrees cost
+   one small call; only deep, ambiguous subtrees cost a descent; only unsettled codes reach the high-effort critic;
+   a per-chart budget caps the worst case and routes the chart to review when hit.
+7. **Pluggable model, same graph.** Claude or Azure OpenAI behind one `complete_json` interface; the same node
+   functions run in plain Python or as a LangGraph `StateGraph`, and the two engines are tested to agree.
+
+## 5. Cost model (per chart, LLM mode)
+
+`calls ≈ 1 (extract) + Σ findings × (1 flat | 2–4 level-wise) + ≤1 (critic) + repairs`
+
+For a typical ED chart with 5 codeable findings: about 1 + 5×1.3 + 1 ≈ 8–9 calls, most of them short, low-effort
+navigator calls with a static system prompt that caches well. A debate design with 5 rounds over the whole chart
+spends 10+ long calls whether or not anything is in doubt.
+
+Further levers (not built): a cheaper model for Navigator workers (for example Claude Haiku or Sonnet, if quality
+holds on the eval); a **hybrid** short-circuit where an exact Index hit with a decisive margin skips the LLM; and
+the cascade below.
+
+**Where an upstream classifier fits.** A trained multi-label model (for example a Mamba/attention classifier)
+plugs in as a prior: its top-k codes become extra Navigator candidates, codes where the classifier is confident
+*and* the evidence is grounded can be accepted without a navigator call, and only disagreements and
+low-confidence codes go to the agents. That turns the agent layer into an exception handler, which is where
+the cost savings come from.
+
+## 6. Tradeoffs
+
+| Choice | Gain | Cost / risk |
+|---|---|---|
+| Closed-world navigation | No invalid codes; small prompts | Retrieval recall caps accuracy: if the right leaf is not a candidate, the model cannot choose it. Mitigate with the full Index, inclusion terms, classifier priors |
+| Deterministic rules | Reproducible, testable, cheap | Rule coverage is finite; rules need maintenance each FY; edge cases (Excludes1 exceptions for unrelated conditions) need a review path, which is why some checks warn rather than block |
+| Grounding with exact spans | Audit, hallucination guard | Long-range evidence (diagnosis stated once, qualifier stated elsewhere) needs multi-span findings; the schema supports lists of finding ids but the extractor prompt must ask for it |
+| Route instead of exclude | Recall preserved | Review load is a cost; it must be measured and tuned against the precision target |
+| Per-finding parallel workers | Latency, isolation | Cross-finding reasoning (combination codes) has to happen after fan-in, hence the guideline engine and critic stage |
+| Two engines (python / LangGraph) | Portability, easy testing | Two code paths to keep in sync; mitigated by sharing node functions and a parity test |
+
+## 7. Evaluation plan
+
+**Data.** Public: MIMIC-IV ICD-10 codes (credentialed PhysioNet access) for code-level metrics; MDACE
+(evidence spans on MIMIC notes) to score grounding; synthetic notes for rule regression tests. Private data only
+inside the employer's own environment.
+
+**Metrics.**
+- Code level: micro and macro F1, rare-code F1 (codes seen < N times), exact chart match.
+- Operations: auto-finalize rate at a fixed precision target (for example ≥95% exact charts), review load
+  (codes and charts per 100), first-listed accuracy, cost and latency per chart.
+- Evidence: span precision/recall against MDACE; share of codes with ≥1 grounded span (should be 100%).
+- Calibration: reliability curve and ECE of the Arbiter's confidence; fit isotonic regression on a dev split, then
+  set `accept_threshold` from the curve; consider conformal prediction for the chart-level gate.
+
+**Ablations.** Remove one piece at a time: no grounding, no closed world (free-text codes), no guideline engine
+(LLM critic only), debate rounds instead of targeted critic, exclude instead of route. Report F1, review load and
+cost for each, so every agent earns its place.
+
+**Process.** Freeze heuristics and prompts before scoring a held-out split (this repo's own dev vs held-out gap
+shows why); add every production miss as a regression note; rerun rule tests on each guideline release.
+
+## 8. Results so far (offline heuristic mode, no LLM)
+
+| Set | P / R / F1 (auto-accepted) | Recall incl. review | Auto-finalized (exact) |
+|---|---|---|---|
+| Dev, 11 synthetic notes, tuned on | 1.00 / 0.92 / 0.96 | 1.00 | 9/11 (9) |
+| Held-out, 7 synthetic notes | 0.70 / 0.47 / 0.56 | 0.67 | 2/7 (1) |
+
+These numbers validate the plumbing (grounding, rules, repair, routing, sequencing, audit), not accuracy. The
+held-out errors fall into four groups, all on the heuristic side:
+- missed concepts with no stand-in Index entry: sepsis (A41.9), GERD (K21.9), contact with knife (W26.0XXA);
+- lost specificity: "cigarettes" dropped, so F17.200 instead of F17.210; "BMI 32" read as Z68.45;
+- care-plan phrases coded as conditions: "exercise counseling" (Z71.82), "insulin adjustment" (Z46.81);
+- correct codes held in review because the margin was thin (E03.9, E78.5, S61.211A), which costs review time
+  but not accuracy.
+Each group is a job for the LLM extractor and navigator plus the full Index, which is the next thing to measure.
+
+## 9. What an interviewer will push on
+
+1. **"Why not one big prompt with the whole note?"** One prompt mixes extraction, search over ~74K billable codes
+   and rule application; it cannot see the code list, so it invents or truncates codes. Splitting by job gives each
+   step a small, checkable contract and lets you put deterministic code where the task is deterministic.
+2. **"Isn't multi-agent just more cost?"** Only if agents debate. Here agents are workers with narrow inputs; cost
+   scales with findings and ambiguity, and the budget makes the worst case explicit. Measure cost per *completed*
+   chart, including the human review you avoided.
+3. **"How do you know confidence means anything?"** It does not until calibrated. The plan is isotonic calibration
+   on held-out data and choosing the threshold for a precision target, then monitoring drift.
+4. **"What if retrieval misses the right code?"** That is the main ceiling of closed-world designs. Mitigations:
+   full Index plus inclusion terms, classifier top-k as candidates, the critic's `more_specific` hint triggering a
+   re-search, and logging "no candidate fit" as a review reason.
+5. **"How do you handle guideline updates?"** Tabular notes are parsed from the code-set package each FY; rules
+   live in one module with ids and citations; the regression suite reruns on update.
+6. **"Why not let the LLM apply Excludes1?"** Because it is a lookup. The LLM is used where judgment is needed:
+   is this symptom integral, is this detail documented, which child fits the evidence.
+7. **"How do you prevent prompt injection from note text?"** Notes are data in the user turn, outputs are JSON
+   validated against closed lists, codes must exist and be grounded, and no agent has tools that act outside
+   the pipeline.
+8. **"Where does a human fit?"** The review queue gets the code, the evidence span, the concern and the rule
+   citation, so a coder decides in seconds; their decisions become labelled data for calibration and prompts.
+9. **"How would you scale to millions of charts?"** Batch APIs for non-urgent work, prompt caching of static
+   system prompts, a cheaper model for navigator workers if the eval holds, and the classifier cascade so most
+   codes never reach an agent.
+10. **"What did the held-out set teach you?"** Heuristics overfit fast; the dev/held-out split is what keeps the
+    reported numbers honest.
+
+## 10. References (public)
+
+- Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (orchestrator–worker, parallel subagents, effort scaling)
+- LangChain, [langgraph-supervisor](https://github.com/langchain-ai/langgraph-supervisor-py)
+- [Code Like Humans: A Multi-Agent Solution for Medical Coding](https://arxiv.org/abs/2509.05378) (evidence extractor → index navigator → tabular validator → code reconciler; evaluated on MDACE)
+- [Exploring LLM Multi-Agents for ICD Coding](https://arxiv.org/abs/2406.15363) (MAC: patient, physician, coder, reviewer, adjuster agents)
+- [Automated clinical coding using off-the-shelf large language models](https://arxiv.org/abs/2310.06552) (tree search over the ICD hierarchy)
+- [Large language models are good medical coders, if provided with tools](https://arxiv.org/abs/2407.12849) (Retrieve-Rank)
+- [Hybrid-Code v2: neuro-symbolic verification for ICD-10 coding](https://arxiv.org/abs/2512.23743)
+- CDC/NCHS ICD-10-CM files and the ICD-10-CM Official Guidelines for Coding and Reporting (public domain)

@@ -1,0 +1,10 @@
+{
+  "note_id": "n06_appendicitis",
+  "setting": "ed",
+  "text": "HPI: 19-year-old with right lower quadrant pain, nausea and fever since this morning.\nCT abdomen: findings consistent with acute appendicitis.\nAssessment: Acute appendicitis.\nPlan: surgical consult, admit for appendectomy.",
+  "gold_codes": [
+    "K35.80"
+  ],
+  "gold_first": "K35.80",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

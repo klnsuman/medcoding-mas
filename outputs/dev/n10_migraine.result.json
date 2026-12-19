@@ -1,0 +1,137 @@
+{
+  "note_id": "n10_migraine",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "G43.009",
+      "description": "Migraine without aura, not intractable, without status migrainosus",
+      "finding_ids": [
+        "F3",
+        "F5"
+      ],
+      "path": [
+        "6",
+        "G40-G47",
+        "G43",
+        "G43.0",
+        "G43.00",
+        "G43.009"
+      ],
+      "decisiveness": 0.793,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.897,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "G43.009"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R51.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of G43.009 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "31-year-old with a typical migraine headache",
+      "start": 5,
+      "end": 49,
+      "concept": "31-year-old with a typical migraine headache",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "No fever",
+      "start": 74,
+      "end": 82,
+      "concept": "no fever",
+      "assertion": "negated",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Migraine without aura",
+      "start": 115,
+      "end": 136,
+      "concept": "migraine without aura",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable",
+        "without aura",
+        "without status migrainosus"
+      ],
+      "in_assessment": true
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "not intractable",
+      "start": 138,
+      "end": 153,
+      "concept": "not intractable",
+      "assertion": "negated",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable",
+        "without status migrainosus"
+      ],
+      "in_assessment": true
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "without status migrainosus",
+      "start": 155,
+      "end": 181,
+      "concept": "without status migrainosus",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "without status migrainosus"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

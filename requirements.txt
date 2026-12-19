@@ -1,0 +1,7 @@
+# Core (required): public ICD-10-CM tabular data (CDC/NCHS, public domain) packaged for Python
+simple_icd_10_cm>=1.5
+# Optional: orchestration as a LangGraph StateGraph (python engine works without it)
+langgraph>=0.2
+# Optional LLM providers (pick one; offline mock mode needs neither)
+anthropic>=0.70
+openai>=1.40
