@@ -1,0 +1,239 @@
+{
+  "note_id": "h07_dm_hyperglycemia",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "E11.65",
+      "description": "Type 2 diabetes mellitus with hyperglycemia",
+      "finding_ids": [
+        "F5"
+      ],
+      "path": [
+        "4",
+        "E08-E13",
+        "E11",
+        "E11.6",
+        "E11.65"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "Z79.4",
+      "description": "Long term (current) use of insulin",
+      "finding_ids": [
+        "F2",
+        "F6"
+      ],
+      "path": [
+        "21",
+        "Z77-Z99",
+        "Z79",
+        "Z79.4"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "Z46.81",
+      "description": "Encounter for fitting and adjustment of insulin pump",
+      "finding_ids": [
+        "F7"
+      ],
+      "path": [
+        "21",
+        "Z40-Z53",
+        "Z46",
+        "Z46.8",
+        "Z46.81"
+      ],
+      "decisiveness": 0.999,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "E11.65",
+    "Z79.4",
+    "Z46.81"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R73.09",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "Excludes1 with E11.65 (OGCR I.A.12.a; tabular note at R73.0)"
+      ]
+    },
+    {
+      "code": "R35.89",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of E11.65 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "55-year-old with type 2 diabetes on insulin",
+      "start": 5,
+      "end": 48,
+      "concept": "type 2 diabetes mellitus",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "55-year-old with type 2 diabetes on insulin",
+      "start": 5,
+      "end": 48,
+      "concept": "insulin",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "blood glucose 420 at home",
+      "start": 50,
+      "end": 75,
+      "concept": "blood glucose at",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "polyuria",
+      "start": 77,
+      "end": 85,
+      "concept": "polyuria",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Type 2 diabetes with hyperglycemia",
+      "start": 111,
+      "end": 145,
+      "concept": "type 2 diabetes with hyperglycemia",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "with hyperglycemia"
+      ],
+      "in_assessment": true
+    },
+    "F6": {
+      "fid": "F6",
+      "quote": "Long-term use of insulin",
+      "start": 147,
+      "end": 171,
+      "concept": "long-term use of insulin",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    },
+    "F7": {
+      "fid": "F7",
+      "quote": "insulin adjustment",
+      "start": 190,
+      "end": 208,
+      "concept": "insulin adjustment",
+      "assertion": "present",
+      "section": "plan",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [
+    "F1"
+  ],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "E11.22",
+        0.434
+      ],
+      [
+        "I12.9",
+        0.434
+      ],
+      [
+        "N18.31",
+        0.434
+      ],
+      [
+        "Z79.84",
+        0.434
+      ],
+      [
+        "E10.9",
+        0.384
+      ]
+    ],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 11,
+    "model_calls": 11
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

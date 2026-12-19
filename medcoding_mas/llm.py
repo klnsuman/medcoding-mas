@@ -23,12 +23,14 @@ class Usage:
     output_tokens: int = 0
     calls: int = 0
     seconds: float = 0.0
+    offline_equiv_calls: int = 0   # offline mode: model calls the LLM path would have made on the same branch
 
     def add(self, other: "Usage"):
         self.input_tokens += other.input_tokens
         self.output_tokens += other.output_tokens
         self.calls += other.calls
         self.seconds += other.seconds
+        self.offline_equiv_calls += other.offline_equiv_calls
 
 
 class BudgetExceeded(RuntimeError):
@@ -51,6 +53,14 @@ class Budget:
     def charge(self, u: Usage):
         with self._lock:
             self.used.add(u)
+
+    def count_offline(self, n: int):
+        """Offline heuristics make no model calls; record how many the LLM path would have made."""
+        with self._lock:
+            self.used.offline_equiv_calls += n
+
+    def model_calls(self) -> int:
+        return self.used.calls or self.used.offline_equiv_calls
 
 
 def parse_json(text: str) -> dict:

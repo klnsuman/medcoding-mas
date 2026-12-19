@@ -1,0 +1,189 @@
+{
+  "note_id": "n03_radius_fracture",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "S52.501A",
+      "description": "Unspecified fracture of the lower end of right radius, initial encounter for closed fracture",
+      "finding_ids": [
+        "F3",
+        "F4"
+      ],
+      "path": [
+        "19",
+        "S50-S59",
+        "S52",
+        "S52.5",
+        "S52.50",
+        "S52.501",
+        "S52.501A"
+      ],
+      "decisiveness": 0.96,
+      "used_default": true,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 0.83,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.96, evidence score 0.68, no navigator call"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "W11.XXXA",
+      "description": "Fall on and from ladder, initial encounter",
+      "finding_ids": [
+        "F5"
+      ],
+      "path": [
+        "20",
+        "W00-W19",
+        "W11",
+        "W11.XXXA"
+      ],
+      "decisiveness": 0.963,
+      "used_default": false,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 0.982,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.963, evidence score 0.84, no navigator call"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "S52.501A",
+    "W11.XXXA"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "M25.531",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of S52.501A (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "right wrist pain",
+      "start": 81,
+      "end": 97,
+      "concept": "right wrist pain",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": "right",
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "No head injury",
+      "start": 99,
+      "end": 113,
+      "concept": "no head injury",
+      "assertion": "negated",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": "initial",
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "fracture of the distal right radius",
+      "start": 150,
+      "end": 185,
+      "concept": "fracture of the distal right radius closed",
+      "assertion": "present",
+      "section": "imaging",
+      "laterality": "right",
+      "encounter": "initial",
+      "attributes": [
+        "closed",
+        "closed"
+      ],
+      "in_assessment": false
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Closed fracture of distal right radius",
+      "start": 207,
+      "end": 245,
+      "concept": "closed fracture of distal right radius initial encounter",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": "right",
+      "encounter": "initial",
+      "attributes": [
+        "closed",
+        "initial encounter"
+      ],
+      "in_assessment": true
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Fall from ladder",
+      "start": 266,
+      "end": 282,
+      "concept": "fall from ladder",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": "initial",
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "W11.XXXA",
+        0.963
+      ],
+      [
+        "S52.501A",
+        0.96
+      ],
+      [
+        "W26.0XXA",
+        0.954
+      ],
+      [
+        "S52.036S",
+        0.907
+      ]
+    ],
+    "accepted_without_navigator": [
+      "S52.501A",
+      "W11.XXXA"
+    ],
+    "unsupported": [
+      "W26.0XXA",
+      "S52.036S"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 5,
+    "model_calls": 5
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

@@ -1,0 +1,140 @@
+{
+  "note_id": "h02_finger_laceration",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "S61.211A",
+      "description": "Laceration without foreign body of left index finger without damage to nail, initial encounter",
+      "finding_ids": [
+        "F1"
+      ],
+      "path": [
+        "19",
+        "S60-S69",
+        "S61",
+        "S61.2",
+        "S61.21",
+        "S61.211",
+        "S61.211A"
+      ],
+      "decisiveness": 0.4,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.7,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "confidence 0.7"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "S60.00XA",
+      "description": "Contusion of unspecified finger without damage to nail, initial encounter",
+      "finding_ids": [
+        "F2"
+      ],
+      "path": [
+        "19",
+        "S60-S69",
+        "S60",
+        "S60.0",
+        "S60.00",
+        "S60.00XA"
+      ],
+      "decisiveness": 0.454,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.577,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "confidence 0.577"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [],
+  "review_codes": [
+    "S61.211A",
+    "S60.00XA"
+  ],
+  "rejected": [],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "Laceration of left index finger without foreign body",
+      "start": 169,
+      "end": 221,
+      "concept": "laceration of left index finger without foreign body",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": "left",
+      "encounter": "initial",
+      "attributes": [],
+      "in_assessment": true
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "without damage to nail",
+      "start": 223,
+      "end": 245,
+      "concept": "without damage to nail initial encounter",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": "initial",
+      "attributes": [
+        "initial encounter"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "S61.211A",
+      "S60.00XA"
+    ]
+  },
+  "prior": {
+    "top": [
+      [
+        "E10.9",
+        0.44
+      ],
+      [
+        "S93.402A",
+        0.44
+      ],
+      [
+        "Z96.41",
+        0.44
+      ],
+      [
+        "G43.009",
+        0.281
+      ],
+      [
+        "S52.501A",
+        0.278
+      ]
+    ],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 4,
+    "model_calls": 4
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

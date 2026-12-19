@@ -1,0 +1,141 @@
+{
+  "note_id": "n06_appendicitis",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "K35.80",
+      "description": "Unspecified acute appendicitis",
+      "finding_ids": [
+        "F3",
+        "F4"
+      ],
+      "path": [
+        "11",
+        "K35-K38",
+        "K35",
+        "K35.8",
+        "K35.80"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.85,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "K35.80"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R11.0",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of K35.80 (OGCR I.B.5)"
+      ]
+    },
+    {
+      "code": "R50.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of K35.80 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "nausea",
+      "start": 49,
+      "end": 55,
+      "concept": "nausea",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "fever since this morning",
+      "start": 60,
+      "end": 84,
+      "concept": "fever since this morning",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "findings consistent with acute appendicitis",
+      "start": 98,
+      "end": 141,
+      "concept": "findings consistent with acute appendicitis",
+      "assertion": "present",
+      "section": "ct abdomen",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute"
+      ],
+      "in_assessment": false
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Acute appendicitis",
+      "start": 155,
+      "end": 173,
+      "concept": "acute appendicitis",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "Z68.32",
+        0.949
+      ],
+      [
+        "K35.80",
+        0.529
+      ]
+    ],
+    "accepted_without_navigator": [],
+    "unsupported": [
+      "Z68.32"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 6,
+    "model_calls": 6
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

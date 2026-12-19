@@ -1,0 +1,10 @@
+{"t": 0.02, "note_id": "h04_bronchitis", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 3}
+{"t": 0.02, "note_id": "h04_bronchitis", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["J20.9", 0.948]], "dropped": []}
+{"t": 0.02, "note_id": "h04_bronchitis", "agent": "supervisor", "action": "skip", "finding": "F2", "quote": "Denies fever", "why": "negated"}
+{"t": 0.025, "note_id": "h04_bronchitis", "agent": "supervisor", "action": "cascade_accept", "finding": "F3", "quote": "Acute bronchitis", "code": "J20.9", "prob": 0.948, "evidence": 1.0}
+{"t": 0.025, "note_id": "h04_bronchitis", "agent": "supervisor", "action": "cascade", "accepted": ["J20.9"], "to_agents": 1, "prior_candidates": ["J20.9"]}
+{"t": 0.025, "note_id": "h04_bronchitis", "agent": "supervisor", "action": "plan", "n_findings": 3, "n_workers": 1, "effort": "small"}
+{"t": 0.033, "note_id": "h04_bronchitis", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "38-year-old with cough", "mode": "offline-heuristic", "top": [["R05.9", 0.593], ["R05.8", 0.223], ["R05.3", 0.059], ["R05.1", 0.045], ["R05.2", -0.008]], "chosen": "R05.9", "prior_candidates": [], "llm_equiv_calls": 2}
+{"t": 0.034, "note_id": "h04_bronchitis", "agent": "guideline_engine", "action": "check", "issues": [{"code": "R05.9", "rule_id": "SYMPTOM_INTEGRAL", "severity": "block", "message": "routinely part of J20.9", "citation": "OGCR I.B.5", "fix": {"action": "drop"}}]}
+{"t": 0.034, "note_id": "h04_bronchitis", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"J20.9": ["accepted", 0.824], "R05.9": ["rejected", 1.0]}, "repairs": []}
+{"t": 0.035, "note_id": "h04_bronchitis", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["J20.9"], "review": []}

@@ -136,11 +136,18 @@
       "R06.2"
     ]
   },
+  "prior": {
+    "top": [],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
     "calls": 0,
-    "seconds": 0.0
+    "seconds": 0.0,
+    "offline_equiv_calls": 7,
+    "model_calls": 7
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

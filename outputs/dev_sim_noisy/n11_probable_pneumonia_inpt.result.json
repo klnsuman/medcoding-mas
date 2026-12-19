@@ -1,0 +1,158 @@
+{
+  "note_id": "n11_probable_pneumonia_inpt",
+  "setting": "inpatient",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J18.9",
+      "description": "Pneumonia, unspecified organism",
+      "finding_ids": [
+        "F3"
+      ],
+      "path": [
+        "10",
+        "J09-J18",
+        "J18",
+        "J18.9"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "I10",
+      "description": "Essential (primary) hypertension",
+      "finding_ids": [
+        "F4"
+      ],
+      "path": [
+        "9",
+        "I10-I1A",
+        "I10"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J18.9",
+    "I10"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R50.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    },
+    {
+      "code": "R05.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "Admitted for fever",
+      "start": 19,
+      "end": 37,
+      "concept": "for fever",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "productive cough",
+      "start": 42,
+      "end": 58,
+      "concept": "productive cough",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Probable community-acquired pneumonia",
+      "start": 192,
+      "end": 229,
+      "concept": "probable community-acquired pneumonia",
+      "assertion": "uncertain",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Hypertension",
+      "start": 231,
+      "end": 243,
+      "concept": "hypertension",
+      "assertion": "present",
+      "section": "discharge diagnoses",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "J18.9",
+        0.946
+      ],
+      [
+        "I10",
+        0.576
+      ]
+    ],
+    "accepted_without_navigator": [],
+    "unsupported": [
+      "J18.9"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 7,
+    "model_calls": 7
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

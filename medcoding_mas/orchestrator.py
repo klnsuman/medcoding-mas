@@ -2,11 +2,13 @@
 
 Graph (same node functions for both engines):
 
-    extract -> plan -> navigate (parallel fan-out) -> assemble -> verify -> critique -> arbitrate
-                         ^                                                                |
-                         +---------------- repair (fixable blocks, max N rounds) ---------+
-                                                                                           v
-                                                                                       finalize
+    extract -> prior -> plan -> navigate (parallel fan-out) -> assemble -> verify -> critique -> arbitrate
+                          |          ^                                                                |
+                          |          +---------------- repair (fixable blocks, max N rounds) ---------+
+                          |                                                                           v
+                          +-- cascade: confident prior code + grounded finding skips navigate     finalize
+
+The prior step is optional (CodingTeam(prior=None) runs the plain agent pipeline).
 
 engine="python"    : a dependency-free runner (default)
 engine="langgraph" : the same nodes compiled into a LangGraph StateGraph
@@ -21,9 +23,11 @@ from typing import Any, TypedDict
 from . import guidelines as G
 from .agents import Arbiter, ArbiterConfig, EvidenceCritic, EvidenceExtractor, HierarchyNavigator
 from .audit import Audit
-from .kb import ICD10KB, get_kb
+from .kb import DEFAULT_TOKENS, ICD10KB, expand_abbrev, get_kb, tokenize
+from . import text as T
 from .llm import BaseLLM, Budget, BudgetExceeded, get_llm
-from .schemas import CodeChoice, Note
+from .prior import CascadeConfig, ClassifierPrior
+from .schemas import CodeChoice, Issue, Note
 
 
 class CaseState(TypedDict, total=False):
@@ -37,13 +41,19 @@ class CaseState(TypedDict, total=False):
     critic: dict
     round: int
     budget_exhausted: bool
+    prior: list
+    prior_unmatched: list
+    prior_conflicts: dict
     result: dict
 
 
 class CodingTeam:
     def __init__(self, llm: BaseLLM | None = None, kb: ICD10KB | None = None, cfg: ArbiterConfig | None = None,
-                 max_workers: int = 8, budget_calls: int = 40, budget_tokens: int = 200_000):
+                 max_workers: int = 8, budget_calls: int = 40, budget_tokens: int = 200_000,
+                 prior: ClassifierPrior | None = None, cascade: CascadeConfig | None = None):
         self.llm = llm or get_llm()
+        self.prior = prior
+        self.cascade = cascade or CascadeConfig()
         self.kb = kb or get_kb()
         self.extractor = EvidenceExtractor(self.llm, self.kb)
         self.navigator = HierarchyNavigator(self.llm, self.kb)
@@ -58,7 +68,82 @@ class CodingTeam:
             fs = self.extractor.run(s["note"], self.budget, self.audit)
         except BudgetExceeded:
             return {"findings": {}, "budget_exhausted": True}
+        if self.llm.offline:
+            self.budget.count_offline(1)
         return {"findings": {f.fid: f for f in fs}}
+
+    def n_prior(self, s: CaseState) -> dict:
+        """Ask the upstream classifier for its top-k codes (no LLM call). Invalid or non-billable codes are dropped."""
+        if not self.prior:
+            return {"prior": []}
+        raw = self.prior.predict(s["note"], self.cascade.top_k)
+        preds = [(c, p) for c, p in raw if self.kb.valid(c) and self.kb.is_billable(c)]
+        self.audit.log("classifier_prior", "predict", model=getattr(self.prior, "name", "prior"), top=preds,
+                       dropped=[c for c, _ in raw if c not in dict(preds)])
+        return {"prior": preds}
+
+    def _support(self, code: str, f, note_text: str) -> float:
+        """Code-side grounding: idf-weighted share of the code's own description words found in the sentence
+        around the finding. The Navigator's score answers the other direction (how much of the finding the
+        code explains); a short mention like "Diabetes follow-up" is fully explained by E11.22, yet it does
+        not document "with diabetic chronic kidney disease"."""
+        a, b = T.sentence_bounds(note_text, f.start)
+        ctx = set(tokenize(expand_abbrev(note_text[a:b] + " " + f.concept)))
+        own = [t for t in set(tokenize(expand_abbrev(self.kb.describe(code)))) if t not in DEFAULT_TOKENS]
+        w = sum(self.kb.idf(t) for t in own)
+        return sum(self.kb.idf(t) for t in own if t in ctx) / w if w else 0.0
+
+    def _cascade(self, todo: list, s: CaseState) -> tuple[list, list, list, dict]:
+        """Accept confident, grounded prior codes without a Navigator call; give the rest the prior as candidates.
+
+        A prior code is accepted for a finding only when (1) its probability >= accept_prob, (2) it is in that
+        finding's own closed candidate list (Index + tabular search), and (3) evidence >= min_evidence, where
+        evidence is the lower of the Navigator's score (the code explains the finding) and _support (the note
+        documents what the code claims). Each prior code and each finding is used at most once.
+        """
+        cfg, prior = self.cascade, s.get("prior", [])
+        extra = [c for c, _ in prior]
+        confident = [(c, p) for c, p in prior if p >= cfg.accept_prob]
+        todo = [dict(t, extra=extra) for t in todo]
+        # score every (confident code, single-finding job) pair, then assign globally: best evidence first,
+        # assessment findings before HPI mentions, each code and each finding used at most once
+        pairs, conflicts = [], {}
+        for i, t in enumerate(todo):
+            if len(t["finding_ids"]) != 1 or not confident:
+                continue
+            f = s["findings"][t["finding_ids"][0]]
+            query = self.navigator.query_for(f, t.get("hint"))
+            cands, from_index, entry = self.navigator.candidates(f, query, set(t.get("exclude", [])))
+            for c, p in confident:
+                if c in cands:
+                    ev = min(self.navigator.score(query, c, from_index, entry),
+                             self._support(c, f, s["note"].text))
+                    pairs.append((ev, f.in_assessment, -i, c, p, f))
+                    conflicts.setdefault(f.fid, []).append(c)
+        accepted, used, taken = [], set(), set()
+        for ev, _, neg_i, c, p, f in sorted(pairs, key=lambda x: (-x[0], not x[1], -x[2])):
+            if ev < cfg.min_evidence or c in used or -neg_i in taken:
+                continue
+            ch = self.navigator._choice(c, f, p, mode="classifier-prior")
+            ch.source = "classifier_prior"
+            ch.reasons.append(f"cascade: prior p={p}, evidence score {ev:.2f}, no navigator call")
+            accepted.append(ch)
+            used.add(c)
+            taken.add(-neg_i)
+            conflicts.pop(f.fid, None)
+            self.audit.log("supervisor", "cascade_accept", finding=f.fid, quote=f.quote, code=c, prob=p,
+                           evidence=round(ev, 3))
+        sent = [t for i, t in enumerate(todo) if i not in taken]
+        # a confident code that went to another finding is not a disagreement for this one
+        conflicts = {fid: [c for c in cs if c not in used] for fid, cs in conflicts.items()}
+        conflicts = {fid: cs for fid, cs in conflicts.items() if cs}
+        unmatched = [c for c, _ in confident if c not in used]
+        if unmatched:
+            self.audit.log("supervisor", "cascade_unsupported", codes=unmatched,
+                           why="confident prior code with no grounded finding: not coded, reported in result.prior.unsupported")
+        self.audit.log("supervisor", "cascade", accepted=[c.code for c in accepted], to_agents=len(sent),
+                       prior_candidates=extra)
+        return accepted, sent, unmatched, conflicts
 
     def n_plan(self, s: CaseState) -> dict:
         """Route findings by assertion policy before spending anything on them."""
@@ -72,17 +157,23 @@ class CodingTeam:
                                why="uncertain dx not coded in outpatient/ED (OGCR IV.H)")
             else:
                 todo.append({"finding_ids": [f.fid], "hint": None, "exclude": []})
+        pre, unmatched, conflicts = [], [], {}
+        if s.get("prior"):
+            pre, todo, unmatched, conflicts = self._cascade(todo, s)
         self.audit.log("supervisor", "plan", n_findings=len(s["findings"]), n_workers=len(todo),
                        effort="small" if len(todo) <= 3 else "normal")
-        return {"to_navigate": todo, "round": 0, "choices": [], "rejected": [], "critic": {}}
+        return {"to_navigate": todo, "round": 0, "choices": pre, "rejected": [], "critic": {},
+                "prior_unmatched": unmatched, "prior_conflicts": conflicts}
 
     def n_navigate(self, s: CaseState) -> dict:
-        jobs = [(fid, t.get("hint"), set(t.get("exclude", []))) for t in s["to_navigate"] for fid in t["finding_ids"]]
+        jobs = [(fid, t.get("hint"), set(t.get("exclude", [])), t.get("extra"))
+                for t in s["to_navigate"] for fid in t["finding_ids"]]
 
         def work(job):
-            fid, hint, exclude = job
+            fid, hint, exclude, extra = job
             try:
-                return self.navigator.run(s["findings"][fid], self.budget, self.audit, s["note"].setting, hint, exclude)
+                return self.navigator.run(s["findings"][fid], self.budget, self.audit, s["note"].setting, hint,
+                                          exclude, extra, self.cascade.candidate_evidence)
             except BudgetExceeded:
                 self.audit.log("supervisor", "budget_exhausted", finding=fid)
                 return "BUDGET"
@@ -102,6 +193,13 @@ class CodingTeam:
     def n_verify(self, s: CaseState) -> dict:
         note: Note = s["note"]
         issues = G.check(s["choices"], s["findings"], note.text, note.setting, self.kb)
+        if self.cascade.flag_disagreements:
+            for ch in s["choices"]:
+                fitting = {c for fid in ch.finding_ids for c in s.get("prior_conflicts", {}).get(fid, [])}
+                if ch.source == "navigator" and fitting and ch.code not in fitting:
+                    issues.append(Issue(ch.code, "PRIOR_DISAGREE", "warn",
+                                        f"classifier prior preferred {', '.join(sorted(fitting))} for this finding",
+                                        "cascade"))
         self.audit.log("guideline_engine", "check", issues=[i.to_dict() for i in issues])
         return {"issues": issues}
 
@@ -119,6 +217,8 @@ class CodingTeam:
             if warns or confidence(ch, iss, s["findings"]) < self.arbiter.cfg.accept_threshold:
                 items.append((ch, warns))
         critic = dict(s.get("critic", {}))
+        if self.llm.offline and items:
+            self.budget.count_offline(1)
         try:
             critic.update(self.critic.run(items, s["findings"], s["note"].text, self.budget, self.audit))
         except BudgetExceeded:
@@ -130,7 +230,9 @@ class CodingTeam:
                                                s["round"], self.audit)
         live = [c for c in choices if c.status in ("accepted", "review")]
         rejected = list(s.get("rejected", [])) + [c for c in choices if c.status == "rejected"]
-        todo = [{"finding_ids": r["finding_ids"], "hint": r["hint"], "exclude": [r["code"]]} for r in repairs]
+        extra = [c for c, _ in s.get("prior", [])]
+        todo = [{"finding_ids": r["finding_ids"], "hint": r["hint"], "exclude": [r["code"]], "extra": extra}
+                for r in repairs]
         return {"choices": live, "rejected": rejected, "to_navigate": todo, "round": s["round"] + 1}
 
     def n_finalize(self, s: CaseState) -> dict:
@@ -151,7 +253,10 @@ class CodingTeam:
             "findings": {k: v.__dict__ for k, v in s["findings"].items()},
             "uncoded_findings": uncoded,
             "decision": decision,
-            "usage": self.budget.used.__dict__,
+            "prior": {"top": s.get("prior", []),
+                      "accepted_without_navigator": [c.code for c in ordered if c.source == "classifier_prior"],
+                      "unsupported": s.get("prior_unmatched", [])},
+            "usage": dict(self.budget.used.__dict__, model_calls=self.budget.model_calls()),
             "kb": self.kb.data_version,
         }
         self.audit.log("supervisor", "finalize", decision=decision, final=result["final_codes"],
@@ -174,6 +279,7 @@ class CodingTeam:
             s = self._graph().invoke(s)
             return s["result"], self.audit
         s.update(self.n_extract(s))
+        s.update(self.n_prior(s))
         s.update(self.n_plan(s))
         while True:
             for node in (self.n_navigate, self.n_assemble, self.n_verify, self.n_critique, self.n_arbitrate):
@@ -186,12 +292,13 @@ class CodingTeam:
     def _graph(self):
         from langgraph.graph import END, START, StateGraph
         g = StateGraph(CaseState)
-        for name, fn in [("extract", self.n_extract), ("plan", self.n_plan), ("navigate", self.n_navigate),
+        for name, fn in [("extract", self.n_extract), ("prior", self.n_prior), ("plan", self.n_plan), ("navigate", self.n_navigate),
                          ("assemble", self.n_assemble), ("verify", self.n_verify), ("critique", self.n_critique),
                          ("arbitrate", self.n_arbitrate), ("finalize", self.n_finalize)]:
             g.add_node(name, fn)
         g.add_edge(START, "extract")
-        g.add_edge("extract", "plan")
+        g.add_edge("extract", "prior")
+        g.add_edge("prior", "plan")
         g.add_edge("plan", "navigate")
         g.add_edge("navigate", "assemble")
         g.add_edge("assemble", "verify")

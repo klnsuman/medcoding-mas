@@ -26,11 +26,14 @@ detailed view: [docs/architecture-detailed.png](docs/architecture-detailed.png),
 ```mermaid
 flowchart TD
   N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
-  X --> S[Supervisor<br/>assertion policy + fan-out]
+  N --> K[Classifier prior, optional<br/>top-k codes + probability]
+  X --> S[Supervisor<br/>assertion policy, cascade gate,<br/>fan-out]
+  K --> S
   subgraph P [Parallel hierarchy navigation]
     V[Hierarchy Navigator × N<br/>one per finding]
   end
-  S --> V
+  S -->|other findings +<br/>prior top-k| V
+  S -->|cascade: confident<br/>and grounded| G
   V --> G[Guideline Engine<br/>combine + check, deterministic]
   G --> C[Evidence Critic<br/>only codes the rules<br/>could not settle]
   C --> A{{Arbiter<br/>decides per code}}
@@ -47,6 +50,7 @@ flowchart TD
   classDef arb fill:#fff4dc,stroke:#c98a12,color:#111,stroke-width:2px
   classDef out fill:#f3f3f3,stroke:#666,color:#111
   class X,S,V,C agent
+  class K rules
   class G,F rules
   class A arb
   class N,O,AF,HR out
@@ -61,6 +65,7 @@ flowchart TD
 | **Hierarchy Navigator** | yes (effort low) | Alphabetic Index entry point + BM25 over the tabular list, then picks a billable leaf. Small subtrees (≤40 leaves) in one flat call; big ones category → child → leaf | **Closed world**: the model can only choose codes that exist, so invalid or header codes are impossible by construction. Defaults to the "unspecified" child when the note lacks detail, and flags it |
 | **Guideline Engine** | no | Combination conventions (HTN+CKD→I12, HTN+HF→I11, HTN+HF+CKD→I13, DM+CKD→E1x.22, no Z79.4 with type 1, drop unspecified siblings) and checks (billable, grounded, negated, family vs patient, history vs current, uncertain by setting, laterality, 7th character, integral symptoms, Excludes1 pairs, redundant parents, "use additional code" hints), each with a rule id and OGCR citation; first-listed sequencing using the tabular "code first" / "use additional" notes | Rules that are deterministic are run as code: same input, same answer, testable, cheap. Tabular instructional notes are **parsed from the code set itself**, so they update when the code set updates |
 | **Evidence Critic** | yes (effort high) | One batched call reviewing only codes with warnings or low confidence: support / reject / more_specific + hint | Targeted review instead of N debate rounds over the whole chart; the critic sees the *specific concern* and the *exact evidence clause* |
+| **Classifier prior** (optional) | no (any trained classifier) | Top-k codes with probabilities per note; confident and grounded codes skip the Navigator, the rest become candidates | Turns the agents into an exception handler; the grounding checks keep a confident but wrong classifier from coding what the note does not say |
 | **Arbiter** | no | Per-code confidence; accept, repair (typed hint back to the Navigator), review (human queue) or reject (rule + citation); chart-level auto-finalize gate | **"When in doubt, route"**: uncertain codes go to a coder instead of vanishing, so recall is kept while auto-finalized charts stay precise |
 
 The audit trail records every step: finding spans, navigator candidates and choice, rules fired, critic verdicts,
@@ -97,14 +102,43 @@ navigator calls with a static system prompt that caches well. A debate design wi
 spends 10+ long calls whether or not anything is in doubt.
 
 Further levers (not built): a cheaper model for Navigator workers (for example Claude Haiku or Sonnet, if quality
-holds on the eval); a **hybrid** short-circuit where an exact Index hit with a decisive margin skips the LLM; and
-the cascade below.
+holds on the eval); a **hybrid** short-circuit where an exact Index hit with a decisive margin skips the LLM.
+The classifier cascade below is built.
 
-**Where an upstream classifier fits.** A trained multi-label model (for example a Mamba/attention classifier)
-plugs in as a prior: its top-k codes become extra Navigator candidates, codes where the classifier is confident
-*and* the evidence is grounded can be accepted without a navigator call, and only disagreements and
-low-confidence codes go to the agents. That turns the agent layer into an exception handler, which is where
-the cost savings come from.
+**Classifier cascade (built).** A trained multi-label model (for example a Mamba/attention classifier) plugs in
+as a prior (`prior.py`: a `predict(note, k)` interface, or a JSON file of its predictions). It turns the agent
+layer into an exception handler:
+
+- *Trusted shortcut.* A prior code skips the Navigator when (1) its probability >= `accept_prob`, (2) it is in
+  the finding's own closed candidate list, and (3) evidence >= `min_evidence` in **both** directions: the
+  Navigator's score (the code explains the finding) and a code-side support score (the sentence documents what
+  the code claims). The second check exists because "Diabetes follow-up" is fully explained by E11.22 but does
+  not document its CKD. Codes and findings are matched globally, best evidence first, each used once. The
+  shortcut skips only the Navigator: Guideline Engine, Critic, Arbiter and audit still apply.
+- *Hint.* Other findings go to the Navigator with the prior's top-k as extra candidates, but only those with
+  some evidence for that finding (`candidate_evidence`); adding every prior code to every shortlist widened the
+  shortlists across categories and cost more level-wise calls in a first version.
+- *Disagreement.* If the Navigator picks something else while a confident prior code fit the finding, a
+  `PRIOR_DISAGREE` warning sends the code to the Critic.
+- *No evidence, no code.* A confident prior code with no grounded finding is reported in
+  `result.prior.unsupported` and never coded.
+
+Measured offline (`outputs/cascade_report.md`; model calls are counted from the branches the LLM path would
+take, not measured with a model):
+
+| Set | Prior | Auto-accepted F1 | Model calls / chart |
+|---|---|---|---|
+| Dev, 11 | none / kNN stand-in / simulated good / simulated noisy | 0.96 / 0.96 / 0.98 / 0.92 | 7.5 / 7.5 / 5.3 / 5.8 |
+| Held-out, 7 | none / kNN stand-in / simulated good / simulated noisy | 0.56 / 0.56 / 0.74 / 0.67 | 7.1 / 7.1 / 5.4 / 5.7 |
+
+With a good classifier about a quarter to a third of the calls go away, mostly Navigator calls. The kNN
+stand-in, the only real model in the repo, is never confident enough to fire. The simulated priors are built
+from gold codes with injected errors, so they bound the mechanism, not your classifier. The noisy run shows the
+failure mode to calibrate against: a confident wrong **sibling** (R07.89 for R07.9) passes grounding because the
+note does mention chest pain. Choose `accept_prob` from the classifier's reliability curve for a target
+precision on the codes it would auto-accept, and track the review load it creates. The code-side support check
+was added after a held-out run showed a wrong sibling (E11.3533) slipping through, so the held-out cascade rows
+are not fully untouched.
 
 ## 6. Tradeoffs
 

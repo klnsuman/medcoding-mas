@@ -1,0 +1,174 @@
+{
+  "note_id": "n09_uti_ecoli",
+  "setting": "outpatient",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "N39.0",
+      "description": "Urinary tract infection, site not specified",
+      "finding_ids": [
+        "F4"
+      ],
+      "path": [
+        "14",
+        "N30-N39",
+        "N39",
+        "N39.0"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "B96.20",
+      "description": "Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere",
+      "finding_ids": [
+        "F3",
+        "F5"
+      ],
+      "path": [
+        "1",
+        "B95-B97",
+        "B96",
+        "B96.2",
+        "B96.20"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.982, evidence score 0.71, no navigator call"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "N39.0",
+    "B96.20"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R30.0",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of N39.0 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "34-year-old with dysuria",
+      "start": 5,
+      "end": 29,
+      "concept": "34-year-old with dysuria",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "No fever",
+      "start": 64,
+      "end": 72,
+      "concept": "no fever",
+      "assertion": "negated",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "urine culture grew E. coli",
+      "start": 105,
+      "end": 131,
+      "concept": "urine culture grew e. coli",
+      "assertion": "present",
+      "section": "urinalysis",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Urinary tract infection due to E. coli",
+      "start": 145,
+      "end": 183,
+      "concept": "urinary tract infection",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Urinary tract infection due to E. coli",
+      "start": 145,
+      "end": 183,
+      "concept": "escherichia coli",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "B96.20",
+        0.982
+      ],
+      [
+        "I13.0",
+        0.912
+      ],
+      [
+        "N39.0",
+        0.411
+      ]
+    ],
+    "accepted_without_navigator": [
+      "B96.20"
+    ],
+    "unsupported": [
+      "I13.0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 7,
+    "model_calls": 7
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

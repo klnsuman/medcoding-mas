@@ -1,0 +1,121 @@
+{
+  "mode": "mock",
+  "engine": "python",
+  "prior": "knn:data/notes",
+  "notes": 7,
+  "precision": 0.7,
+  "recall": 0.4666666666666667,
+  "f1": 0.56,
+  "recall_with_review": 0.6666666666666666,
+  "review_codes_per_chart": 1.2857142857142858,
+  "auto_finalized": 2,
+  "auto_finalized_exact": 1,
+  "first_listed_correct": 5,
+  "model_calls": 50,
+  "model_calls_kind": "llm-equivalent (offline, counted)",
+  "llm_tokens": 0,
+  "codes_accepted_without_navigator": 0,
+  "rows": [
+    [
+      "h01_copd_smoker",
+      [
+        "F17.200",
+        "J44.1"
+      ],
+      [
+        "R06.2"
+      ],
+      [
+        "F17.210",
+        "J44.1"
+      ],
+      "human_review"
+    ],
+    [
+      "h02_finger_laceration",
+      [],
+      [
+        "S60.00XA",
+        "S61.211A"
+      ],
+      [
+        "S61.211A",
+        "W26.0XXA"
+      ],
+      "human_review"
+    ],
+    [
+      "h03_chronic_conditions",
+      [
+        "E55.9"
+      ],
+      [
+        "E03.9",
+        "E78.5"
+      ],
+      [
+        "E03.9",
+        "E55.9",
+        "E78.5"
+      ],
+      "human_review"
+    ],
+    [
+      "h04_bronchitis",
+      [
+        "J20.9"
+      ],
+      [],
+      [
+        "J20.9"
+      ],
+      "auto_finalize"
+    ],
+    [
+      "h05_sepsis_uti",
+      [
+        "N39.0"
+      ],
+      [
+        "I95.9",
+        "R50.9"
+      ],
+      [
+        "A41.9",
+        "N39.0"
+      ],
+      "human_review"
+    ],
+    [
+      "h06_gerd_obesity",
+      [
+        "E66.9",
+        "Z71.82"
+      ],
+      [
+        "Z68.45",
+        "Z72.4"
+      ],
+      [
+        "E66.9",
+        "K21.9",
+        "Z68.32"
+      ],
+      "human_review"
+    ],
+    [
+      "h07_dm_hyperglycemia",
+      [
+        "E11.65",
+        "Z46.81",
+        "Z79.4"
+      ],
+      [],
+      [
+        "E11.65",
+        "Z79.4"
+      ],
+      "auto_finalize"
+    ]
+  ]
+}

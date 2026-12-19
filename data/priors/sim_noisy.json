@@ -1,0 +1,323 @@
+{
+ "_about": {
+  "simulated": true,
+  "args": {
+   "name": "sim_noisy",
+   "dirs": [
+    "data/notes",
+    "data/notes_holdout"
+   ],
+   "hit_rate": 0.6,
+   "near_miss": 0.3,
+   "decoy": 0.6,
+   "seed": 7,
+   "out": "data/priors"
+  },
+  "stats": {
+   "gold": 40,
+   "confident_gold": 27,
+   "near_miss": 13,
+   "decoy": 13
+  }
+ },
+ "n01_dm_ckd_htn": [
+  {
+   "code": "Z79.84",
+   "prob": 0.959
+  },
+  {
+   "code": "I12.9",
+   "prob": 0.958
+  },
+  {
+   "code": "N18.31",
+   "prob": 0.956
+  },
+  {
+   "code": "E10.9",
+   "prob": 0.944
+  },
+  {
+   "code": "Z79.899",
+   "prob": 0.94
+  },
+  {
+   "code": "E11.22",
+   "prob": 0.931
+  },
+  {
+   "code": "N18.2",
+   "prob": 0.93
+  }
+ ],
+ "n02_pneumonia_asthma": [
+  {
+   "code": "J45.20",
+   "prob": 0.98
+  },
+  {
+   "code": "J18.9",
+   "prob": 0.948
+  },
+  {
+   "code": "F41.1",
+   "prob": 0.939
+  },
+  {
+   "code": "J45.31",
+   "prob": 0.91
+  }
+ ],
+ "n03_radius_fracture": [
+  {
+   "code": "W11.XXXA",
+   "prob": 0.963
+  },
+  {
+   "code": "S52.501A",
+   "prob": 0.96
+  },
+  {
+   "code": "W26.0XXA",
+   "prob": 0.954
+  },
+  {
+   "code": "S52.036S",
+   "prob": 0.907
+  }
+ ],
+ "n04_chest_pain_ro": [
+  {
+   "code": "R07.89",
+   "prob": 0.956
+  },
+  {
+   "code": "R07.9",
+   "prob": 0.952
+  }
+ ],
+ "n05_hf_htn_ckd": [
+  {
+   "code": "E11.22",
+   "prob": 0.967
+  },
+  {
+   "code": "N18.4",
+   "prob": 0.956
+  },
+  {
+   "code": "I50.23",
+   "prob": 0.951
+  },
+  {
+   "code": "I13.0",
+   "prob": 0.941
+  },
+  {
+   "code": "N18.9",
+   "prob": 0.924
+  }
+ ],
+ "n06_appendicitis": [
+  {
+   "code": "Z68.32",
+   "prob": 0.949
+  },
+  {
+   "code": "K35.80",
+   "prob": 0.529
+  }
+ ],
+ "n07_mdd_gad_history": [
+  {
+   "code": "Z87.891",
+   "prob": 0.969
+  },
+  {
+   "code": "N18.4",
+   "prob": 0.966
+  },
+  {
+   "code": "F33.1",
+   "prob": 0.952
+  },
+  {
+   "code": "Z80.59",
+   "prob": 0.927
+  },
+  {
+   "code": "Z80.0",
+   "prob": 0.629
+  },
+  {
+   "code": "F41.1",
+   "prob": 0.49
+  }
+ ],
+ "n08_ankle_t1dm": [
+  {
+   "code": "S93.124A",
+   "prob": 0.954
+  },
+  {
+   "code": "Z96.41",
+   "prob": 0.932
+  },
+  {
+   "code": "S93.402A",
+   "prob": 0.928
+  },
+  {
+   "code": "S61.211A",
+   "prob": 0.91
+  },
+  {
+   "code": "E10.9",
+   "prob": 0.459
+  }
+ ],
+ "n09_uti_ecoli": [
+  {
+   "code": "B96.20",
+   "prob": 0.982
+  },
+  {
+   "code": "I13.0",
+   "prob": 0.912
+  },
+  {
+   "code": "N39.0",
+   "prob": 0.411
+  }
+ ],
+ "n10_migraine": [
+  {
+   "code": "F17.210",
+   "prob": 0.92
+  },
+  {
+   "code": "G43.009",
+   "prob": 0.305
+  }
+ ],
+ "n11_probable_pneumonia_inpt": [
+  {
+   "code": "J18.9",
+   "prob": 0.946
+  },
+  {
+   "code": "I10",
+   "prob": 0.576
+  }
+ ],
+ "h01_copd_smoker": [
+  {
+   "code": "E55.9",
+   "prob": 0.928
+  },
+  {
+   "code": "F17.210",
+   "prob": 0.65
+  },
+  {
+   "code": "J44.1",
+   "prob": 0.322
+  }
+ ],
+ "h02_finger_laceration": [
+  {
+   "code": "S61.354S",
+   "prob": 0.969
+  },
+  {
+   "code": "B96.20",
+   "prob": 0.966
+  },
+  {
+   "code": "S61.211A",
+   "prob": 0.948
+  },
+  {
+   "code": "W26.0XXA",
+   "prob": 0.944
+  },
+  {
+   "code": "W26.1XXA",
+   "prob": 0.9
+  }
+ ],
+ "h03_chronic_conditions": [
+  {
+   "code": "E78.5",
+   "prob": 0.935
+  },
+  {
+   "code": "E55.9",
+   "prob": 0.928
+  },
+  {
+   "code": "E03.9",
+   "prob": 0.682
+  }
+ ],
+ "h04_bronchitis": [
+  {
+   "code": "J20.4",
+   "prob": 0.952
+  },
+  {
+   "code": "Z79.84",
+   "prob": 0.948
+  },
+  {
+   "code": "J20.9",
+   "prob": 0.942
+  }
+ ],
+ "h05_sepsis_uti": [
+  {
+   "code": "A41.9",
+   "prob": 0.987
+  },
+  {
+   "code": "N39.0",
+   "prob": 0.958
+  },
+  {
+   "code": "N39.498",
+   "prob": 0.937
+  }
+ ],
+ "h06_gerd_obesity": [
+  {
+   "code": "E66.9",
+   "prob": 0.974
+  },
+  {
+   "code": "Z68.45",
+   "prob": 0.957
+  },
+  {
+   "code": "Z68.32",
+   "prob": 0.432
+  },
+  {
+   "code": "K21.9",
+   "prob": 0.404
+  }
+ ],
+ "h07_dm_hyperglycemia": [
+  {
+   "code": "Z79.4",
+   "prob": 0.956
+  },
+  {
+   "code": "J20.9",
+   "prob": 0.902
+  },
+  {
+   "code": "E11.65",
+   "prob": 0.627
+  }
+ ]
+}

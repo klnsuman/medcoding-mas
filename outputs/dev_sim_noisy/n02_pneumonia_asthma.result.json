@@ -1,0 +1,211 @@
+{
+  "note_id": "n02_pneumonia_asthma",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J18.9",
+      "description": "Pneumonia, unspecified organism",
+      "finding_ids": [
+        "F5"
+      ],
+      "path": [
+        "10",
+        "J09-J18",
+        "J18",
+        "J18.9"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.85,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "J45.20",
+      "description": "Mild intermittent asthma, uncomplicated",
+      "finding_ids": [
+        "F4",
+        "F6"
+      ],
+      "path": [
+        "10",
+        "J40-J4A",
+        "J45",
+        "J45.2",
+        "J45.20"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 1.0,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.98, evidence score 1.00, no navigator call"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J18.9",
+    "J45.20"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R50.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    },
+    {
+      "code": "R05.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "45-year-old presents with fever",
+      "start": 5,
+      "end": 36,
+      "concept": "45-year-old presents with fever",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "productive cough for 3 days",
+      "start": 41,
+      "end": 68,
+      "concept": "productive cough for 3",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Denies chest pain",
+      "start": 70,
+      "end": 87,
+      "concept": "denies chest pain",
+      "assertion": "negated",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Asthma",
+      "start": 94,
+      "end": 100,
+      "concept": "asthma mild intermittent stable",
+      "assertion": "present",
+      "section": "pmh",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "mild",
+        "intermittent",
+        "mild intermittent",
+        "stable"
+      ],
+      "in_assessment": false
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Community-acquired pneumonia",
+      "start": 217,
+      "end": 245,
+      "concept": "community-acquired pneumonia right lower lobe",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": "right",
+      "encounter": null,
+      "attributes": [
+        "right lower lobe"
+      ],
+      "in_assessment": true
+    },
+    "F6": {
+      "fid": "F6",
+      "quote": "Mild intermittent asthma",
+      "start": 265,
+      "end": 289,
+      "concept": "mild intermittent asthma",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "mild",
+        "intermittent",
+        "uncomplicated"
+      ],
+      "in_assessment": true
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "prior": {
+    "top": [
+      [
+        "J45.20",
+        0.98
+      ],
+      [
+        "J18.9",
+        0.948
+      ],
+      [
+        "F41.1",
+        0.939
+      ],
+      [
+        "J45.31",
+        0.91
+      ]
+    ],
+    "accepted_without_navigator": [
+      "J45.20"
+    ],
+    "unsupported": [
+      "J18.9",
+      "F41.1",
+      "J45.31"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 8,
+    "model_calls": 8
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

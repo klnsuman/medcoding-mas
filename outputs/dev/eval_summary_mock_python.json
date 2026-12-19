@@ -1,6 +1,7 @@
 {
   "mode": "mock",
   "engine": "python",
+  "prior": "none",
   "notes": 11,
   "precision": 1.0,
   "recall": 0.92,
@@ -10,8 +11,10 @@
   "auto_finalized": 9,
   "auto_finalized_exact": 9,
   "first_listed_correct": 11,
-  "llm_calls": 0,
+  "model_calls": 83,
+  "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
+  "codes_accepted_without_navigator": 0,
   "rows": [
     [
       "n01_dm_ckd_htn",

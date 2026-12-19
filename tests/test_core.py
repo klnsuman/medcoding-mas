@@ -199,6 +199,83 @@ def test_provider_wiring_without_network():
     assert seen["azure"]["response_format"] == {"type": "json_object"}
 
 
+
+# ---------------------------------------------------------------- classifier cascade
+from medcoding_mas.prior import JsonPrior, KnnPrior  # noqa: E402
+
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+STUB_NOTE = ("HPI: right lower quadrant pain since morning.\nAssessment: Acute appendicitis.", "ed")
+
+
+def _json_prior(preds):
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"stub": preds}, f)
+    return JsonPrior(f.name)
+
+
+def test_knn_prior_is_leave_one_out_and_probabilistic():
+    prior = KnnPrior.from_dir(os.path.join(DATA, "notes"))
+    from medcoding_mas.orchestrator import load_note
+    note = load_note(os.path.join(DATA, "notes", "n06_appendicitis.json"))
+    preds = prior.predict(note, k=5)
+    assert all(0.0 <= p <= 1.0 for _, p in preds)
+    assert [p for _, p in preds] == sorted((p for _, p in preds), reverse=True)
+    # K35.80 appears in no other dev note, so a leave-one-out prior cannot predict it
+    assert "K35.80" not in {c for c, _ in preds}
+
+
+def test_cascade_skips_navigator_for_confident_grounded_code():
+    note = Note("stub", *STUB_NOTE)
+    plain = StubLLM()
+    base, _ = CodingTeam(llm=plain).run(note)
+    stub = StubLLM()
+    team = CodingTeam(llm=stub, prior=_json_prior([{"code": "K35.80", "prob": 0.97}]))
+    res, audit = team.run(note)
+    assert "K35.80" in res["final_codes"]
+    assert res["prior"]["accepted_without_navigator"] == ["K35.80"]
+    assert any(e["action"] == "cascade_accept" and e["code"] == "K35.80" for e in audit.events)
+    nav = lambda calls: sum(1 for c in calls if "Hierarchy Navigator" in c)
+    assert nav(stub.calls) == nav(plain.calls) - 1
+    assert res["usage"]["calls"] < base["usage"]["calls"]
+
+
+def test_cascade_threshold_and_grounding_are_required():
+    note = Note("stub", *STUB_NOTE)
+    # below accept_prob: no shortcut, but the code still reaches the navigator as a candidate
+    low = CodingTeam(llm=StubLLM(), prior=_json_prior([{"code": "K35.80", "prob": 0.5}]))
+    res, _ = low.run(note)
+    assert res["prior"]["accepted_without_navigator"] == []
+    # confident code with no grounded finding (hypertension is not in the note): never coded, reported instead
+    ung = CodingTeam(llm=StubLLM(), prior=_json_prior([{"code": "I10", "prob": 0.99}]))
+    res, _ = ung.run(note)
+    assert "I10" not in {c["code"] for c in res["codes"]}
+    assert res["prior"]["unsupported"] == ["I10"]
+
+
+def test_offline_counts_llm_equivalent_calls():
+    from medcoding_mas.orchestrator import load_note
+    note = load_note(os.path.join(DATA, "notes", "n05_hf_htn_ckd.json"))
+    res, audit = CodingTeam().run(note)
+    navs = sum(1 for e in audit.events if e["agent"] == "hierarchy_navigator" and e["action"] == "navigate")
+    assert res["usage"]["calls"] == 0
+    assert res["usage"]["model_calls"] >= 1 + navs
+
+
+
+def test_cascade_needs_code_side_support():
+    """'Diabetes follow-up' is fully explained by E11.22 but does not document its CKD, so the cascade must not
+    take that shortcut; the code is still reached the normal way (Navigator + Guideline Engine)."""
+    import tempfile
+    from medcoding_mas.orchestrator import load_note
+    note = load_note(os.path.join(DATA, "notes", "n01_dm_ckd_htn.json"))
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({note.note_id: [{"code": "E11.22", "prob": 0.95}]}, f)
+    res, audit = CodingTeam(prior=JsonPrior(f.name)).run(note)
+    acc = [e for e in audit.events if e["action"] == "cascade_accept"]
+    assert not any(e["quote"] == "Diabetes follow-up" for e in acc)
+    assert "E11.22" in res["final_codes"]
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

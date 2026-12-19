@@ -9,11 +9,14 @@ config:
 ---
 flowchart TD
   N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
-  X --> S[Supervisor<br/>assertion policy + fan-out]
+  N --> K[Classifier prior, optional<br/>top-k codes + probability]
+  X --> S[Supervisor<br/>assertion policy, cascade gate,<br/>fan-out]
+  K --> S
   subgraph P [Parallel hierarchy navigation]
     V[Hierarchy Navigator × N<br/>one per finding]
   end
-  S --> V
+  S -->|other findings +<br/>prior top-k| V
+  S -->|cascade: confident<br/>and grounded| G
   V --> G[Guideline Engine<br/>combine + check, deterministic]
   G --> C[Evidence Critic<br/>only codes the rules<br/>could not settle]
   C --> A{{Arbiter<br/>decides per code}}
@@ -30,6 +33,7 @@ flowchart TD
   classDef arb fill:#fff4dc,stroke:#c98a12,color:#111,stroke-width:2px
   classDef out fill:#f3f3f3,stroke:#666,color:#111
   class X,S,V,C agent
+  class K rules
   class G,F rules
   class A arb
   class N,O,AF,HR out

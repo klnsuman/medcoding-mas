@@ -1,4 +1,4 @@
-mode=mock  engine=python  notes=11
+mode=mock  engine=python  prior=none  notes=11
 note                           auto-accepted                    review                 gold                             route
    n01_dm_ckd_htn              E11.22,I12.9,N18.31              Z79.84                 E11.22,I12.9,N18.31,Z79.84       human_review
 OK n02_pneumonia_asthma        J18.9,J45.20                                            J18.9,J45.20                     auto_finalize
@@ -17,4 +17,4 @@ recall incl. review   R=1.000  (codes a human reviewer gets to see)
 review load           0.18 codes/chart
 auto-finalized charts 9/11, of which exactly correct 9/9
 first-listed correct  11/11
-LLM usage             0 calls, 0 tokens (0.0 calls/chart)
+model calls           83 (7.5/chart, LLM-equivalent, counted offline), 0 tokens

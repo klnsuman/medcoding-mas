@@ -9,10 +9,13 @@ config:
 ---
 flowchart TD
   N[Clinical note] --> X[Evidence Extractor<br/>one finding per codeable statement:<br/>grounded span, assertion,<br/>history / family / uncertain,<br/>laterality, episode]
-  X --> S[Supervisor<br/>skips negated, and uncertain in<br/>outpatient/ED, with a log entry;<br/>per-chart budget]
+  N --> K[Classifier prior, optional<br/>top-k codes + probability]
+  K --> S
+  X --> S[Supervisor<br/>skips negated, and uncertain in<br/>outpatient/ED, with a log entry;<br/>cascade gate; per-chart budget]
 
-  S -->|one job per finding| V@{ shape: procs, label: "Hierarchy Navigator × N<br/>in parallel" }
+  S -->|one job per finding,<br/>+ prior top-k| V@{ shape: procs, label: "Hierarchy Navigator × N<br/>in parallel" }
   V --> P[Candidate code pool<br/>Index, then tabular descent<br/>to a billable leaf, closed list]
+  S -->|cascade: confident<br/>and grounded| P
 
   P --> G[Guideline Engine, deterministic<br/>rules cite OGCR]
   G --> G1[Combination codes<br/>HTN+CKD, HTN+HF,<br/>DM+CKD]
@@ -41,6 +44,6 @@ flowchart TD
   classDef arb fill:#fff4dc,stroke:#c98a12,color:#111,stroke-width:2px
   classDef out fill:#f3f3f3,stroke:#666,color:#111
   class X,S,V,C agent
-  class G,G1,G2,G3,G4,F rules
+  class G,G1,G2,G3,G4,F,K rules
   class A,Q,D arb
   class N,P,RJ,AU,O,AF,HR out

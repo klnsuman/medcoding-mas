@@ -2,6 +2,8 @@
 
     python -m medcoding_mas run data/notes/n01_dm_ckd_htn.json
     python -m medcoding_mas eval data/notes --engine langgraph
+    python -m medcoding_mas eval data/notes_holdout --prior knn:data/notes      # with the classifier cascade
+    python -m medcoding_mas cascade-report data/notes data/notes_holdout --prior knn:data/notes
 """
 from __future__ import annotations
 
@@ -12,6 +14,7 @@ import os
 import sys
 
 from .orchestrator import CodingTeam, load_note, save_outputs
+from .prior import CascadeConfig, get_prior
 
 
 def _prf(tp, fp, fn):
@@ -21,8 +24,13 @@ def _prf(tp, fp, fn):
     return p, r, f
 
 
+def _team(args) -> CodingTeam:
+    cfg = CascadeConfig(accept_prob=args.accept_prob, min_evidence=args.min_evidence, top_k=args.top_k)
+    return CodingTeam(prior=get_prior(args.prior), cascade=cfg)
+
+
 def cmd_run(args):
-    team = CodingTeam()
+    team = _team(args)
     note = load_note(args.note)
     result, audit = team.run(note, engine=args.engine)
     save_outputs(result, audit, args.out)
@@ -38,18 +46,22 @@ def cmd_run(args):
 
 
 def cmd_eval(args):
-    team = CodingTeam()
-    paths = sorted(glob.glob(os.path.join(args.dir, "*.json")))
+    evaluate(_team(args), args.dir, args.engine, args.out, args.prior or "none", verbose=True)
+
+
+def evaluate(team: CodingTeam, directory: str, engine: str, out: str, prior_tag: str = "none",
+             verbose: bool = True) -> dict:
+    paths = sorted(glob.glob(os.path.join(directory, "*.json")))
     tp = fp = fn = 0            # auto-accepted codes only
     tp2 = fn2 = 0               # accepted + review (what a human reviewer would see)
     review_load = auto_charts = auto_exact = first_ok = 0
     rows = []
-    calls = toks = 0
+    calls = toks = cascade_codes = 0
     for p in paths:
         note = load_note(p)
         gold_first = json.load(open(p)).get("gold_first")
-        res, audit = team.run(note, engine=args.engine)
-        save_outputs(res, audit, args.out)
+        res, audit = team.run(note, engine=engine)
+        save_outputs(res, audit, out)
         gold = set(note.gold_codes)
         auto = set(res["final_codes"])
         seen = auto | set(res["review_codes"])
@@ -61,11 +73,23 @@ def cmd_eval(args):
             auto_exact += int(auto == gold)
         ordered = [c["code"] for c in res["codes"] if c["status"] in ("accepted", "review")]
         first_ok += int(bool(ordered) and ordered[0] == gold_first)
-        calls += res["usage"]["calls"]; toks += res["usage"]["input_tokens"] + res["usage"]["output_tokens"]
+        calls += res["usage"]["model_calls"]; toks += res["usage"]["input_tokens"] + res["usage"]["output_tokens"]
+        cascade_codes += len(res["prior"]["accepted_without_navigator"])
         rows.append((note.note_id, sorted(auto), sorted(res["review_codes"]), sorted(gold), res["decision"]["route"]))
     n = len(paths)
     P, R, F = _prf(tp, fp, fn)
-    print(f"mode={team.llm.name}  engine={args.engine}  notes={n}")
+    summary = {"mode": team.llm.name, "engine": engine, "prior": prior_tag, "notes": n, "precision": P, "recall": R,
+               "f1": F, "recall_with_review": tp2 / (tp2 + fn2) if tp2 + fn2 else 0,
+               "review_codes_per_chart": review_load / n, "auto_finalized": auto_charts,
+               "auto_finalized_exact": auto_exact, "first_listed_correct": first_ok, "model_calls": calls,
+               "model_calls_kind": "measured" if not team.llm.offline else "llm-equivalent (offline, counted)",
+               "llm_tokens": toks, "codes_accepted_without_navigator": cascade_codes, "rows": rows}
+    tag = "" if prior_tag == "none" else "_cascade"
+    with open(os.path.join(out, f"eval_summary_{team.llm.name}_{engine}{tag}.json"), "w") as f:
+        json.dump(summary, f, indent=2)
+    if not verbose:
+        return summary
+    print(f"mode={team.llm.name}  engine={engine}  prior={prior_tag}  notes={n}")
     print(f"{'note':<30} {'auto-accepted':<32} {'review':<22} {'gold':<32} route")
     for nid, a, r, g, route in rows:
         mark = "OK " if set(a) == set(g) else "   "
@@ -76,13 +100,45 @@ def cmd_eval(args):
     print(f"review load           {review_load / n:.2f} codes/chart")
     print(f"auto-finalized charts {auto_charts}/{n}, of which exactly correct {auto_exact}/{auto_charts or 1}")
     print(f"first-listed correct  {first_ok}/{n}")
-    print(f"LLM usage             {calls} calls, {toks} tokens ({calls / n:.1f} calls/chart)")
-    summary = {"mode": team.llm.name, "engine": args.engine, "notes": n, "precision": P, "recall": R, "f1": F,
-               "recall_with_review": tp2 / (tp2 + fn2) if tp2 + fn2 else 0, "review_codes_per_chart": review_load / n,
-               "auto_finalized": auto_charts, "auto_finalized_exact": auto_exact, "first_listed_correct": first_ok,
-               "llm_calls": calls, "llm_tokens": toks, "rows": rows}
-    with open(os.path.join(args.out, f"eval_summary_{team.llm.name}_{args.engine}.json"), "w") as f:
-        json.dump(summary, f, indent=2)
+    kind = "measured" if not team.llm.offline else "LLM-equivalent, counted offline"
+    print(f"model calls           {calls} ({calls / n:.1f}/chart, {kind}), {toks} tokens")
+    if prior_tag != "none":
+        print(f"cascade               {cascade_codes} codes accepted without a navigator call")
+    return summary
+
+
+def _label(spec: str) -> str:
+    if spec == "none":
+        return "off"
+    kind, _, arg = spec.partition(":")
+    return kind if kind != "json" else os.path.splitext(os.path.basename(arg))[0]
+
+
+def cmd_cascade_report(args):
+    """Same notes, same thresholds: no prior vs each given prior. Writes outputs/<set>_<prior>/ and a markdown table."""
+    priors = ["none"] + (args.prior or ["knn:data/notes"])
+    lines = ["| Set | Prior | Auto-accepted P / R / F1 | Recall incl. review | Auto-finalized (exact) | "
+             "Model calls / chart | Codes that skipped the Navigator |", "|---|---|---|---|---|---|---|"]
+    for d in args.dirs:
+        name = os.path.basename(os.path.normpath(d))
+        name = {"notes": "dev", "notes_holdout": "holdout"}.get(name, name)
+        for prior in priors:
+            a = argparse.Namespace(**{**vars(args), "prior": prior})
+            out = os.path.join(args.out, name if prior == "none" else f"{name}_{_label(prior)}")
+            os.makedirs(out, exist_ok=True)
+            sm = evaluate(_team(a), d, args.engine, out, prior, verbose=False)
+            lines.append(f"| {name} ({sm['notes']}) | {_label(prior)} | "
+                         f"{sm['precision']:.2f} / {sm['recall']:.2f} / {sm['f1']:.2f} | "
+                         f"{sm['recall_with_review']:.2f} | {sm['auto_finalized']}/{sm['notes']} "
+                         f"({sm['auto_finalized_exact']}) | {sm['model_calls'] / sm['notes']:.1f} | "
+                         f"{sm['codes_accepted_without_navigator']} |")
+    kind = "counted offline as LLM-equivalent calls" if os.getenv("MEDCODING_LLM", "mock") == "mock" else "measured"
+    lines += ["", f"Thresholds: accept_prob={args.accept_prob}, min_evidence={args.min_evidence}, top_k={args.top_k}. "
+              f"Model calls {kind}."]
+    text = "\n".join(lines) + "\n"
+    with open(os.path.join(args.out, "cascade_report.md"), "w") as f:
+        f.write(text)
+    print(text)
 
 
 def main(argv=None):
@@ -92,11 +148,20 @@ def main(argv=None):
     r.add_argument("note")
     e = sub.add_parser("eval")
     e.add_argument("dir")
-    for x in (r, e):
+    c = sub.add_parser("cascade-report")
+    c.add_argument("dirs", nargs="+")
+    for x in (r, e, c):
         x.add_argument("--engine", choices=["python", "langgraph"], default="python")
         x.add_argument("--out", default="outputs")
+        if x is c:
+            x.add_argument("--prior", action="append", help="repeatable: knn:<dir> | json:<file>")
+        else:
+            x.add_argument("--prior", default=None, help="none | knn:<dir of labelled notes> | json:<predictions file>")
+        x.add_argument("--accept-prob", type=float, default=CascadeConfig.accept_prob)
+        x.add_argument("--min-evidence", type=float, default=CascadeConfig.min_evidence)
+        x.add_argument("--top-k", type=int, default=CascadeConfig.top_k)
     args = ap.parse_args(argv)
-    {"run": cmd_run, "eval": cmd_eval}[args.cmd](args)
+    {"run": cmd_run, "eval": cmd_eval, "cascade-report": cmd_cascade_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

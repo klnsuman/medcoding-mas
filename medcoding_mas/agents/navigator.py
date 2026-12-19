@@ -94,10 +94,18 @@ class HierarchyNavigator:
 
     # ---------- main ----------
     def run(self, f: Finding, budget: Budget, audit, setting: str, hint: str | None = None,
-            exclude: set[str] | None = None) -> CodeChoice | None:
+            exclude: set[str] | None = None, extra: list[str] | None = None,
+            extra_min: float = 0.0) -> CodeChoice | None:
+        """`extra`: codes suggested by an upstream classifier prior. Only those with some evidence in this
+        finding (score >= extra_min) join its closed candidate list, so a prior code meant for another finding
+        does not widen every shortlist (which would also cost extra calls)."""
         exclude = exclude or set()
         query = self.query_for(f, hint)
         cands, from_index, entry = self.candidates(f, query, exclude)
+        extra = [c for c in (extra or []) if c not in exclude and self.kb.is_billable(c)
+                 and self.score(query, c, from_index, entry) >= extra_min]
+        added = [c for c in extra if c not in cands]
+        cands += added
         if not cands:
             audit.log(self.name, "no_candidates", finding=f.fid, query=query)
             return None
@@ -107,10 +115,36 @@ class HierarchyNavigator:
             decisive = max(0.0, min(1.0, (s1 - s2) * 4 + (0.4 if s1 > 0.8 else 0.0)
                                     + (0.3 if best in entry else 0.0)))
             choice = self._choice(best, f, decisive, mode="offline-heuristic")
+            planned = self.planned_calls(ranked, best, extra)
+            budget.count_offline(planned)
             audit.log(self.name, "navigate", finding=f.fid, query=query, mode="offline-heuristic",
-                      top=[(c, round(s, 3)) for s, c in ranked[:5]], chosen=best)
+                      top=[(c, round(s, 3)) for s, c in ranked[:5]], chosen=best, prior_candidates=added,
+                      llm_equiv_calls=planned)
             return choice
-        return self._llm(f, query, ranked, budget, audit, setting)
+        return self._llm(f, query, ranked, budget, audit, setting, extra)
+
+    def _shortlist(self, ranked, extra: list[str] | None) -> list[str]:
+        short = [c for _, c in ranked[:SUBTREE_MAX]]
+        ranked_codes = {c for _, c in ranked}
+        for c in extra or []:          # prior codes always reach the model, even when they rank low lexically
+            if c in ranked_codes and c not in short:
+                short = short[:-1] + [c] if len(short) >= SUBTREE_MAX else short + [c]
+        return short
+
+    def planned_calls(self, ranked, best: str, extra: list[str] | None = None) -> int:
+        """How many calls `_llm` makes for this shortlist if the model follows the path to `best`:
+        1 for a flat list, else 1 for the category plus 1 per level until a list of <= SUBTREE_MAX leaves."""
+        shortlist = self._shortlist(ranked, extra)
+        if len({self.kb.category(c) for c in shortlist}) <= 6:
+            return 1
+        path = list(reversed(self.kb.ancestors(best))) + [best]
+        node, n = self.kb.category(best), 1
+        while not self.kb.is_billable(node):
+            n += 1
+            if len(self.kb.leaf_descendants(node)) <= SUBTREE_MAX or node not in path:
+                break
+            node = path[path.index(node) + 1]
+        return n
 
     def _choice(self, code: str, f: Finding, decisive: float, mode: str, rationale: str = "") -> CodeChoice:
         desc = self.kb.describe(code)
@@ -123,10 +157,11 @@ class HierarchyNavigator:
     def _render(self, codes: list[str]) -> str:
         return "\n".join(f"- {c}: {self.kb.full_text(c)}" for c in codes)
 
-    def _llm(self, f: Finding, query: str, ranked, budget: Budget, audit, setting: str) -> CodeChoice | None:
+    def _llm(self, f: Finding, query: str, ranked, budget: Budget, audit, setting: str,
+             extra: list[str] | None = None) -> CodeChoice | None:
         evidence = (f"Finding: {f.quote!r} (assertion={f.assertion}, laterality={f.laterality}, "
                     f"episode={f.encounter}, details={f.attributes})\nNormalised: {f.concept}\nSetting: {setting}")
-        shortlist = [c for _, c in ranked[:SUBTREE_MAX]]
+        shortlist = self._shortlist(ranked, extra)
         # If the shortlist spans one small subtree, show it flat; otherwise descend category -> leaf.
         cats = sorted({self.kb.category(c) for c in shortlist})
         if len(shortlist) <= SUBTREE_MAX and len(cats) <= 6:

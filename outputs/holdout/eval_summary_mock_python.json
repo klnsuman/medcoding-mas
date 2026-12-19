@@ -1,6 +1,7 @@
 {
   "mode": "mock",
   "engine": "python",
+  "prior": "none",
   "notes": 7,
   "precision": 0.7,
   "recall": 0.4666666666666667,
@@ -10,8 +11,10 @@
   "auto_finalized": 2,
   "auto_finalized_exact": 1,
   "first_listed_correct": 5,
-  "llm_calls": 0,
+  "model_calls": 50,
+  "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
+  "codes_accepted_without_navigator": 0,
   "rows": [
     [
       "h01_copd_smoker",

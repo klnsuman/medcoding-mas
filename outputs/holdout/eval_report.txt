@@ -1,4 +1,4 @@
-mode=mock  engine=python  notes=7
+mode=mock  engine=python  prior=none  notes=7
 note                           auto-accepted                    review                 gold                             route
    h01_copd_smoker             F17.200,J44.1                    R06.2                  F17.210,J44.1                    human_review
    h02_finger_laceration                                        S60.00XA,S61.211A      S61.211A,W26.0XXA                human_review
@@ -13,4 +13,4 @@ recall incl. review   R=0.667  (codes a human reviewer gets to see)
 review load           1.29 codes/chart
 auto-finalized charts 2/7, of which exactly correct 1/2
 first-listed correct  5/7
-LLM usage             0 calls, 0 tokens (0.0 calls/chart)
+model calls           50 (7.1/chart, LLM-equivalent, counted offline), 0 tokens
