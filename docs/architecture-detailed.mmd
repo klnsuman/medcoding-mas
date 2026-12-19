@@ -1,0 +1,66 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 360
+    nodeSpacing: 30
+    rankSpacing: 45
+---
+flowchart TD
+  N[Clinical note] --> X[Evidence Extractor]
+
+  subgraph EX [Extraction outputs, one finding per codeable statement]
+    direction LR
+    X1[Grounded span<br/>exact quote + offsets]
+    X2[Assertion<br/>present / negated]
+    X3[Temporality, experiencer, certainty<br/>historical / family / uncertain]
+    X4[Detail<br/>laterality, episode, acuity]
+  end
+  X --> X1 & X2 & X3 & X4
+  X1 & X2 & X3 & X4 --> S[Supervisor<br/>assertion policy, one job per finding, budget]
+  S -.->|negated, or uncertain in outpatient/ED:<br/>skipped and logged| AU
+
+  subgraph NAV [Parallel hierarchy navigation]
+    direction LR
+    V1[Navigator<br/>finding 1]
+    V2[Navigator<br/>finding 2]
+    VN[Navigator<br/>finding N]
+  end
+  S --> V1 & V2 & VN
+  V1 & V2 & VN --> R[Parent-child code resolution<br/>Index entry, then tabular descent to a billable leaf,<br/>closed list only]
+  R --> P[Candidate code pool<br/>one code per finding, with path + decisiveness]
+
+  P --> G[Guideline Engine, deterministic<br/>combine, then check]
+  subgraph RULES [Deterministic validation, each rule with an OGCR citation]
+    direction LR
+    G1[Combination codes<br/>HTN+CKD, HTN+HF, DM+CKD]
+    G2[Tabular instructional notes<br/>Excludes1, code first, use additional]
+    G3[Specificity<br/>laterality, 7th character,<br/>redundant parent or unspecified sibling]
+    G4[Evidence and setting<br/>grounded, negated, history, family,<br/>uncertain by setting, integral symptom]
+  end
+  G --> G1 & G2 & G3 & G4
+  G1 & G2 & G3 & G4 --> Q{Needs judgement?<br/>warning or low confidence}
+  Q -->|yes| C[Evidence Critic, LLM<br/>one batched call:<br/>support / reject / more specific]
+  Q -->|no: clean or blocked by a rule| A
+  C --> A{{Arbiter<br/>decides per code}}
+
+  A -->|Repair: fixable block or 'more specific',<br/>typed hint, max 2 rounds| V1
+  A -->|Accept| F[Finalize and sequencing<br/>first-listed code, code first / use additional]
+  A -->|Review: plausible but uncertain,<br/>or unresolved after 2 repairs| F
+  A -->|Reject: rule says do not report| RJ[Rejected codes<br/>with rule + citation]
+
+  F --> D{All codes accepted<br/>and budget not exhausted?}
+  D -->|yes| AF([Auto-finalize chart])
+  D -->|no| HR([Human review queue])
+
+  F --> AU[(Audit and provenance store<br/>append-only, every agent step)]
+  RJ --> AU
+  AU --> O[result.json + audit.jsonl]
+
+  classDef agent fill:#e8f0fe,stroke:#3b6fd4,color:#111
+  classDef rules fill:#eef7ee,stroke:#3c8c4a,color:#111
+  classDef arb fill:#fff4dc,stroke:#c98a12,color:#111,stroke-width:2px
+  classDef out fill:#f3f3f3,stroke:#666,color:#111
+  class X,S,V1,V2,VN,R,C agent
+  class G,G1,G2,G3,G4,F rules
+  class A,Q,D arb
+  class N,X1,X2,X3,X4,P,RJ,AU,O,AF,HR out

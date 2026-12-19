@@ -20,6 +20,8 @@ and an Arbiter settles disagreements with "when in doubt, exclude". It works, bu
 One left-to-right pass per chart. The Arbiter decides each code separately; only after that is the whole chart
 routed to auto-finalize or human review. Every code, including review and rejected ones, ends up in the output
 and the audit trail. Source: [docs/architecture.mmd](docs/architecture.mmd), image: [docs/architecture.png](docs/architecture.png).
+For a deep dive (extraction outputs, the four rule groups, when the Critic is skipped, the audit store), see the
+detailed view: [docs/architecture-detailed.png](docs/architecture-detailed.png), source [docs/architecture-detailed.mmd](docs/architecture-detailed.mmd).
 
 ```mermaid
 flowchart LR
