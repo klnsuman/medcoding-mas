@@ -17,16 +17,37 @@ and an Arbiter settles disagreements with "when in doubt, exclude". It works, bu
 
 ## 2. The design in one picture
 
+One left-to-right pass per chart. The Arbiter decides each code separately; only after that is the whole chart
+routed to auto-finalize or human review. Every code, including review and rejected ones, ends up in the output
+and the audit trail. Source: [docs/architecture.mmd](docs/architecture.mmd), image: [docs/architecture.png](docs/architecture.png).
+
 ```mermaid
 flowchart LR
-  N[Note] --> X[Evidence Extractor<br/>grounded spans + assertion]
-  X --> S[Supervisor<br/>assertion policy, fan-out, budget]
-  S -->|one worker per finding, parallel| V[Hierarchy Navigator<br/>Index -> Tabular, closed world]
+  N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
+  X --> S[Supervisor<br/>assertion policy + fan-out]
+  subgraph P [Parallel hierarchy navigation]
+    V[Hierarchy Navigator × N<br/>resolve code candidates]
+  end
+  S --> V
   V --> G[Guideline Engine<br/>combine + check, deterministic]
-  G --> C[Evidence Critic<br/>only unsettled codes, one batched call]
-  C --> A[Arbiter<br/>confidence + accept / repair / review / reject]
-  A -->|repair: typed hint, max 2 rounds| V
-  A --> F[Finalize<br/>sequence + chart route + audit]
+  G --> C[Evidence Critic<br/>only codes the rules could not settle]
+  C --> A{{Arbiter<br/>decides per code}}
+  A -->|Repair: typed hint,<br/>max 2 rounds| V
+  A -->|Accept| F[Finalize<br/>sequence codes,<br/>route the chart]
+  A -->|Review| F
+  A -->|Reject: rule + citation| O
+  F --> O[Output: result.json + audit JSONL<br/>accepted, review and rejected codes,<br/>each with evidence span, hierarchy path,<br/>rule hits and confidence]
+  F -->|every code accepted| AF([Chart: auto-finalize])
+  F -->|any code in review,<br/>or budget used up| HR([Chart: human review])
+
+  classDef agent fill:#e8f0fe,stroke:#3b6fd4,color:#111
+  classDef rules fill:#eef7ee,stroke:#3c8c4a,color:#111
+  classDef arb fill:#fff4dc,stroke:#c98a12,color:#111,stroke-width:2px
+  classDef out fill:#f3f3f3,stroke:#666,color:#111
+  class X,S,V,C agent
+  class G,F rules
+  class A arb
+  class N,O,AF,HR out
 ```
 
 ## 3. Agents and why each one makes the system smarter

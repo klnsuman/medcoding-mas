@@ -8,14 +8,9 @@ Design, tradeoffs, evaluation plan and interview questions: **[DESIGN.md](DESIGN
 
 ## What it does
 
-```
-note ─► Evidence Extractor ─► Supervisor (assertion policy, fan-out) ─► Hierarchy Navigator ×N (parallel)
-                                                                              │
-     finalize ◄─ Arbiter (accept / repair / review / reject) ◄─ Evidence Critic ◄─ Guideline Engine
-        │                         │ repair (wrong side, wrong 7th char, family vs patient…) ─► Navigator
-        ▼
- ordered codes + per-code evidence span + hierarchy path + rule hits + confidence + chart route + audit JSONL
-```
+![Architecture: note to Extractor, Supervisor, parallel Navigators, Guideline Engine, Critic, then a per-code Arbiter that repairs, accepts, reviews or rejects](docs/architecture.png)
+
+Editable source: [docs/architecture.mmd](docs/architecture.mmd) (Mermaid; also rendered inline in [DESIGN.md](DESIGN.md)).
 
 Every output code carries: the exact text span that supports it, the tabular path walked to reach it, the
 rules that fired (with guideline section), its confidence, and its status (`accepted`, `review`, `rejected`).
@@ -93,6 +88,7 @@ data/
   index_seed.json  46-entry stand-in for the CDC Alphabetic Index (the sandbox could not download the real one)
   notes/           11 synthetic dev notes with gold codes
   notes_holdout/   7 synthetic held-out notes
+docs/              architecture diagram (Mermaid source + PNG)
 outputs/           results, audit trails and eval reports from the runs above
 tests/test_core.py
 ```
