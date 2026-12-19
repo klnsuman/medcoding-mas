@@ -17,30 +17,30 @@ and an Arbiter settles disagreements with "when in doubt, exclude". It works, bu
 
 ## 2. The design in one picture
 
-One left-to-right pass per chart. The Arbiter decides each code separately; only after that is the whole chart
+One pass per chart, top to bottom. The Arbiter decides each code separately; only after that is the whole chart
 routed to auto-finalize or human review. Every code, including review and rejected ones, ends up in the output
 and the audit trail. Source: [docs/architecture.mmd](docs/architecture.mmd), image: [docs/architecture.png](docs/architecture.png).
 For a deep dive (extraction outputs, the four rule groups, when the Critic is skipped, the audit store), see the
 detailed view: [docs/architecture-detailed.png](docs/architecture-detailed.png), source [docs/architecture-detailed.mmd](docs/architecture-detailed.mmd).
 
 ```mermaid
-flowchart LR
+flowchart TD
   N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
   X --> S[Supervisor<br/>assertion policy + fan-out]
   subgraph P [Parallel hierarchy navigation]
-    V[Hierarchy Navigator × N<br/>resolve code candidates]
+    V[Hierarchy Navigator × N<br/>one per finding]
   end
   S --> V
   V --> G[Guideline Engine<br/>combine + check, deterministic]
-  G --> C[Evidence Critic<br/>only codes the rules could not settle]
+  G --> C[Evidence Critic<br/>only codes the rules<br/>could not settle]
   C --> A{{Arbiter<br/>decides per code}}
-  A -->|Repair: typed hint,<br/>max 2 rounds| V
+  A -->|Repair<br/>max 2 rounds| V
   A -->|Accept| F[Finalize<br/>sequence codes,<br/>route the chart]
   A -->|Review| F
-  A -->|Reject: rule + citation| O
-  F --> O[Output: result.json + audit JSONL<br/>accepted, review and rejected codes,<br/>each with evidence span, hierarchy path,<br/>rule hits and confidence]
-  F -->|every code accepted| AF([Chart: auto-finalize])
-  F -->|any code in review,<br/>or budget used up| HR([Chart: human review])
+  A -->|Reject<br/>rule + citation| O
+  F --> O[Output<br/>result.json + audit JSONL<br/>all codes with evidence,<br/>path, rules, confidence]
+  F -->|all accepted| AF([Auto-finalize])
+  F -->|any in review| HR([Human review])
 
   classDef agent fill:#e8f0fe,stroke:#3b6fd4,color:#111
   classDef rules fill:#eef7ee,stroke:#3c8c4a,color:#111
