@@ -1,0 +1,161 @@
+{
+  "note_id": "m02_ed_ankle_nursing_htn",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "S93.402A",
+      "description": "Sprain of unspecified ligament of left ankle, initial encounter",
+      "finding_ids": [
+        "D3.F1"
+      ],
+      "path": [
+        "19",
+        "S90-S99",
+        "S93",
+        "S93.4",
+        "S93.40",
+        "S93.402",
+        "S93.402A"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.85,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "I10",
+      "description": "Essential (primary) hypertension",
+      "finding_ids": [
+        "D2.F1"
+      ],
+      "path": [
+        "9",
+        "I10-I1A",
+        "I10"
+      ],
+      "decisiveness": 0.718,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.759,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "NON_PROVIDER_SOURCE: only documented in nursing; needs provider documentation"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "S93.402A"
+  ],
+  "review_codes": [
+    "I10"
+  ],
+  "rejected": [],
+  "findings": {
+    "D3.F1": {
+      "fid": "D3.F1",
+      "quote": "Sprain of left ankle",
+      "start": 159,
+      "end": 179,
+      "concept": "sprain of left ankle initial encounter",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": "left",
+      "encounter": "initial",
+      "attributes": [
+        "initial encounter"
+      ],
+      "in_assessment": true,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "D2.F1": {
+      "fid": "D2.F1",
+      "quote": "Patient states history of hypertension",
+      "start": 274,
+      "end": 312,
+      "concept": "patient states of hypertension",
+      "assertion": "present",
+      "section": "body",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "D2",
+      "note_type": "nursing",
+      "trust": 0.4,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "I10"
+    ]
+  },
+  "documents": {
+    "read": [
+      [
+        "D3",
+        "ed_physician"
+      ],
+      [
+        "D2",
+        "nursing"
+      ],
+      [
+        "D1",
+        "triage"
+      ]
+    ],
+    "skipped": []
+  },
+  "prior": {
+    "top": [
+      [
+        "E10.9",
+        0.771
+      ],
+      [
+        "S93.402A",
+        0.771
+      ],
+      [
+        "Z96.41",
+        0.771
+      ],
+      [
+        "I10",
+        0.115
+      ],
+      [
+        "J18.9",
+        0.115
+      ]
+    ],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 6,
+    "model_calls": 6
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

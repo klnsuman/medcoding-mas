@@ -1,0 +1,26 @@
+{
+  "account_id": "h08_ed_migraine_multi",
+  "setting": "ed",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "note_type": "triage",
+      "text": "Chief complaint: severe headache with nausea since this morning. Possible migraine."
+    },
+    {
+      "doc_id": "D2",
+      "note_type": "nursing",
+      "text": "Lights dimmed. Patient vomited once. Pain 8/10."
+    },
+    {
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "text": "HPI: 31-year-old with a history of migraines presents with throbbing headache, photophobia and nausea, similar to prior episodes. No aura.\nAssessment:\n1. Migraine without aura, not intractable.\nPlan: IV fluids, metoclopramide, discharge when improved."
+    }
+  ],
+  "gold_codes": [
+    "G43.009"
+  ],
+  "gold_first": "G43.009",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

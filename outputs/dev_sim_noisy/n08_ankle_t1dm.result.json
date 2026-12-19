@@ -18,15 +18,15 @@
         "S93.402",
         "S93.402A"
       ],
-      "decisiveness": 0.928,
+      "decisiveness": 0.929,
       "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.814,
+      "confidence": 0.815,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.928, evidence score 0.72, no navigator call"
+        "cascade: prior p=0.929, evidence score 0.72, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -99,7 +99,11 @@
       "laterality": "left",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -112,7 +116,11 @@
       "laterality": "left",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -127,7 +135,11 @@
       "attributes": [
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -140,7 +152,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -153,7 +169,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -162,36 +182,27 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "S93.124A",
-        0.954
-      ],
-      [
         "Z96.41",
-        0.932
+        0.981
       ],
       [
         "S93.402A",
-        0.928
-      ],
-      [
-        "S61.211A",
-        0.91
+        0.929
       ],
       [
         "E10.9",
-        0.459
+        0.562
       ]
     ],
     "accepted_without_navigator": [
       "S93.402A"
     ],
     "unsupported": [
-      "S93.124A",
-      "Z96.41",
-      "S61.211A"
+      "Z96.41"
     ]
   },
   "usage": {

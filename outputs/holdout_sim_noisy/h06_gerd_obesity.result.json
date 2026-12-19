@@ -15,15 +15,15 @@
         "E66",
         "E66.9"
       ],
-      "decisiveness": 0.974,
+      "decisiveness": 0.989,
       "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.987,
+      "confidence": 0.994,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.974, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.989, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -44,11 +44,11 @@
       "used_default": false,
       "source": "navigator",
       "rule_ids": [],
-      "confidence": 0.525,
+      "confidence": 0.425,
       "status": "review",
       "reasons": [
         "navigator:offline-heuristic",
-        "confidence 0.525"
+        "PRIOR_DISAGREE: classifier prior preferred Z68.32 for this finding"
       ],
       "anchor_ids": []
     },
@@ -122,7 +122,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -135,7 +139,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -148,7 +156,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -161,7 +173,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -173,30 +189,33 @@
       "Z72.4"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "E66.9",
-        0.974
-      ],
-      [
-        "Z68.45",
-        0.957
+        0.989
       ],
       [
         "Z68.32",
-        0.432
+        0.984
       ],
       [
         "K21.9",
-        0.404
+        0.935
+      ],
+      [
+        "K21.00",
+        0.914
       ]
     ],
     "accepted_without_navigator": [
       "E66.9"
     ],
     "unsupported": [
-      "Z68.45"
+      "Z68.32",
+      "K21.9",
+      "K21.00"
     ]
   },
   "usage": {

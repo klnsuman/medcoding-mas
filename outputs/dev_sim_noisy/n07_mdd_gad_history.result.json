@@ -4,8 +4,8 @@
   "llm": "mock",
   "codes": [
     {
-      "code": "F33.1",
-      "description": "Major depressive disorder, recurrent, moderate",
+      "code": "F33.42",
+      "description": "Major depressive disorder, recurrent, in full remission",
       "finding_ids": [
         "F3"
       ],
@@ -13,17 +13,18 @@
         "5",
         "F30-F39",
         "F33",
-        "F33.1"
+        "F33.4",
+        "F33.42"
       ],
-      "decisiveness": 0.952,
+      "decisiveness": 0.929,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.976,
+      "confidence": 0.965,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.952, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.929, evidence score 0.63, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -91,23 +92,21 @@
       "used_default": false,
       "source": "navigator",
       "rule_ids": [],
-      "confidence": 0.844,
-      "status": "review",
+      "confidence": 0.944,
+      "status": "accepted",
       "reasons": [
-        "navigator:offline-heuristic",
-        "PRIOR_DISAGREE: classifier prior preferred Z80.59 for this finding"
+        "navigator:offline-heuristic"
       ],
       "anchor_ids": []
     }
   ],
   "final_codes": [
-    "F33.1",
+    "F33.42",
     "F41.1",
-    "Z87.891"
-  ],
-  "review_codes": [
+    "Z87.891",
     "Z80.0"
   ],
+  "review_codes": [],
   "rejected": [],
   "findings": {
     "F1": {
@@ -121,7 +120,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -134,7 +137,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -152,7 +159,11 @@
         "recurrent",
         "moderate"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -165,47 +176,51 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
   "decision": {
-    "auto_finalize": false,
-    "route": "human_review",
-    "review_codes": [
-      "Z80.0"
-    ]
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "Z87.891",
-        0.969
-      ],
-      [
-        "N18.4",
-        0.966
-      ],
-      [
-        "F33.1",
-        0.952
-      ],
-      [
-        "Z80.59",
-        0.927
-      ],
-      [
         "Z80.0",
-        0.629
+        0.938
+      ],
+      [
+        "Z87.891",
+        0.936
+      ],
+      [
+        "F33.42",
+        0.929
+      ],
+      [
+        "Z80.43",
+        0.929
+      ],
+      [
+        "F41.3",
+        0.906
       ]
     ],
     "accepted_without_navigator": [
-      "F33.1"
+      "F33.42"
     ],
     "unsupported": [
+      "Z80.0",
       "Z87.891",
-      "N18.4",
-      "Z80.59"
+      "Z80.43",
+      "F41.3"
     ]
   },
   "usage": {
@@ -213,8 +228,8 @@
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 7,
-    "model_calls": 7
+    "offline_equiv_calls": 6,
+    "model_calls": 6
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

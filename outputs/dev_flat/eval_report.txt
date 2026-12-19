@@ -1,0 +1,23 @@
+mode=mock  engine=python  prior=none  notes=14
+note                           auto-accepted                    review                 gold                             route
+   m01_ed_pneumonia_dm         J18.9                            E11.9                  E11.9,J18.9                      human_review
+   m02_ed_ankle_nursing_htn    I10,S93.402A                                            S93.402A,W00.0XXA                auto_finalize
+OK m03_ed_uti_conflict         B96.20,N39.0                                            B96.20,N39.0                     auto_finalize
+   n01_dm_ckd_htn              E11.22,I12.9,N18.31              Z79.84                 E11.22,I12.9,N18.31,Z79.84       human_review
+OK n02_pneumonia_asthma        J18.9,J45.20                                            J18.9,J45.20                     auto_finalize
+   n03_radius_fracture         W11.XXXA                         S52.501A               S52.501A,W11.XXXA                human_review
+OK n04_chest_pain_ro           R07.9                                                   R07.9                            auto_finalize
+OK n05_hf_htn_ckd              I13.0,I50.23,N18.4                                      I13.0,I50.23,N18.4               auto_finalize
+OK n06_appendicitis            K35.80                                                  K35.80                           auto_finalize
+OK n07_mdd_gad_history         F33.1,F41.1,Z80.0,Z87.891                               F33.1,F41.1,Z80.0,Z87.891        auto_finalize
+OK n08_ankle_t1dm              E10.9,S93.402A,Z96.41                                   E10.9,S93.402A,Z96.41            auto_finalize
+OK n09_uti_ecoli               B96.20,N39.0                                            B96.20,N39.0                     auto_finalize
+OK n10_migraine                G43.009                                                 G43.009                          auto_finalize
+OK n11_probable_pneumonia_inpt I10,J18.9                                               I10,J18.9                        auto_finalize
+
+auto-accepted codes   micro P=0.964 R=0.871 F1=0.915  (tp=27 fp=1 fn=4)
+recall incl. review   R=0.968  (codes a human reviewer gets to see)
+review load           0.21 codes/chart
+auto-finalized charts 11/14, of which exactly correct 10/11
+first-listed correct  14/14
+model calls           111 (7.9/chart, LLM-equivalent, counted offline), 0 tokens

@@ -1,13 +1,13 @@
-{"t": 0.036, "note_id": "n10_migraine", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 5}
-{"t": 0.036, "note_id": "n10_migraine", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["G43.009", 0.948]], "dropped": []}
-{"t": 0.036, "note_id": "n10_migraine", "agent": "supervisor", "action": "skip", "finding": "F2", "quote": "No fever", "why": "negated"}
-{"t": 0.036, "note_id": "n10_migraine", "agent": "supervisor", "action": "skip", "finding": "F4", "quote": "not intractable", "why": "negated"}
-{"t": 0.05, "note_id": "n10_migraine", "agent": "supervisor", "action": "cascade_accept", "finding": "F3", "quote": "Migraine without aura", "code": "G43.009", "prob": 0.948, "evidence": 1.0}
-{"t": 0.05, "note_id": "n10_migraine", "agent": "supervisor", "action": "cascade", "accepted": ["G43.009"], "to_agents": 2, "prior_candidates": ["G43.009"]}
-{"t": 0.05, "note_id": "n10_migraine", "agent": "supervisor", "action": "plan", "n_findings": 5, "n_workers": 2, "effort": "small"}
-{"t": 0.074, "note_id": "n10_migraine", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "31-year-old with a typical migraine headache", "mode": "offline-heuristic", "top": [["R51.9", 0.164], ["G43.919", 0.024], ["G43.909", 0.003], ["G43.911", -0.042], ["G43.901", -0.061]], "chosen": "R51.9", "prior_candidates": [], "llm_equiv_calls": 1}
-{"t": 0.075, "note_id": "n10_migraine", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F5", "query": "without status migrainosus without status migrainosus", "mode": "offline-heuristic", "top": [["G43.919", 0.836], ["G43.819", 0.808], ["G43.909", 0.803], ["G43.809", 0.774], ["G43.019", 0.751]], "chosen": "G43.919", "prior_candidates": [], "llm_equiv_calls": 1}
-{"t": 0.076, "note_id": "n10_migraine", "agent": "guideline_engine", "action": "combine", "rule": "UNSPEC_SIBLING_REDUNDANT", "citation": "OGCR I.B.2", "from": ["G43.919"], "to": "G43.009"}
-{"t": 0.076, "note_id": "n10_migraine", "agent": "guideline_engine", "action": "check", "issues": [{"code": "R51.9", "rule_id": "SYMPTOM_INTEGRAL", "severity": "block", "message": "routinely part of G43.009", "citation": "OGCR I.B.5", "fix": {"action": "drop"}}]}
-{"t": 0.076, "note_id": "n10_migraine", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"G43.009": ["accepted", 0.974], "R51.9": ["rejected", 0.778]}, "repairs": []}
-{"t": 0.077, "note_id": "n10_migraine", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["G43.009"], "review": []}
+{"t": 0.033, "note_id": "n10_migraine", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 5}
+{"t": 0.034, "note_id": "n10_migraine", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["G43.009", 0.92]], "dropped": []}
+{"t": 0.034, "note_id": "n10_migraine", "agent": "supervisor", "action": "skip", "finding": "F2", "quote": "No fever", "why": "negated"}
+{"t": 0.034, "note_id": "n10_migraine", "agent": "supervisor", "action": "skip", "finding": "F4", "quote": "not intractable", "why": "negated"}
+{"t": 0.049, "note_id": "n10_migraine", "agent": "supervisor", "action": "cascade_accept", "finding": "F3", "quote": "Migraine without aura", "code": "G43.009", "prob": 0.92, "evidence": 1.0}
+{"t": 0.049, "note_id": "n10_migraine", "agent": "supervisor", "action": "cascade", "accepted": ["G43.009"], "to_agents": 2, "prior_candidates": ["G43.009"]}
+{"t": 0.049, "note_id": "n10_migraine", "agent": "supervisor", "action": "plan", "n_findings": 5, "n_workers": 2, "effort": "small"}
+{"t": 0.067, "note_id": "n10_migraine", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "31-year-old with a typical migraine headache", "mode": "offline-heuristic", "top": [["R51.9", 0.164], ["G43.919", 0.024], ["G43.909", 0.003], ["G43.911", -0.042], ["G43.901", -0.061]], "chosen": "R51.9", "prior_candidates": [], "llm_equiv_calls": 1}
+{"t": 0.073, "note_id": "n10_migraine", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F5", "query": "without status migrainosus without status migrainosus", "mode": "offline-heuristic", "top": [["G43.919", 0.836], ["G43.819", 0.808], ["G43.909", 0.803], ["G43.809", 0.774], ["G43.019", 0.751]], "chosen": "G43.919", "prior_candidates": [], "llm_equiv_calls": 1}
+{"t": 0.073, "note_id": "n10_migraine", "agent": "guideline_engine", "action": "combine", "rule": "UNSPEC_SIBLING_REDUNDANT", "citation": "OGCR I.B.2", "from": ["G43.919"], "to": "G43.009"}
+{"t": 0.074, "note_id": "n10_migraine", "agent": "guideline_engine", "action": "check", "issues": [{"code": "R51.9", "rule_id": "SYMPTOM_INTEGRAL", "severity": "block", "message": "routinely part of G43.009", "citation": "OGCR I.B.5", "fix": {"action": "drop"}}]}
+{"t": 0.074, "note_id": "n10_migraine", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"G43.009": ["accepted", 0.96], "R51.9": ["rejected", 0.778]}, "repairs": []}
+{"t": 0.075, "note_id": "n10_migraine", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["G43.009"], "review": []}

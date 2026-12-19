@@ -15,15 +15,15 @@
         "E78",
         "E78.5"
       ],
-      "decisiveness": 0.935,
+      "decisiveness": 0.955,
       "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.968,
+      "confidence": 0.978,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.935, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.955, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -72,7 +72,7 @@
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.928, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.937, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -97,7 +97,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -110,7 +114,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -123,7 +131,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -136,7 +148,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -147,19 +163,20 @@
       "E03.9"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "E78.5",
-        0.935
+        0.955
       ],
       [
         "E55.9",
-        0.928
+        0.937
       ],
       [
         "E03.9",
-        0.682
+        0.615
       ]
     ],
     "accepted_without_navigator": [

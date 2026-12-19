@@ -1,0 +1,27 @@
+{
+  "account_id": "h09_ed_asthma_smoker",
+  "setting": "ed",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "note_type": "triage",
+      "text": "Chief complaint: shortness of breath and wheezing. Smokes half a pack per day."
+    },
+    {
+      "doc_id": "D2",
+      "note_type": "radiology",
+      "text": "Chest X-ray.\nImpression: No pneumonia. Hyperinflated lungs."
+    },
+    {
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "text": "HPI: 45-year-old with asthma presents with wheezing after a cold.\nSocial history: smokes cigarettes, half a pack per day.\nAssessment:\n1. Mild intermittent asthma with acute exacerbation.\n2. Nicotine dependence, cigarettes.\nPlan: albuterol nebulizer, prednisone, smoking cessation counseling."
+    }
+  ],
+  "gold_codes": [
+    "J45.21",
+    "F17.210"
+  ],
+  "gold_first": "J45.21",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

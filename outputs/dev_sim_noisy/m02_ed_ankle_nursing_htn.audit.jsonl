@@ -1,0 +1,16 @@
+{"t": 0.059, "note_id": "m02_ed_ankle_nursing_htn", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 1}
+{"t": 0.076, "note_id": "m02_ed_ankle_nursing_htn", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 0}
+{"t": 0.135, "note_id": "m02_ed_ankle_nursing_htn", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 1}
+{"t": 0.136, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "document", "doc_id": "D3", "note_type": "ed_physician", "trust": 1.0, "n_findings": 1}
+{"t": 0.136, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "document", "doc_id": "D2", "note_type": "nursing", "trust": 0.4, "n_findings": 1}
+{"t": 0.136, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "document", "doc_id": "D1", "note_type": "triage", "trust": 0.3, "n_findings": 0}
+{"t": 0.137, "note_id": "m02_ed_ankle_nursing_htn", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["S93.402A", 0.949], ["W00.0XXD", 0.944], ["S93.105A", 0.939], ["I10", 0.928], ["W00.0XXA", 0.35]], "dropped": []}
+{"t": 0.208, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "cascade_accept", "finding": "D3.F1", "quote": "Sprain of left ankle", "code": "S93.402A", "prob": 0.949, "evidence": 0.722}
+{"t": 0.208, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "cascade_unsupported", "codes": ["W00.0XXD", "S93.105A", "I10"], "why": "confident prior code with no grounded finding: not coded, reported in result.prior.unsupported"}
+{"t": 0.208, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "cascade", "accepted": ["S93.402A"], "to_agents": 1, "prior_candidates": ["S93.402A", "W00.0XXD", "S93.105A", "I10", "W00.0XXA"]}
+{"t": 0.208, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "plan", "n_findings": 2, "n_workers": 1, "effort": "small"}
+{"t": 0.218, "note_id": "m02_ed_ankle_nursing_htn", "agent": "hierarchy_navigator", "action": "navigate", "finding": "D2.F1", "query": "patient states of hypertension", "mode": "offline-heuristic", "top": [["I10", 0.32], ["Z98.890", 0.215], ["I15.9", 0.13], ["I27.20", 0.11], ["I15.8", 0.091]], "chosen": "I10", "prior_candidates": [], "llm_equiv_calls": 1}
+{"t": 0.219, "note_id": "m02_ed_ankle_nursing_htn", "agent": "guideline_engine", "action": "check", "issues": [{"code": "I10", "rule_id": "NON_PROVIDER_SOURCE", "severity": "warn", "message": "only documented in nursing; needs provider documentation", "citation": "OGCR I.B.14", "fix": null}]}
+{"t": 0.219, "note_id": "m02_ed_ankle_nursing_htn", "agent": "evidence_critic", "action": "skipped", "mode": "offline", "n": 1, "note": "offline mode has no semantic critic; these codes stay in review"}
+{"t": 0.219, "note_id": "m02_ed_ankle_nursing_htn", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"S93.402A": ["accepted", 0.824], "I10": ["review", 0.759]}, "repairs": []}
+{"t": 0.22, "note_id": "m02_ed_ankle_nursing_htn", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": false, "route": "human_review", "review_codes": ["I10"]}, "final": ["S93.402A"], "review": ["I10"]}

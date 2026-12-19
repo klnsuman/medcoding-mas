@@ -5,11 +5,23 @@ from typing import Optional
 
 
 @dataclass
+class Document:
+    """One document of a chart (an account / encounter): an ED physician note, a triage note, a radiology report..."""
+    doc_id: str
+    note_type: str
+    text: str
+
+
+@dataclass
 class Note:
+    """A chart. Either one block of `text` (a single note) or a list of `documents` for one account.
+    With documents, the orchestrator builds `text` itself: documents joined in reading order, each under a
+    header line, so every finding offset points into one chart text."""
     note_id: str
     text: str
     setting: str = "outpatient"          # outpatient | ed | inpatient
     gold_codes: list = field(default_factory=list)
+    documents: list = field(default_factory=list)   # list[Document]; empty = single note
 
 
 @dataclass
@@ -26,6 +38,10 @@ class Finding:
     encounter: Optional[str] = None      # initial | subsequent | sequela
     attributes: list = field(default_factory=list)  # extra discriminating words (acute, closed, stage 3a ...)
     in_assessment: bool = False
+    doc_id: str = ""                     # multi-document charts: which document the span is in
+    note_type: str = ""
+    trust: float = 1.0                   # note-type trust from the NoteTypePolicy
+    also_in: list = field(default_factory=list)      # other documents that state the same finding
 
 
 @dataclass

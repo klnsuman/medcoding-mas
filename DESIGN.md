@@ -25,9 +25,9 @@ detailed view: [docs/architecture-detailed.png](docs/architecture-detailed.png),
 
 ```mermaid
 flowchart TD
-  N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
+  N[Chart<br/>one or more documents,<br/>each with a note type] --> X[Evidence Extractor<br/>per document, in parallel<br/>grounded spans + assertion]
   N --> K[Classifier prior, optional<br/>top-k codes + probability]
-  X --> S[Supervisor<br/>assertion policy, cascade gate,<br/>fan-out]
+  X --> S[Supervisor<br/>merge across documents,<br/>assertion policy, cascade gate,<br/>fan-out]
   K --> S
   subgraph P [Parallel hierarchy navigation]
     V[Hierarchy Navigator × N<br/>one per finding]
@@ -43,7 +43,7 @@ flowchart TD
   A -->|Reject<br/>rule + citation| O
   F --> O[Output<br/>result.json + audit JSONL<br/>all codes with evidence,<br/>path, rules, confidence]
   F -->|all accepted| AF([Auto-finalize])
-  F -->|any in review| HR([Human review])
+  F -->|any in review, or a<br/>document skipped| HR([Human review])
 
   classDef agent fill:#e8f0fe,stroke:#3b6fd4,color:#111
   classDef rules fill:#eef7ee,stroke:#3c8c4a,color:#111
@@ -93,6 +93,28 @@ sends it back with the hint "family history of", and it lands on Z80.0.
 7. **Pluggable model, same graph.** Claude or Azure OpenAI behind one `complete_json` interface; the same node
    functions run in plain Python or as a LangGraph `StateGraph`, and the two engines are tested to agree.
 
+### Multi-document charts
+
+An ED account holds a varying number of documents of different note types. The chart is a list of documents
+(`doc_id`, `note_type`, `text`); a single note is the one-document case and behaves exactly as before.
+
+- The Supervisor reads documents **most trusted first** (a configurable note-type trust map; the shipped values
+  are placeholders) up to `max_documents`, and the Extractor runs on each document in parallel. Every finding
+  keeps its `doc_id` and `note_type`, so the audit trail shows where each code's evidence came from.
+- Findings for the same condition in different documents are **merged** (equal or contained content words,
+  same laterality), keeping the most trusted note type's version. A disagreement (physician "No pneumonia" vs
+  triage "pneumonia per family") is resolved the same way and logged.
+- A diagnosis found **only** in low-trust documents (nursing, triage) is not auto-accepted: a
+  `NON_PROVIDER_SOURCE` warning sends it to the Critic and review (OGCR I.B.14).
+- **Skipped documents** (over the limit, or the budget ran out mid-chart) route the chart to human review, so a
+  long chart can never be auto-finalized on a partial read.
+
+On the five synthetic multi-document ED charts, joining the documents into one text ("before") auto-accepted a
+nursing-only hypertension and missed a physician-documented asthma exacerbation; per-document handling fixes
+both (multi-document F1: dev 0.73 to 0.80, held-out 0.00 to 0.40) for about one extra extractor call per
+document. Five charts is a smoke test, not an evaluation: real charts with up to dozens of note types need
+the merge rule and the trust map checked against coders' decisions.
+
 ## 5. Cost model (per chart, LLM mode)
 
 `calls ≈ 1 (extract) + Σ findings × (1 flat | 2–4 level-wise) + ≤1 (critic) + repairs`
@@ -128,14 +150,14 @@ take, not measured with a model):
 
 | Set | Prior | Auto-accepted F1 | Model calls / chart |
 |---|---|---|---|
-| Dev, 11 | none / kNN stand-in / simulated good / simulated noisy | 0.96 / 0.96 / 0.98 / 0.92 | 7.5 / 7.5 / 5.3 / 5.8 |
-| Held-out, 7 | none / kNN stand-in / simulated good / simulated noisy | 0.56 / 0.56 / 0.74 / 0.67 | 7.1 / 7.1 / 5.4 / 5.7 |
+| Dev, 14 | none / kNN stand-in / simulated good / simulated noisy | 0.93 / 0.93 / 0.97 / 0.90 | 8.0 / 8.0 / 5.9 / 5.9 |
+| Held-out, 9 | none / kNN stand-in / simulated good / simulated noisy | 0.53 / 0.53 / 0.82 / 0.69 | 7.2 / 7.2 / 5.1 / 5.7 |
 
 With a good classifier about a quarter to a third of the calls go away, mostly Navigator calls. The kNN
 stand-in, the only real model in the repo, is never confident enough to fire. The simulated priors are built
 from gold codes with injected errors, so they bound the mechanism, not your classifier. The noisy run shows the
-failure mode to calibrate against: a confident wrong **sibling** (R07.89 for R07.9) passes grounding because the
-note does mention chest pain. Choose `accept_prob` from the classifier's reliability curve for a target
+failure mode to calibrate against: a confident wrong **sibling** (N18.31 for N18.4, F33.42 for F33.1) passes
+grounding because the note does mention the condition. Choose `accept_prob` from the classifier's reliability curve for a target
 precision on the codes it would auto-accept, and track the review load it creates. The code-side support check
 was added after a held-out run showed a wrong sibling (E11.3533) slipping through, so the held-out cascade rows
 are not fully untouched.
@@ -176,8 +198,8 @@ shows why); add every production miss as a regression note; rerun rule tests on 
 
 | Set | P / R / F1 (auto-accepted) | Recall incl. review | Auto-finalized (exact) |
 |---|---|---|---|
-| Dev, 11 synthetic notes, tuned on | 1.00 / 0.92 / 0.96 | 1.00 | 9/11 (9) |
-| Held-out, 7 synthetic notes | 0.70 / 0.47 / 0.56 | 0.67 | 2/7 (1) |
+| Dev, 11 synthetic notes + 3 multi-document charts, tuned on | 1.00 / 0.87 / 0.93 | 0.97 | 10/14 (10) |
+| Held-out, 7 synthetic notes + 2 multi-document charts | 0.67 / 0.44 / 0.53 | 0.61 | 2/9 (1) |
 
 These numbers validate the plumbing (grounding, rules, repair, routing, sequencing, audit), not accuracy. The
 held-out errors fall into four groups, all on the heuristic side:
@@ -186,6 +208,9 @@ held-out errors fall into four groups, all on the heuristic side:
 - care-plan phrases coded as conditions: "exercise counseling" (Z71.82), "insulin adjustment" (Z46.81);
 - correct codes held in review because the margin was thin (E03.9, E78.5, S61.211A), which costs review time
   but not accuracy.
+The two held-out multi-document charts add the same kinds of error: "cigarettes" dropped again (F17.200), and
+"Migraine without aura, not intractable" landing on the status-migrainosus sibling G43.001 (held in review);
+shortness of breath with the asthma exacerbation went to review because the integral-symptom map does not list it.
 Each group is a job for the LLM extractor and navigator plus the full Index, which is the next thing to measure.
 
 ## 9. What an interviewer will push on
@@ -215,6 +240,10 @@ Each group is a job for the LLM extractor and navigator plus the full Index, whi
    codes never reach an agent.
 10. **"What did the held-out set teach you?"** Heuristics overfit fast; the dev/held-out split is what keeps the
     reported numbers honest.
+11. **"A chart has many notes of different types. Which one do you trust?"** Read each document separately so
+    every finding knows its source, merge the same condition across documents, let the most trusted note type
+    win a conflict, never auto-accept a diagnosis only a nurse or triage note states, and send the chart to
+    review if any document went unread. The trust order is configuration, owned by the coding team.
 
 ## 10. References (public)
 

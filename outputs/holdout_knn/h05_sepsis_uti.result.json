@@ -95,7 +95,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -108,7 +112,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -121,7 +129,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -133,27 +145,28 @@
       "R50.9"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "I10",
-        0.48
+        0.474
       ],
       [
         "J18.9",
-        0.48
+        0.474
       ],
       [
         "I13.0",
-        0.29
+        0.278
       ],
       [
         "I50.23",
-        0.29
+        0.278
       ],
       [
         "N18.4",
-        0.29
+        0.278
       ]
     ],
     "accepted_without_navigator": [],

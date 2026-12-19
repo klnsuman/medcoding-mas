@@ -43,15 +43,15 @@
         "W11",
         "W11.XXXA"
       ],
-      "decisiveness": 0.927,
+      "decisiveness": 0.971,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.964,
+      "confidence": 0.986,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.927, evidence score 0.84, no navigator call"
+        "cascade: prior p=0.971, evidence score 0.84, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -82,7 +82,11 @@
       "laterality": "right",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -95,7 +99,11 @@
       "laterality": null,
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -111,7 +119,11 @@
         "closed",
         "closed"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -127,7 +139,11 @@
         "closed",
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -140,7 +156,11 @@
       "laterality": null,
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -149,28 +169,23 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
+        "W11.XXXA",
+        0.971
+      ],
+      [
         "S52.501A",
         0.96
-      ],
-      [
-        "W11.XXXA",
-        0.927
-      ],
-      [
-        "E11.22",
-        0.907
       ]
     ],
     "accepted_without_navigator": [
       "S52.501A",
       "W11.XXXA"
     ],
-    "unsupported": [
-      "E11.22"
-    ]
+    "unsupported": []
   },
   "usage": {
     "input_tokens": 0,

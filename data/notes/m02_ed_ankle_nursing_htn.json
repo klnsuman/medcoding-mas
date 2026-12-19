@@ -1,0 +1,28 @@
+{
+  "account_id": "m02_ed_ankle_nursing_htn",
+  "setting": "ed",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "note_type": "triage",
+      "text": "Chief complaint: left ankle pain after slipping on ice. Unable to bear weight."
+    },
+    {
+      "doc_id": "D2",
+      "note_type": "nursing",
+      "text": "Patient states history of hypertension, takes lisinopril. Ice applied to left ankle."
+    },
+    {
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "text": "HPI: 34-year-old slipped on ice and twisted the left ankle.\nExam: swelling over the lateral left ankle, no bony tenderness.\nAssessment:\n1. Sprain of left ankle, initial encounter.\nPlan: ankle brace, crutches, follow up with primary care."
+    }
+  ],
+  "gold_codes": [
+    "S93.402A",
+    "W00.0XXA"
+  ],
+  "gold_first": "S93.402A",
+  "comment": "hypertension appears only in the nursing note, so it is not coded without provider documentation",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

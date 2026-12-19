@@ -15,15 +15,15 @@
         "N39",
         "N39.0"
       ],
-      "decisiveness": 0.928,
+      "decisiveness": 0.984,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.964,
+      "confidence": 0.992,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.928, evidence score 0.82, no navigator call"
+        "cascade: prior p=0.984, evidence score 0.82, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -96,7 +96,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -109,7 +113,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -122,7 +130,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -134,26 +146,22 @@
       "R50.9"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "Z87.891",
-        0.94
-      ],
-      [
         "A41.9",
-        0.933
+        0.987
       ],
       [
         "N39.0",
-        0.928
+        0.984
       ]
     ],
     "accepted_without_navigator": [
       "N39.0"
     ],
     "unsupported": [
-      "Z87.891",
       "A41.9"
     ]
   },

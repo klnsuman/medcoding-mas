@@ -4,8 +4,8 @@
   "llm": "mock",
   "codes": [
     {
-      "code": "R07.89",
-      "description": "Other chest pain",
+      "code": "R07.9",
+      "description": "Chest pain, unspecified",
       "finding_ids": [
         "F1",
         "F2"
@@ -14,24 +14,23 @@
         "18",
         "R00-R09",
         "R07",
-        "R07.8",
-        "R07.89"
+        "R07.9"
       ],
-      "decisiveness": 0.956,
-      "used_default": false,
+      "decisiveness": 1.0,
+      "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.978,
+      "confidence": 0.85,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.956, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.927, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     }
   ],
   "final_codes": [
-    "R07.89"
+    "R07.9"
   ],
   "review_codes": [],
   "rejected": [],
@@ -49,7 +48,11 @@
       "attributes": [
         "intermittent"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -62,7 +65,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -71,29 +78,37 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "R07.89",
-        0.956
+        "R07.0",
+        0.949
+      ],
+      [
+        "Z79.84",
+        0.949
       ],
       [
         "R07.9",
-        0.952
+        0.927
       ]
     ],
     "accepted_without_navigator": [
-      "R07.89"
+      "R07.9"
     ],
-    "unsupported": []
+    "unsupported": [
+      "R07.0",
+      "Z79.84"
+    ]
   },
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 1,
-    "model_calls": 1
+    "offline_equiv_calls": 3,
+    "model_calls": 3
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

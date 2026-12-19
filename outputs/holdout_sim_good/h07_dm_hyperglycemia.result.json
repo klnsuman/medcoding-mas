@@ -16,15 +16,15 @@
         "E11.6",
         "E11.65"
       ],
-      "decisiveness": 0.954,
+      "decisiveness": 0.975,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.977,
+      "confidence": 0.988,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.954, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.975, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -49,7 +49,7 @@
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.954, evidence score 0.84, no navigator call"
+        "cascade: prior p=0.937, evidence score 0.84, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -112,7 +112,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -125,7 +129,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -138,7 +146,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -151,7 +163,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -166,7 +182,11 @@
       "attributes": [
         "with hyperglycemia"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F6": {
       "fid": "F6",
@@ -179,7 +199,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F7": {
       "fid": "F7",
@@ -192,7 +216,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [
@@ -203,28 +231,23 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "E11.65",
-        0.954
+        0.975
       ],
       [
         "Z79.4",
-        0.954
-      ],
-      [
-        "E11.3533",
-        0.907
+        0.937
       ]
     ],
     "accepted_without_navigator": [
       "E11.65",
       "Z79.4"
     ],
-    "unsupported": [
-      "E11.3533"
-    ]
+    "unsupported": []
   },
   "usage": {
     "input_tokens": 0,

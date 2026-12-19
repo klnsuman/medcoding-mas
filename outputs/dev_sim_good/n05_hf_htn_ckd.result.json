@@ -14,13 +14,13 @@
       "path": [
         "I13.0"
       ],
-      "decisiveness": 0.926,
+      "decisiveness": 0.955,
       "used_default": false,
       "source": "guideline_rule",
       "rule_ids": [
         "HTN_HEART_CKD"
       ],
-      "confidence": 0.963,
+      "confidence": 0.978,
       "status": "accepted",
       "reasons": [
         "combined from I10, N18.4, I50.23"
@@ -42,15 +42,15 @@
         "I50.2",
         "I50.23"
       ],
-      "decisiveness": 0.937,
+      "decisiveness": 0.977,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.969,
+      "confidence": 0.988,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.937, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.977, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -66,15 +66,15 @@
         "N18",
         "N18.4"
       ],
-      "decisiveness": 0.926,
+      "decisiveness": 0.955,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.963,
+      "confidence": 0.978,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.926, evidence score 0.81, no navigator call"
+        "cascade: prior p=0.955, evidence score 0.81, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -106,7 +106,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -124,7 +128,11 @@
         "chronic",
         "systolic"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -137,7 +145,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -153,7 +165,11 @@
         "chronic",
         "stage 4"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -162,19 +178,24 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "I13.0",
-        0.953
-      ],
-      [
         "I50.23",
-        0.937
+        0.977
       ],
       [
         "N18.4",
-        0.926
+        0.955
+      ],
+      [
+        "J20.9",
+        0.907
+      ],
+      [
+        "I13.0",
+        0.331
       ]
     ],
     "accepted_without_navigator": [
@@ -182,7 +203,7 @@
       "N18.4"
     ],
     "unsupported": [
-      "I13.0"
+      "J20.9"
     ]
   },
   "usage": {

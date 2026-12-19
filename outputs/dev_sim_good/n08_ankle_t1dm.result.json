@@ -18,15 +18,14 @@
         "S93.402",
         "S93.402A"
       ],
-      "decisiveness": 0.986,
+      "decisiveness": 1.0,
       "used_default": true,
-      "source": "classifier_prior",
+      "source": "navigator",
       "rule_ids": [],
-      "confidence": 0.843,
+      "confidence": 0.85,
       "status": "accepted",
       "reasons": [
-        "navigator:classifier-prior",
-        "cascade: prior p=0.986, evidence score 0.72, no navigator call"
+        "navigator:offline-heuristic"
       ],
       "anchor_ids": []
     },
@@ -43,15 +42,15 @@
         "E10",
         "E10.9"
       ],
-      "decisiveness": 0.924,
+      "decisiveness": 0.939,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.962,
+      "confidence": 0.97,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.924, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.939, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -100,7 +99,11 @@
       "laterality": "left",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -113,7 +116,11 @@
       "laterality": "left",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -128,7 +135,11 @@
       "attributes": [
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -141,7 +152,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -154,7 +169,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -163,23 +182,23 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "Z96.41",
-        0.99
-      ],
-      [
-        "S93.402A",
-        0.986
+        0.959
       ],
       [
         "E10.9",
-        0.924
+        0.939
+      ],
+      [
+        "S93.402A",
+        0.499
       ]
     ],
     "accepted_without_navigator": [
-      "S93.402A",
       "E10.9"
     ],
     "unsupported": [
@@ -191,8 +210,8 @@
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 4,
-    "model_calls": 4
+    "offline_equiv_calls": 5,
+    "model_calls": 5
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

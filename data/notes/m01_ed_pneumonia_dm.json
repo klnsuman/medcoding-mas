@@ -1,0 +1,32 @@
+{
+  "account_id": "m01_ed_pneumonia_dm",
+  "setting": "ed",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "note_type": "triage",
+      "text": "Chief complaint: cough and fever for 3 days. Possible pneumonia. History of diabetes per patient. Temp 38.6 C."
+    },
+    {
+      "doc_id": "D2",
+      "note_type": "nursing",
+      "text": "Patient resting, on room air. Reports cough. Fingerstick glucose 210."
+    },
+    {
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "text": "HPI: 58-year-old with type 2 diabetes presents with 3 days of productive cough and fever.\nExam: crackles at the right base.\nAssessment:\n1. Community-acquired pneumonia, right lower lobe.\n2. Type 2 diabetes mellitus.\nPlan: start antibiotics, discharge home."
+    },
+    {
+      "doc_id": "D4",
+      "note_type": "radiology",
+      "text": "Chest X-ray, two views.\nImpression: Right lower lobe consolidation consistent with pneumonia. No pleural effusion."
+    }
+  ],
+  "gold_codes": [
+    "J18.9",
+    "E11.9"
+  ],
+  "gold_first": "J18.9",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

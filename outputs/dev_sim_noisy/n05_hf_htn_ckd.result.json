@@ -14,16 +14,16 @@
       "path": [
         "I13.0"
       ],
-      "decisiveness": 0.951,
+      "decisiveness": 0.92,
       "used_default": false,
       "source": "guideline_rule",
       "rule_ids": [
         "HTN_HEART_CKD"
       ],
-      "confidence": 0.976,
+      "confidence": 0.96,
       "status": "accepted",
       "reasons": [
-        "combined from I10, N18.4, I50.23"
+        "combined from I10, N18.31, I50.23"
       ],
       "anchor_ids": [
         "F3"
@@ -42,21 +42,21 @@
         "I50.2",
         "I50.23"
       ],
-      "decisiveness": 0.951,
+      "decisiveness": 0.986,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.976,
+      "confidence": 0.993,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.951, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.986, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
     {
-      "code": "N18.4",
-      "description": "Chronic kidney disease, stage 4 (severe)",
+      "code": "N18.31",
+      "description": "Chronic kidney disease, stage 3a",
       "finding_ids": [
         "F4"
       ],
@@ -64,17 +64,18 @@
         "14",
         "N17-N19",
         "N18",
-        "N18.4"
+        "N18.3",
+        "N18.31"
       ],
-      "decisiveness": 0.956,
+      "decisiveness": 0.92,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.978,
+      "confidence": 0.96,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.956, evidence score 0.81, no navigator call"
+        "cascade: prior p=0.92, evidence score 0.64, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -82,7 +83,7 @@
   "final_codes": [
     "I13.0",
     "I50.23",
-    "N18.4"
+    "N18.31"
   ],
   "review_codes": [],
   "rejected": [
@@ -106,7 +107,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -124,7 +129,11 @@
         "chronic",
         "systolic"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -137,7 +146,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -153,7 +166,11 @@
         "chronic",
         "stage 4"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -162,37 +179,37 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "E11.22",
-        0.967
-      ],
-      [
-        "N18.4",
-        0.956
-      ],
-      [
         "I50.23",
-        0.951
+        0.986
+      ],
+      [
+        "Z68.32",
+        0.964
+      ],
+      [
+        "I13.2",
+        0.927
+      ],
+      [
+        "N18.31",
+        0.92
       ],
       [
         "I13.0",
-        0.941
-      ],
-      [
-        "N18.9",
-        0.924
+        0.629
       ]
     ],
     "accepted_without_navigator": [
       "I50.23",
-      "N18.4"
+      "N18.31"
     ],
     "unsupported": [
-      "E11.22",
-      "I13.0",
-      "N18.9"
+      "Z68.32",
+      "I13.2"
     ]
   },
   "usage": {

@@ -84,7 +84,9 @@ class KnnPrior:
         for p in sorted(glob.glob(os.path.join(path, "*.json"))):
             with open(p) as f:
                 d = json.load(f)
-            notes.append(Note(d["note_id"], d["text"], d.get("setting", "outpatient"), d.get("gold_codes", [])))
+            text = d.get("text") or "\n\n".join(x["text"] for x in d.get("documents", []))
+            notes.append(Note(d.get("account_id") or d["note_id"], text, d.get("setting", "outpatient"),
+                              d.get("gold_codes", [])))
         return cls(notes, neighbours)
 
     @staticmethod
@@ -97,7 +99,8 @@ class KnnPrior:
         return {t: x / norm for t, x in v.items()}
 
     def predict(self, note: Note, k: int = 5) -> list[tuple[str, float]]:
-        q = self._vec(self._tf(note.text))
+        text = note.text or "\n\n".join(d.text for d in note.documents)
+        q = self._vec(self._tf(text))
         sims = sorted(((sum(w * v.get(t, 0.0) for t, w in q.items()), codes)
                        for nid, v, codes in self.vecs if nid != note.note_id),   # leave-one-out
                       key=lambda x: -x[0])[:self.neighbours]

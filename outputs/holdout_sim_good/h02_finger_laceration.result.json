@@ -18,15 +18,15 @@
         "S61.211",
         "S61.211A"
       ],
-      "decisiveness": 0.978,
+      "decisiveness": 0.931,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.989,
+      "confidence": 0.966,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.978, evidence score 0.91, no navigator call"
+        "cascade: prior p=0.931, evidence score 0.91, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -76,7 +76,11 @@
       "laterality": "left",
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -91,7 +95,11 @@
       "attributes": [
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -102,15 +110,16 @@
       "S60.00XA"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "S61.211A",
-        0.978
+        0.931
       ],
       [
         "W26.0XXA",
-        0.93
+        0.922
       ]
     ],
     "accepted_without_navigator": [

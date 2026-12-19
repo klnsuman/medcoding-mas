@@ -1,0 +1,154 @@
+{
+  "note_id": "h08_ed_migraine_multi",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "G43.009",
+      "description": "Migraine without aura, not intractable, without status migrainosus",
+      "finding_ids": [
+        "D3.F2"
+      ],
+      "path": [
+        "6",
+        "G40-G47",
+        "G43",
+        "G43.0",
+        "G43.00",
+        "G43.009"
+      ],
+      "decisiveness": 0.954,
+      "used_default": false,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 0.977,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.954, evidence score 0.65, no navigator call"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "G43.009"
+  ],
+  "review_codes": [],
+  "rejected": [
+    {
+      "code": "R11.0",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of G43.009 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "D3.F1": {
+      "fid": "D3.F1",
+      "quote": "nausea",
+      "start": 115,
+      "end": 121,
+      "concept": "nausea",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": [
+        "D1"
+      ]
+    },
+    "D3.F2": {
+      "fid": "D3.F2",
+      "quote": "Migraine without aura",
+      "start": 174,
+      "end": 195,
+      "concept": "migraine without aura",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable",
+        "without aura"
+      ],
+      "in_assessment": true,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": [
+        "D1"
+      ]
+    },
+    "D3.F3": {
+      "fid": "D3.F3",
+      "quote": "not intractable",
+      "start": 197,
+      "end": 212,
+      "concept": "not intractable",
+      "assertion": "negated",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable"
+      ],
+      "in_assessment": true,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": true,
+    "route": "auto_finalize",
+    "review_codes": []
+  },
+  "documents": {
+    "read": [
+      [
+        "D3",
+        "ed_physician"
+      ],
+      [
+        "D2",
+        "nursing"
+      ],
+      [
+        "D1",
+        "triage"
+      ]
+    ],
+    "skipped": []
+  },
+  "prior": {
+    "top": [
+      [
+        "G43.009",
+        0.954
+      ]
+    ],
+    "accepted_without_navigator": [
+      "G43.009"
+    ],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 4,
+    "model_calls": 4
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

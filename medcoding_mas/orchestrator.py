@@ -26,8 +26,9 @@ from .audit import Audit
 from .kb import DEFAULT_TOKENS, ICD10KB, expand_abbrev, get_kb, tokenize
 from . import text as T
 from .llm import BaseLLM, Budget, BudgetExceeded, get_llm
+from .chart import NON_PROVIDER_OK, NoteTypePolicy, chart_text, merge_findings, reading_plan
 from .prior import CascadeConfig, ClassifierPrior
-from .schemas import CodeChoice, Issue, Note
+from .schemas import CodeChoice, Document, Issue, Note
 
 
 class CaseState(TypedDict, total=False):
@@ -41,6 +42,7 @@ class CaseState(TypedDict, total=False):
     critic: dict
     round: int
     budget_exhausted: bool
+    documents: dict
     prior: list
     prior_unmatched: list
     prior_conflicts: dict
@@ -50,8 +52,10 @@ class CaseState(TypedDict, total=False):
 class CodingTeam:
     def __init__(self, llm: BaseLLM | None = None, kb: ICD10KB | None = None, cfg: ArbiterConfig | None = None,
                  max_workers: int = 8, budget_calls: int = 40, budget_tokens: int = 200_000,
-                 prior: ClassifierPrior | None = None, cascade: CascadeConfig | None = None):
+                 prior: ClassifierPrior | None = None, cascade: CascadeConfig | None = None,
+                 note_types: NoteTypePolicy | None = None):
         self.llm = llm or get_llm()
+        self.note_types = note_types or NoteTypePolicy()
         self.prior = prior
         self.cascade = cascade or CascadeConfig()
         self.kb = kb or get_kb()
@@ -64,6 +68,8 @@ class CodingTeam:
 
     # ------------------------------------------------------------------ nodes
     def n_extract(self, s: CaseState) -> dict:
+        if s["note"].documents:
+            return self._extract_documents(s)
         try:
             fs = self.extractor.run(s["note"], self.budget, self.audit)
         except BudgetExceeded:
@@ -71,6 +77,51 @@ class CodingTeam:
         if self.llm.offline:
             self.budget.count_offline(1)
         return {"findings": {f.fid: f for f in fs}}
+
+    def _extract_documents(self, s: CaseState) -> dict:
+        """Multi-document chart: read the most trusted documents first (up to max_documents), run the Extractor
+        on each document in parallel, tag every finding with its document, then merge across documents."""
+        chart: Note = s["note"]
+        pol = self.note_types
+        read, skipped = reading_plan(chart.documents, pol)
+        text, starts = chart_text(read)
+        note = Note(chart.note_id, text, chart.setting, chart.gold_codes, chart.documents)
+
+        def work(doc: Document):
+            sub = Note(f"{chart.note_id}/{doc.doc_id}", doc.text, chart.setting)
+            try:
+                fs = self.extractor.run(sub, self.budget, self.audit)
+            except BudgetExceeded:
+                return doc, None
+            if self.llm.offline:
+                self.budget.count_offline(1)
+            return doc, fs
+
+        with ThreadPoolExecutor(max_workers=self.max_workers) as ex:
+            results = list(ex.map(work, read))
+        findings, budget_hit = [], False
+        for doc, fs in results:
+            if fs is None:
+                budget_hit = True
+                skipped.append(doc)
+                continue
+            off, trust = starts[doc.doc_id], pol.trust_of(doc.note_type)
+            for f in fs:
+                f.fid, f.start, f.end = f"{doc.doc_id}.{f.fid}", f.start + off, f.end + off
+                f.doc_id, f.note_type, f.trust = doc.doc_id, doc.note_type, trust
+            self.audit.log("supervisor", "document", doc_id=doc.doc_id, note_type=doc.note_type, trust=trust,
+                           n_findings=len(fs))
+            findings += fs
+        if skipped:
+            self.audit.log("supervisor", "documents_skipped", docs=[(d.doc_id, d.note_type) for d in skipped],
+                           why="budget exhausted" if budget_hit else f"over max_documents={pol.max_documents}")
+        findings = merge_findings(findings, self.audit)
+        docs = {"read": [(d.doc_id, d.note_type) for d in read if d not in skipped],
+                "skipped": [(d.doc_id, d.note_type) for d in skipped]}
+        out = {"note": note, "findings": {f.fid: f for f in findings}, "documents": docs}
+        if budget_hit:
+            out["budget_exhausted"] = True
+        return out
 
     def n_prior(self, s: CaseState) -> dict:
         """Ask the upstream classifier for its top-k codes (no LLM call). Invalid or non-billable codes are dropped."""
@@ -193,6 +244,15 @@ class CodingTeam:
     def n_verify(self, s: CaseState) -> dict:
         note: Note = s["note"]
         issues = G.check(s["choices"], s["findings"], note.text, note.setting, self.kb)
+        pol = self.note_types
+        for ch in s["choices"]:
+            fs = [s["findings"][f] for f in ch.finding_ids if f in s["findings"]]
+            if fs and all(f.doc_id for f in fs) and not ch.code.startswith(NON_PROVIDER_OK) \
+                    and max(f.trust for f in fs) < pol.min_trust_to_code:
+                types = sorted({f.note_type for f in fs})
+                issues.append(Issue(ch.code, "NON_PROVIDER_SOURCE", "warn",
+                                    f"only documented in {', '.join(types)}; needs provider documentation",
+                                    "OGCR I.B.14"))
         if self.cascade.flag_disagreements:
             for ch in s["choices"]:
                 fitting = {c for fid in ch.finding_ids for c in s.get("prior_conflicts", {}).get(fid, [])}
@@ -240,6 +300,9 @@ class CodingTeam:
         decision = self.arbiter.chart_decision(ordered)
         if s.get("budget_exhausted"):
             decision.update(auto_finalize=False, route="human_review", budget_exhausted=True)
+        docs = s.get("documents") or {}
+        if docs.get("skipped"):
+            decision.update(auto_finalize=False, route="human_review", documents_skipped=docs["skipped"])
         coded_f = {f for c in ordered for f in c.finding_ids} | {f for c in s.get("rejected", []) for f in c.finding_ids}
         uncoded = [f.fid for f in s["findings"].values()
                    if f.fid not in coded_f and f.assertion not in ("negated",)
@@ -253,6 +316,7 @@ class CodingTeam:
             "findings": {k: v.__dict__ for k, v in s["findings"].items()},
             "uncoded_findings": uncoded,
             "decision": decision,
+            "documents": docs,
             "prior": {"top": s.get("prior", []),
                       "accepted_without_navigator": [c.code for c in ordered if c.source == "classifier_prior"],
                       "unsupported": s.get("prior_unmatched", [])},
@@ -309,11 +373,20 @@ class CodingTeam:
         return g.compile()
 
 
-def load_note(path: str) -> Note:
+def load_note(path: str, flatten: bool = False) -> Note:
+    """A single note ({"note_id", "text"}) or a multi-document chart ({"account_id", "documents": [{"doc_id",
+    "note_type", "text"}]}). flatten=True joins the documents into one text with no per-document handling
+    (how the pipeline treated such a chart before multi-document support; used for before/after eval)."""
     with open(path) as f:
         d = json.load(f)
-    return Note(note_id=d["note_id"], text=d["text"], setting=d.get("setting", "outpatient"),
-                gold_codes=d.get("gold_codes", []))
+    nid = d.get("account_id") or d["note_id"]
+    setting, gold = d.get("setting", "outpatient"), d.get("gold_codes", [])
+    if "documents" not in d:
+        return Note(note_id=nid, text=d["text"], setting=setting, gold_codes=gold)
+    docs = [Document(x["doc_id"], x.get("note_type", "unknown"), x["text"]) for x in d["documents"]]
+    if flatten:
+        return Note(note_id=nid, text=chart_text(docs)[0], setting=setting, gold_codes=gold)
+    return Note(note_id=nid, text="", setting=setting, gold_codes=gold, documents=docs)
 
 
 def save_outputs(result: dict, audit: Audit, out_dir: str):

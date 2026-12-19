@@ -2,20 +2,61 @@
   "mode": "mock",
   "engine": "python",
   "prior": "knn:data/notes",
-  "notes": 11,
+  "notes": 14,
   "precision": 1.0,
-  "recall": 0.92,
-  "f1": 0.9583333333333334,
-  "recall_with_review": 1.0,
-  "review_codes_per_chart": 0.18181818181818182,
-  "auto_finalized": 9,
-  "auto_finalized_exact": 9,
-  "first_listed_correct": 11,
-  "model_calls": 83,
+  "recall": 0.8709677419354839,
+  "f1": 0.9310344827586207,
+  "recall_with_review": 0.967741935483871,
+  "review_codes_per_chart": 0.2857142857142857,
+  "auto_finalized": 10,
+  "auto_finalized_exact": 10,
+  "first_listed_correct": 14,
+  "model_calls": 112,
   "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
   "codes_accepted_without_navigator": 0,
   "rows": [
+    [
+      "m01_ed_pneumonia_dm",
+      [
+        "J18.9"
+      ],
+      [
+        "E11.9"
+      ],
+      [
+        "E11.9",
+        "J18.9"
+      ],
+      "human_review"
+    ],
+    [
+      "m02_ed_ankle_nursing_htn",
+      [
+        "S93.402A"
+      ],
+      [
+        "I10"
+      ],
+      [
+        "S93.402A",
+        "W00.0XXA"
+      ],
+      "human_review"
+    ],
+    [
+      "m03_ed_uti_conflict",
+      [
+        "B96.20",
+        "N39.0"
+      ],
+      [],
+      [
+        "B96.20",
+        "N39.0"
+      ],
+      "auto_finalize"
+    ],
     [
       "n01_dm_ckd_htn",
       [

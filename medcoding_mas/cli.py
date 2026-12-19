@@ -14,6 +14,7 @@ import os
 import sys
 
 from .orchestrator import CodingTeam, load_note, save_outputs
+from .chart import NoteTypePolicy
 from .prior import CascadeConfig, get_prior
 
 
@@ -26,12 +27,15 @@ def _prf(tp, fp, fn):
 
 def _team(args) -> CodingTeam:
     cfg = CascadeConfig(accept_prob=args.accept_prob, min_evidence=args.min_evidence, top_k=args.top_k)
-    return CodingTeam(prior=get_prior(args.prior), cascade=cfg)
+    pol = NoteTypePolicy.from_json(args.note_types) if getattr(args, "note_types", None) else NoteTypePolicy()
+    if getattr(args, "max_documents", None):
+        pol.max_documents = args.max_documents
+    return CodingTeam(prior=get_prior(args.prior), cascade=cfg, note_types=pol)
 
 
 def cmd_run(args):
     team = _team(args)
-    note = load_note(args.note)
+    note = load_note(args.note, getattr(args, "flatten_docs", False))
     result, audit = team.run(note, engine=args.engine)
     save_outputs(result, audit, args.out)
     print(f"[mode={result['llm']}] {note.note_id} ({note.setting}) -> route: {result['decision']['route']}")
@@ -46,11 +50,12 @@ def cmd_run(args):
 
 
 def cmd_eval(args):
-    evaluate(_team(args), args.dir, args.engine, args.out, args.prior or "none", verbose=True)
+    evaluate(_team(args), args.dir, args.engine, args.out, args.prior or "none", verbose=True,
+             flatten=args.flatten_docs)
 
 
 def evaluate(team: CodingTeam, directory: str, engine: str, out: str, prior_tag: str = "none",
-             verbose: bool = True) -> dict:
+             verbose: bool = True, flatten: bool = False) -> dict:
     paths = sorted(glob.glob(os.path.join(directory, "*.json")))
     tp = fp = fn = 0            # auto-accepted codes only
     tp2 = fn2 = 0               # accepted + review (what a human reviewer would see)
@@ -58,7 +63,7 @@ def evaluate(team: CodingTeam, directory: str, engine: str, out: str, prior_tag:
     rows = []
     calls = toks = cascade_codes = 0
     for p in paths:
-        note = load_note(p)
+        note = load_note(p, flatten)
         gold_first = json.load(open(p)).get("gold_first")
         res, audit = team.run(note, engine=engine)
         save_outputs(res, audit, out)
@@ -160,6 +165,10 @@ def main(argv=None):
         x.add_argument("--accept-prob", type=float, default=CascadeConfig.accept_prob)
         x.add_argument("--min-evidence", type=float, default=CascadeConfig.min_evidence)
         x.add_argument("--top-k", type=int, default=CascadeConfig.top_k)
+        x.add_argument("--note-types", default=None, help="JSON NoteTypePolicy (trust map, limits)")
+        x.add_argument("--max-documents", type=int, default=None)
+        x.add_argument("--flatten-docs", action="store_true",
+                       help="join a chart's documents into one text, no per-document handling (before/after)")
     args = ap.parse_args(argv)
     {"run": cmd_run, "eval": cmd_eval, "cascade-report": cmd_cascade_report}[args.cmd](args)
 

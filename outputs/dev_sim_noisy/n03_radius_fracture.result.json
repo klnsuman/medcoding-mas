@@ -19,15 +19,15 @@
         "S52.501",
         "S52.501A"
       ],
-      "decisiveness": 0.96,
+      "decisiveness": 0.987,
       "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.83,
+      "confidence": 0.844,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.96, evidence score 0.68, no navigator call"
+        "cascade: prior p=0.987, evidence score 0.68, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -43,15 +43,15 @@
         "W11",
         "W11.XXXA"
       ],
-      "decisiveness": 0.963,
+      "decisiveness": 0.945,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.982,
+      "confidence": 0.972,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.963, evidence score 0.84, no navigator call"
+        "cascade: prior p=0.945, evidence score 0.84, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -82,7 +82,11 @@
       "laterality": "right",
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -95,7 +99,11 @@
       "laterality": null,
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -111,7 +119,11 @@
         "closed",
         "closed"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -127,7 +139,11 @@
         "closed",
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -140,7 +156,11 @@
       "laterality": null,
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -149,23 +169,20 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "W11.XXXA",
-        0.963
-      ],
-      [
         "S52.501A",
-        0.96
+        0.987
       ],
       [
-        "W26.0XXA",
-        0.954
+        "W11.XXXA",
+        0.945
       ],
       [
-        "S52.036S",
-        0.907
+        "S52.272S",
+        0.939
       ]
     ],
     "accepted_without_navigator": [
@@ -173,8 +190,7 @@
       "W11.XXXA"
     ],
     "unsupported": [
-      "W26.0XXA",
-      "S52.036S"
+      "S52.272S"
     ]
   },
   "usage": {

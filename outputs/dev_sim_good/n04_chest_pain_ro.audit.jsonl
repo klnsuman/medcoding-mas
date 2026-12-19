@@ -1,9 +1,10 @@
-{"t": 0.016, "note_id": "n04_chest_pain_ro", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 2}
-{"t": 0.016, "note_id": "n04_chest_pain_ro", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["R07.9", 0.963]], "dropped": []}
-{"t": 0.025, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "cascade_accept", "finding": "F2", "quote": "Chest pain", "code": "R07.9", "prob": 0.963, "evidence": 1.0}
-{"t": 0.025, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "cascade", "accepted": ["R07.9"], "to_agents": 1, "prior_candidates": ["R07.9"]}
-{"t": 0.025, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "plan", "n_findings": 2, "n_workers": 1, "effort": "small"}
-{"t": 0.04, "note_id": "n04_chest_pain_ro", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "50-year-old with intermittent chest pain for two intermittent", "mode": "offline-heuristic", "top": [["R07.9", 0.618], ["R07.89", 0.248], ["R52", 0.133], ["R07.1", 0.055], ["R07.82", -0.036]], "chosen": "R07.9", "prior_candidates": [], "llm_equiv_calls": 2}
-{"t": 0.04, "note_id": "n04_chest_pain_ro", "agent": "guideline_engine", "action": "check", "issues": []}
-{"t": 0.04, "note_id": "n04_chest_pain_ro", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"R07.9": ["accepted", 0.85]}, "repairs": []}
-{"t": 0.041, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["R07.9"], "review": []}
+{"t": 0.015, "note_id": "n04_chest_pain_ro", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 2}
+{"t": 0.015, "note_id": "n04_chest_pain_ro", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["R07.9", 0.949], ["E03.9", 0.934]], "dropped": []}
+{"t": 0.021, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "cascade_accept", "finding": "F2", "quote": "Chest pain", "code": "R07.9", "prob": 0.949, "evidence": 1.0}
+{"t": 0.021, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "cascade_unsupported", "codes": ["E03.9"], "why": "confident prior code with no grounded finding: not coded, reported in result.prior.unsupported"}
+{"t": 0.021, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "cascade", "accepted": ["R07.9"], "to_agents": 1, "prior_candidates": ["R07.9", "E03.9"]}
+{"t": 0.021, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "plan", "n_findings": 2, "n_workers": 1, "effort": "small"}
+{"t": 0.034, "note_id": "n04_chest_pain_ro", "agent": "hierarchy_navigator", "action": "navigate", "finding": "F1", "query": "50-year-old with intermittent chest pain for two intermittent", "mode": "offline-heuristic", "top": [["R07.9", 0.618], ["R07.89", 0.248], ["R52", 0.133], ["R07.1", 0.055], ["R07.82", -0.036]], "chosen": "R07.9", "prior_candidates": [], "llm_equiv_calls": 2}
+{"t": 0.035, "note_id": "n04_chest_pain_ro", "agent": "guideline_engine", "action": "check", "issues": []}
+{"t": 0.035, "note_id": "n04_chest_pain_ro", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"R07.9": ["accepted", 0.85]}, "repairs": []}
+{"t": 0.037, "note_id": "n04_chest_pain_ro", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["R07.9"], "review": []}

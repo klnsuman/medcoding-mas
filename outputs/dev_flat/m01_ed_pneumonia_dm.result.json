@@ -1,0 +1,293 @@
+{
+  "note_id": "m01_ed_pneumonia_dm",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J18.9",
+      "description": "Pneumonia, unspecified organism",
+      "finding_ids": [
+        "F11",
+        "F9"
+      ],
+      "path": [
+        "10",
+        "J09-J18",
+        "J18",
+        "J18.9"
+      ],
+      "decisiveness": 1.0,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.85,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications",
+      "finding_ids": [
+        "F10",
+        "F4",
+        "F6"
+      ],
+      "path": [
+        "4",
+        "E08-E13",
+        "E11",
+        "E11.9"
+      ],
+      "decisiveness": 0.482,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.741,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "confidence 0.741"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J18.9"
+  ],
+  "review_codes": [
+    "E11.9"
+  ],
+  "rejected": [
+    {
+      "code": "R05.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    },
+    {
+      "code": "R50.9",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of J18.9 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "cough",
+      "start": 31,
+      "end": 36,
+      "concept": "cough",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "fever for 3 days",
+      "start": 41,
+      "end": 57,
+      "concept": "fever for 3",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "Possible pneumonia",
+      "start": 59,
+      "end": 77,
+      "concept": "possible pneumonia",
+      "assertion": "uncertain",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "diabetes per patient",
+      "start": 90,
+      "end": 110,
+      "concept": "diabetes per patient",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Reports cough",
+      "start": 171,
+      "end": 184,
+      "concept": "reports cough",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F6": {
+      "fid": "F6",
+      "quote": "58-year-old with type 2 diabetes presents with 3 days of productive cough",
+      "start": 237,
+      "end": 310,
+      "concept": "type 2 diabetes mellitus",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F7": {
+      "fid": "F7",
+      "quote": "58-year-old with type 2 diabetes presents with 3 days of productive cough",
+      "start": 237,
+      "end": 310,
+      "concept": "cough",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F8": {
+      "fid": "F8",
+      "quote": "fever",
+      "start": 315,
+      "end": 320,
+      "concept": "fever",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F9": {
+      "fid": "F9",
+      "quote": "Community-acquired pneumonia",
+      "start": 371,
+      "end": 399,
+      "concept": "community-acquired pneumonia right lower lobe",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": "right",
+      "encounter": null,
+      "attributes": [
+        "right lower lobe"
+      ],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F10": {
+      "fid": "F10",
+      "quote": "Type 2 diabetes mellitus",
+      "start": 422,
+      "end": 446,
+      "concept": "type 2 diabetes mellitus",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F11": {
+      "fid": "F11",
+      "quote": "Right lower lobe consolidation consistent with pneumonia",
+      "start": 543,
+      "end": 599,
+      "concept": "right lower lobe consolidation consistent with pneumonia",
+      "assertion": "present",
+      "section": "impression",
+      "laterality": "right",
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "E11.9"
+    ]
+  },
+  "documents": {},
+  "prior": {
+    "top": [],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 16,
+    "model_calls": 16
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

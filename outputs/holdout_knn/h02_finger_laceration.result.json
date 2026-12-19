@@ -75,7 +75,11 @@
       "laterality": "left",
       "encounter": "initial",
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -90,7 +94,11 @@
       "attributes": [
         "initial encounter"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -102,27 +110,28 @@
       "S60.00XA"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "E10.9",
-        0.44
+        "S93.402A",
+        0.754
       ],
       [
-        "S93.402A",
-        0.44
+        "W00.0XXA",
+        0.38
+      ],
+      [
+        "E10.9",
+        0.374
       ],
       [
         "Z96.41",
-        0.44
+        0.374
       ],
       [
         "G43.009",
-        0.281
-      ],
-      [
-        "S52.501A",
-        0.278
+        0.246
       ]
     ],
     "accepted_without_navigator": [],

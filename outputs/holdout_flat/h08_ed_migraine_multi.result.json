@@ -1,0 +1,165 @@
+{
+  "note_id": "h08_ed_migraine_multi",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "G43.001",
+      "description": "Migraine without aura, not intractable, with status migrainosus",
+      "finding_ids": [
+        "F4"
+      ],
+      "path": [
+        "6",
+        "G40-G47",
+        "G43",
+        "G43.0",
+        "G43.00",
+        "G43.001"
+      ],
+      "decisiveness": 0.4,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.7,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "confidence 0.7"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [],
+  "review_codes": [
+    "G43.001"
+  ],
+  "rejected": [
+    {
+      "code": "R11.0",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_INTEGRAL: routinely part of G43.001 (OGCR I.B.5)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "severe headache with nausea since this morning",
+      "start": 31,
+      "end": 77,
+      "concept": "severe headache with nausea since this morning",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "severe"
+      ],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "Possible migraine",
+      "start": 79,
+      "end": 96,
+      "concept": "possible migraine",
+      "assertion": "uncertain",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "nausea",
+      "start": 278,
+      "end": 284,
+      "concept": "nausea",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "Migraine without aura",
+      "start": 337,
+      "end": 358,
+      "concept": "migraine without aura",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable",
+        "without aura"
+      ],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "not intractable",
+      "start": 360,
+      "end": 375,
+      "concept": "not intractable",
+      "assertion": "negated",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "intractable",
+        "not intractable"
+      ],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "G43.001"
+    ]
+  },
+  "documents": {},
+  "prior": {
+    "top": [],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 5,
+    "model_calls": 5
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

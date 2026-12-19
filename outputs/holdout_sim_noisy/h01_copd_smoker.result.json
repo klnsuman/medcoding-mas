@@ -15,20 +15,21 @@
         "J44",
         "J44.1"
       ],
-      "decisiveness": 1.0,
+      "decisiveness": 0.942,
       "used_default": false,
-      "source": "navigator",
+      "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 1.0,
+      "confidence": 0.971,
       "status": "accepted",
       "reasons": [
-        "navigator:offline-heuristic"
+        "navigator:classifier-prior",
+        "cascade: prior p=0.942, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
     {
-      "code": "F17.200",
-      "description": "Nicotine dependence, unspecified, uncomplicated",
+      "code": "F17.210",
+      "description": "Nicotine dependence, cigarettes, uncomplicated",
       "finding_ids": [
         "F3"
       ],
@@ -37,17 +38,18 @@
         "F10-F19",
         "F17",
         "F17.2",
-        "F17.20",
-        "F17.200"
+        "F17.21",
+        "F17.210"
       ],
-      "decisiveness": 0.988,
-      "used_default": true,
-      "source": "navigator",
+      "decisiveness": 0.968,
+      "used_default": false,
+      "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.994,
+      "confidence": 0.984,
       "status": "accepted",
       "reasons": [
-        "navigator:offline-heuristic"
+        "navigator:classifier-prior",
+        "cascade: prior p=0.968, evidence score 0.86, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -71,14 +73,14 @@
       "status": "review",
       "reasons": [
         "navigator:offline-heuristic",
-        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J44.1', 'F17.200']; confirm it is not integral"
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J44.1', 'F17.210']; confirm it is not integral"
       ],
       "anchor_ids": []
     }
   ],
   "final_codes": [
     "J44.1",
-    "F17.200"
+    "F17.210"
   ],
   "review_codes": [
     "R06.2"
@@ -96,7 +98,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -112,7 +118,11 @@
         "acute",
         "exacerbation"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -125,7 +135,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -136,24 +150,33 @@
       "R06.2"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "E55.9",
-        0.928
+        "F17.210",
+        0.968
       ],
       [
-        "F17.210",
-        0.65
+        "N18.31",
+        0.967
+      ],
+      [
+        "J44.89",
+        0.952
       ],
       [
         "J44.1",
-        0.322
+        0.942
       ]
     ],
-    "accepted_without_navigator": [],
+    "accepted_without_navigator": [
+      "J44.1",
+      "F17.210"
+    ],
     "unsupported": [
-      "E55.9"
+      "N18.31",
+      "J44.89"
     ]
   },
   "usage": {
@@ -161,8 +184,8 @@
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 7,
-    "model_calls": 7
+    "offline_equiv_calls": 4,
+    "model_calls": 4
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

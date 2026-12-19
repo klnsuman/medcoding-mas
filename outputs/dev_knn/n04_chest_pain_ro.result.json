@@ -47,7 +47,11 @@
       "attributes": [
         "intermittent"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -60,7 +64,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -69,27 +77,28 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "J18.9",
-        0.487
+        0.528
       ],
       [
         "J45.20",
-        0.487
+        0.528
+      ],
+      [
+        "B96.20",
+        0.237
+      ],
+      [
+        "N39.0",
+        0.237
       ],
       [
         "G43.009",
-        0.267
-      ],
-      [
-        "S52.501A",
-        0.246
-      ],
-      [
-        "W11.XXXA",
-        0.246
+        0.234
       ]
     ],
     "accepted_without_navigator": [],

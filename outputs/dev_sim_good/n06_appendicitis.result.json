@@ -17,15 +17,15 @@
         "K35.8",
         "K35.80"
       ],
-      "decisiveness": 0.951,
+      "decisiveness": 0.966,
       "used_default": true,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.826,
+      "confidence": 0.833,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.951, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.966, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -62,7 +62,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -75,7 +79,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -90,7 +98,11 @@
       "attributes": [
         "acute"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -105,7 +117,11 @@
       "attributes": [
         "acute"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -114,22 +130,23 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
         "K35.80",
-        0.951
+        0.966
       ],
       [
-        "F33.1",
-        0.936
+        "K35.890",
+        0.949
       ]
     ],
     "accepted_without_navigator": [
       "K35.80"
     ],
     "unsupported": [
-      "F33.1"
+      "K35.890"
     ]
   },
   "usage": {

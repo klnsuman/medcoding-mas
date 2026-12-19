@@ -2,19 +2,19 @@
   "mode": "mock",
   "engine": "python",
   "prior": "json:data/priors/sim_good.json",
-  "notes": 7,
-  "precision": 0.8333333333333334,
-  "recall": 0.6666666666666666,
-  "f1": 0.7407407407407408,
-  "recall_with_review": 0.7333333333333333,
-  "review_codes_per_chart": 1.0,
-  "auto_finalized": 2,
-  "auto_finalized_exact": 1,
-  "first_listed_correct": 5,
-  "model_calls": 38,
+  "notes": 9,
+  "precision": 0.875,
+  "recall": 0.7777777777777778,
+  "f1": 0.823529411764706,
+  "recall_with_review": 0.7777777777777778,
+  "review_codes_per_chart": 0.7777777777777778,
+  "auto_finalized": 4,
+  "auto_finalized_exact": 3,
+  "first_listed_correct": 7,
+  "model_calls": 46,
   "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
-  "codes_accepted_without_navigator": 9,
+  "codes_accepted_without_navigator": 13,
   "rows": [
     [
       "h01_copd_smoker",
@@ -48,18 +48,17 @@
     [
       "h03_chronic_conditions",
       [
+        "E03.9",
         "E55.9",
         "E78.5"
       ],
-      [
-        "E03.9"
-      ],
+      [],
       [
         "E03.9",
         "E55.9",
         "E78.5"
       ],
-      "human_review"
+      "auto_finalize"
     ],
     [
       "h04_bronchitis",
@@ -117,6 +116,32 @@
         "Z79.4"
       ],
       "auto_finalize"
+    ],
+    [
+      "h08_ed_migraine_multi",
+      [
+        "G43.009"
+      ],
+      [],
+      [
+        "G43.009"
+      ],
+      "auto_finalize"
+    ],
+    [
+      "h09_ed_asthma_smoker",
+      [
+        "F17.210",
+        "J45.21"
+      ],
+      [
+        "R06.02"
+      ],
+      [
+        "F17.210",
+        "J45.21"
+      ],
+      "human_review"
     ]
   ]
 }

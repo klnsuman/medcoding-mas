@@ -1,0 +1,19 @@
+{"t": 0.021, "note_id": "m03_ed_uti_conflict", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 1}
+{"t": 0.028, "note_id": "m03_ed_uti_conflict", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 3}
+{"t": 0.036, "note_id": "m03_ed_uti_conflict", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 2}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "document", "doc_id": "D3", "note_type": "ed_physician", "trust": 1.0, "n_findings": 3}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "document", "doc_id": "D2", "note_type": "lab", "trust": 0.6, "n_findings": 1}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "document", "doc_id": "D1", "note_type": "triage", "trust": 0.3, "n_findings": 2}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "merge", "concept": "urinary tract infection", "kept": ["D3.F2"], "dropped": ["D1.F1"], "from_docs": ["D1", "D3"], "conflict": ["present", "uncertain"], "resolved_by": "ed_physician (trust 1.0)"}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "merge", "concept": "escherichia coli", "kept": ["D3.F3"], "dropped": ["D2.F1"], "from_docs": ["D2", "D3"], "conflict": null, "resolved_by": "ed_physician (trust 1.0)"}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["N39.0", 0.98], ["B96.20", 0.959], ["G43.009", 0.94], ["N39.41", 0.91]], "dropped": []}
+{"t": 0.037, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "skip", "finding": "D1.F2", "quote": "Denies fever", "why": "negated"}
+{"t": 0.045, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "cascade_accept", "finding": "D3.F3", "quote": "Urinary tract infection due to E. coli", "code": "B96.20", "prob": 0.959, "evidence": 0.708}
+{"t": 0.045, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "cascade_accept", "finding": "D3.F2", "quote": "Urinary tract infection due to E. coli", "code": "N39.0", "prob": 0.98, "evidence": 0.657}
+{"t": 0.045, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "cascade_unsupported", "codes": ["G43.009", "N39.41"], "why": "confident prior code with no grounded finding: not coded, reported in result.prior.unsupported"}
+{"t": 0.045, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "cascade", "accepted": ["B96.20", "N39.0"], "to_agents": 1, "prior_candidates": ["N39.0", "B96.20", "G43.009", "N39.41"]}
+{"t": 0.045, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "plan", "n_findings": 4, "n_workers": 1, "effort": "small"}
+{"t": 0.071, "note_id": "m03_ed_uti_conflict", "agent": "hierarchy_navigator", "action": "navigate", "finding": "D3.F1", "query": "27-year-old with 2 of dysuria", "mode": "offline-heuristic", "top": [["R30.0", 0.596], ["R29.727", -0.075], ["Z3A.27", -0.101], ["Z68.27", -0.186], ["P07.26", -0.197]], "chosen": "R30.0", "prior_candidates": [], "llm_equiv_calls": 2}
+{"t": 0.072, "note_id": "m03_ed_uti_conflict", "agent": "guideline_engine", "action": "check", "issues": [{"code": "R30.0", "rule_id": "SYMPTOM_INTEGRAL", "severity": "block", "message": "routinely part of N39.0", "citation": "OGCR I.B.5", "fix": {"action": "drop"}}]}
+{"t": 0.072, "note_id": "m03_ed_uti_conflict", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"B96.20": ["accepted", 0.98], "N39.0": ["accepted", 0.99], "R30.0": ["rejected", 1.0]}, "repairs": []}
+{"t": 0.074, "note_id": "m03_ed_uti_conflict", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": true, "route": "auto_finalize", "review_codes": []}, "final": ["N39.0", "B96.20"], "review": []}

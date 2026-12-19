@@ -276,6 +276,53 @@ def test_cascade_needs_code_side_support():
     assert not any(e["quote"] == "Diabetes follow-up" for e in acc)
     assert "E11.22" in res["final_codes"]
 
+
+# ---------------------------------------------------------------- multi-document charts
+from medcoding_mas.chart import NoteTypePolicy  # noqa: E402
+from medcoding_mas.schemas import Document  # noqa: E402
+
+
+def _chart(docs, setting="ed"):
+    return Note("acct", "", setting, documents=[Document(f"D{i+1}", t, x) for i, (t, x) in enumerate(docs)])
+
+
+def test_chart_reads_by_trust_and_tags_findings():
+    chart = _chart([("triage", "Chief complaint: burning with urination."),
+                    ("ed_physician", "Assessment:\n1. Urinary tract infection due to E. coli.")])
+    res, audit = CodingTeam().run(chart)
+    assert list(res["documents"]["read"][0]) == ["D2", "ed_physician"]
+    assert {"N39.0", "B96.20"} <= set(res["final_codes"])
+    assert all(f["doc_id"] and f["note_type"] for f in res["findings"].values())
+    assert sum(1 for e in audit.events if e["action"] == "document") == 2
+    assert res["usage"]["model_calls"] >= 2          # one extractor call per document
+
+
+def test_physician_wins_conflict_with_triage():
+    chart = _chart([("triage", "Chief complaint: pneumonia per family."),
+                    ("ed_physician", "Assessment:\n1. No pneumonia.\n2. Acute bronchitis.")])
+    res, audit = CodingTeam().run(chart)
+    merge = [e for e in audit.events if e["action"] == "merge"]
+    assert merge and merge[0]["conflict"] and merge[0]["resolved_by"].startswith("ed_physician")
+    assert not any(c["code"].startswith("J18") for c in res["codes"])
+
+
+def test_nursing_only_diagnosis_is_not_auto_accepted():
+    chart = _chart([("nursing", "Patient states history of hypertension, takes lisinopril."),
+                    ("ed_physician", "Assessment:\n1. Sprain of left ankle, initial encounter.")])
+    res, _ = CodingTeam().run(chart)
+    assert "I10" not in res["final_codes"]
+    i10 = [c for c in res["codes"] if c["code"] == "I10"]
+    assert not i10 or any("NON_PROVIDER_SOURCE" in r for r in i10[0]["reasons"])
+
+
+def test_documents_over_the_limit_send_chart_to_review():
+    docs = [("ed_physician", "Assessment:\n1. Migraine without aura, not intractable.")] + \
+           [("nursing", f"Vital signs stable, check {i}.") for i in range(4)]
+    res, audit = CodingTeam(note_types=NoteTypePolicy(max_documents=2)).run(_chart(docs))
+    assert res["documents"]["read"][0][1] == "ed_physician"      # most trusted read first
+    assert len(res["documents"]["skipped"]) == 3
+    assert res["decision"]["route"] == "human_review" and res["decision"]["documents_skipped"]
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

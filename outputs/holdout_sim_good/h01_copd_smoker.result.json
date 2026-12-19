@@ -15,14 +15,15 @@
         "J44",
         "J44.1"
       ],
-      "decisiveness": 1.0,
+      "decisiveness": 0.948,
       "used_default": false,
-      "source": "navigator",
+      "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 1.0,
+      "confidence": 0.974,
       "status": "accepted",
       "reasons": [
-        "navigator:offline-heuristic"
+        "navigator:classifier-prior",
+        "cascade: prior p=0.948, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -40,15 +41,15 @@
         "F17.21",
         "F17.210"
       ],
-      "decisiveness": 0.926,
+      "decisiveness": 0.924,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.963,
+      "confidence": 0.962,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.926, evidence score 0.86, no navigator call"
+        "cascade: prior p=0.924, evidence score 0.86, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -72,7 +73,7 @@
       "status": "review",
       "reasons": [
         "navigator:offline-heuristic",
-        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['F17.210', 'J44.1']; confirm it is not integral"
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J44.1', 'F17.210']; confirm it is not integral"
       ],
       "anchor_ids": []
     }
@@ -97,7 +98,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -113,7 +118,11 @@
         "acute",
         "exacerbation"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -126,7 +135,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -137,29 +150,42 @@
       "R06.2"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "F17.210",
-        0.926
+        "J44.1",
+        0.948
       ],
       [
-        "J44.1",
-        0.573
+        "E11.9",
+        0.942
+      ],
+      [
+        "F17.210",
+        0.924
+      ],
+      [
+        "F17.211",
+        0.915
       ]
     ],
     "accepted_without_navigator": [
+      "J44.1",
       "F17.210"
     ],
-    "unsupported": []
+    "unsupported": [
+      "E11.9",
+      "F17.211"
+    ]
   },
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 6,
-    "model_calls": 6
+    "offline_equiv_calls": 4,
+    "model_calls": 4
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

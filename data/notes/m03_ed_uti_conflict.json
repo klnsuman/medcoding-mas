@@ -1,0 +1,27 @@
+{
+  "account_id": "m03_ed_uti_conflict",
+  "setting": "ed",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "note_type": "triage",
+      "text": "Chief complaint: burning with urination. Rule out UTI. Denies fever."
+    },
+    {
+      "doc_id": "D2",
+      "note_type": "lab",
+      "text": "Urinalysis: positive leukocyte esterase and nitrite.\nUrine culture: Escherichia coli greater than 100,000 CFU/mL."
+    },
+    {
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "text": "HPI: 27-year-old with 2 days of dysuria and urinary frequency.\nAssessment:\n1. Urinary tract infection due to E. coli.\nPlan: nitrofurantoin for 5 days."
+    }
+  ],
+  "gold_codes": [
+    "N39.0",
+    "B96.20"
+  ],
+  "gold_first": "N39.0",
+  "source": "synthetic, written for this prototype; no real patient data"
+}

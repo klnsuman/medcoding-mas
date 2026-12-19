@@ -1,4 +1,4 @@
-mode=mock  engine=python  prior=none  notes=7
+mode=mock  engine=python  prior=none  notes=9
 note                           auto-accepted                    review                 gold                             route
    h01_copd_smoker             F17.200,J44.1                    R06.2                  F17.210,J44.1                    human_review
    h02_finger_laceration                                        S60.00XA,S61.211A      S61.211A,W26.0XXA                human_review
@@ -7,10 +7,12 @@ OK h04_bronchitis              J20.9                                            
    h05_sepsis_uti              N39.0                            I95.9,R50.9            A41.9,N39.0                      human_review
    h06_gerd_obesity            E66.9,Z71.82                     Z68.45,Z72.4           E66.9,K21.9,Z68.32               human_review
    h07_dm_hyperglycemia        E11.65,Z46.81,Z79.4                                     E11.65,Z79.4                     auto_finalize
+   h08_ed_migraine_multi                                        G43.001                G43.009                          human_review
+   h09_ed_asthma_smoker        F17.200,J45.21                   R06.02                 F17.210,J45.21                   human_review
 
-auto-accepted codes   micro P=0.700 R=0.467 F1=0.560  (tp=7 fp=3 fn=8)
-recall incl. review   R=0.667  (codes a human reviewer gets to see)
-review load           1.29 codes/chart
-auto-finalized charts 2/7, of which exactly correct 1/2
-first-listed correct  5/7
-model calls           50 (7.1/chart, LLM-equivalent, counted offline), 0 tokens
+auto-accepted codes   micro P=0.667 R=0.444 F1=0.533  (tp=8 fp=4 fn=10)
+recall incl. review   R=0.611  (codes a human reviewer gets to see)
+review load           1.22 codes/chart
+auto-finalized charts 2/9, of which exactly correct 1/2
+first-listed correct  6/9
+model calls           65 (7.2/chart, LLM-equivalent, counted offline), 0 tokens

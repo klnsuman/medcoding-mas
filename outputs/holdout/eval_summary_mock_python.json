@@ -2,16 +2,16 @@
   "mode": "mock",
   "engine": "python",
   "prior": "none",
-  "notes": 7,
-  "precision": 0.7,
-  "recall": 0.4666666666666667,
-  "f1": 0.56,
-  "recall_with_review": 0.6666666666666666,
-  "review_codes_per_chart": 1.2857142857142858,
+  "notes": 9,
+  "precision": 0.6666666666666666,
+  "recall": 0.4444444444444444,
+  "f1": 0.5333333333333333,
+  "recall_with_review": 0.6111111111111112,
+  "review_codes_per_chart": 1.2222222222222223,
   "auto_finalized": 2,
   "auto_finalized_exact": 1,
-  "first_listed_correct": 5,
-  "model_calls": 50,
+  "first_listed_correct": 6,
+  "model_calls": 65,
   "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
   "codes_accepted_without_navigator": 0,
@@ -116,6 +116,32 @@
         "Z79.4"
       ],
       "auto_finalize"
+    ],
+    [
+      "h08_ed_migraine_multi",
+      [],
+      [
+        "G43.001"
+      ],
+      [
+        "G43.009"
+      ],
+      "human_review"
+    ],
+    [
+      "h09_ed_asthma_smoker",
+      [
+        "F17.200",
+        "J45.21"
+      ],
+      [
+        "R06.02"
+      ],
+      [
+        "F17.210",
+        "J45.21"
+      ],
+      "human_review"
     ]
   ]
 }

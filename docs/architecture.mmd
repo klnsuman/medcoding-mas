@@ -8,9 +8,9 @@ config:
     fontSize: 18px
 ---
 flowchart TD
-  N[Clinical note] --> X[Evidence Extractor<br/>grounded spans + assertion]
+  N[Chart<br/>one or more documents,<br/>each with a note type] --> X[Evidence Extractor<br/>per document, in parallel<br/>grounded spans + assertion]
   N --> K[Classifier prior, optional<br/>top-k codes + probability]
-  X --> S[Supervisor<br/>assertion policy, cascade gate,<br/>fan-out]
+  X --> S[Supervisor<br/>merge across documents,<br/>assertion policy, cascade gate,<br/>fan-out]
   K --> S
   subgraph P [Parallel hierarchy navigation]
     V[Hierarchy Navigator × N<br/>one per finding]
@@ -26,7 +26,7 @@ flowchart TD
   A -->|Reject<br/>rule + citation| O
   F --> O[Output<br/>result.json + audit JSONL<br/>all codes with evidence,<br/>path, rules, confidence]
   F -->|all accepted| AF([Auto-finalize])
-  F -->|any in review| HR([Human review])
+  F -->|any in review, or a<br/>document skipped| HR([Human review])
 
   classDef agent fill:#e8f0fe,stroke:#3b6fd4,color:#111
   classDef rules fill:#eef7ee,stroke:#3c8c4a,color:#111

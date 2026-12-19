@@ -18,14 +18,15 @@
         "G43.00",
         "G43.009"
       ],
-      "decisiveness": 0.793,
+      "decisiveness": 0.96,
       "used_default": false,
-      "source": "navigator",
+      "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.897,
+      "confidence": 0.98,
       "status": "accepted",
       "reasons": [
-        "navigator:offline-heuristic"
+        "navigator:classifier-prior",
+        "cascade: prior p=0.96, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -55,7 +56,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -68,7 +73,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -86,7 +95,11 @@
         "without aura",
         "without status migrainosus"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -103,7 +116,11 @@
         "not intractable",
         "without status migrainosus"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -118,7 +135,11 @@
       "attributes": [
         "without status migrainosus"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -127,29 +148,26 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "F17.210",
-        0.92
-      ],
-      [
         "G43.009",
-        0.305
+        0.96
       ]
     ],
-    "accepted_without_navigator": [],
-    "unsupported": [
-      "F17.210"
-    ]
+    "accepted_without_navigator": [
+      "G43.009"
+    ],
+    "unsupported": []
   },
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
     "calls": 0,
     "seconds": 0.0,
-    "offline_equiv_calls": 4,
-    "model_calls": 4
+    "offline_equiv_calls": 3,
+    "model_calls": 3
   },
   "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
 }

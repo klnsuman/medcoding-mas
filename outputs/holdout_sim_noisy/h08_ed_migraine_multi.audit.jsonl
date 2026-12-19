@@ -1,0 +1,19 @@
+{"t": 0.026, "note_id": "h08_ed_migraine_multi", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 0}
+{"t": 0.033, "note_id": "h08_ed_migraine_multi", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 2}
+{"t": 0.049, "note_id": "h08_ed_migraine_multi", "agent": "evidence_extractor", "action": "extract", "mode": "offline-heuristic", "n": 3}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "document", "doc_id": "D3", "note_type": "ed_physician", "trust": 1.0, "n_findings": 3}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "document", "doc_id": "D2", "note_type": "nursing", "trust": 0.4, "n_findings": 0}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "document", "doc_id": "D1", "note_type": "triage", "trust": 0.3, "n_findings": 2}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "merge", "concept": "nausea", "kept": ["D3.F1"], "dropped": ["D1.F1"], "from_docs": ["D1", "D3"], "conflict": null, "resolved_by": "ed_physician (trust 1.0)"}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "merge", "concept": "migraine without aura", "kept": ["D3.F2"], "dropped": ["D1.F2"], "from_docs": ["D1", "D3"], "conflict": ["present", "uncertain"], "resolved_by": "ed_physician (trust 1.0)"}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "classifier_prior", "action": "predict", "model": "json", "top": [["F17.210", 0.966], ["G43.009", 0.689]], "dropped": []}
+{"t": 0.05, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "skip", "finding": "D3.F3", "quote": "not intractable", "why": "negated"}
+{"t": 0.065, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "cascade_unsupported", "codes": ["F17.210"], "why": "confident prior code with no grounded finding: not coded, reported in result.prior.unsupported"}
+{"t": 0.065, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "cascade", "accepted": [], "to_agents": 2, "prior_candidates": ["F17.210", "G43.009"]}
+{"t": 0.065, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "plan", "n_findings": 3, "n_workers": 2, "effort": "small"}
+{"t": 0.07, "note_id": "h08_ed_migraine_multi", "agent": "hierarchy_navigator", "action": "navigate", "finding": "D3.F1", "query": "nausea", "mode": "offline-heuristic", "top": [["R11.0", 1.35], ["R11.11", 0.837], ["R11.2", 0.806], ["R11.10", 0.583], ["R11.12", 0.5]], "chosen": "R11.0", "prior_candidates": [], "llm_equiv_calls": 1}
+{"t": 0.082, "note_id": "h08_ed_migraine_multi", "agent": "hierarchy_navigator", "action": "navigate", "finding": "D3.F2", "query": "migraine without aura intractable not intractable without aura", "mode": "offline-heuristic", "top": [["G43.001", 1.019], ["G43.009", 1.019], ["G43.011", 0.857], ["G43.019", 0.857], ["G43.701", 0.839]], "chosen": "G43.001", "prior_candidates": [], "llm_equiv_calls": 1}
+{"t": 0.083, "note_id": "h08_ed_migraine_multi", "agent": "guideline_engine", "action": "check", "issues": [{"code": "R11.0", "rule_id": "SYMPTOM_INTEGRAL", "severity": "block", "message": "routinely part of G43.001", "citation": "OGCR I.B.5", "fix": {"action": "drop"}}]}
+{"t": 0.083, "note_id": "h08_ed_migraine_multi", "agent": "evidence_critic", "action": "skipped", "mode": "offline", "n": 1, "note": "offline mode has no semantic critic; these codes stay in review"}
+{"t": 0.083, "note_id": "h08_ed_migraine_multi", "agent": "arbiter", "action": "decide", "round": 0, "decisions": {"R11.0": ["rejected", 1.0], "G43.001": ["review", 0.7]}, "repairs": []}
+{"t": 0.084, "note_id": "h08_ed_migraine_multi", "agent": "supervisor", "action": "finalize", "decision": {"auto_finalize": false, "route": "human_review", "review_codes": ["G43.001"]}, "final": [], "review": ["G43.001"]}

@@ -43,13 +43,13 @@
       "path": [
         "I12.9"
       ],
-      "decisiveness": 0.956,
+      "decisiveness": 0.985,
       "used_default": false,
       "source": "guideline_rule",
       "rule_ids": [
         "HTN_CKD"
       ],
-      "confidence": 0.978,
+      "confidence": 0.992,
       "status": "accepted",
       "reasons": [
         "combined from I10, I10, N18.31, N18.31"
@@ -80,7 +80,7 @@
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.956, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.985, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -132,7 +132,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -145,7 +149,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -158,7 +166,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -171,7 +183,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -184,7 +200,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F6": {
       "fid": "F6",
@@ -200,7 +220,11 @@
         "chronic",
         "stage 3a"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F7": {
       "fid": "F7",
@@ -216,7 +240,11 @@
         "chronic",
         "stage 3a"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F8": {
       "fid": "F8",
@@ -231,7 +259,11 @@
       "attributes": [
         "stage 3a"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F9": {
       "fid": "F9",
@@ -244,7 +276,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F10": {
       "fid": "F10",
@@ -257,7 +293,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -268,37 +308,38 @@
       "Z79.84"
     ]
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "Z79.84",
-        0.959
+        "N18.31",
+        0.985
       ],
       [
-        "I12.9",
+        "E11.22",
         0.958
       ],
       [
-        "N18.31",
-        0.956
+        "I12.9",
+        0.957
       ],
       [
-        "E10.9",
-        0.944
+        "Z79.84",
+        0.933
       ],
       [
-        "Z79.899",
-        0.94
+        "W26.0XXA",
+        0.921
       ]
     ],
     "accepted_without_navigator": [
       "N18.31"
     ],
     "unsupported": [
-      "Z79.84",
+      "E11.22",
       "I12.9",
-      "E10.9",
-      "Z79.899"
+      "Z79.84",
+      "W26.0XXA"
     ]
   },
   "usage": {

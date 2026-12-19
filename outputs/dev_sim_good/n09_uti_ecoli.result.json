@@ -15,15 +15,15 @@
         "N39",
         "N39.0"
       ],
-      "decisiveness": 0.967,
+      "decisiveness": 0.947,
       "used_default": false,
       "source": "classifier_prior",
       "rule_ids": [],
-      "confidence": 0.984,
+      "confidence": 0.974,
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.967, evidence score 0.66, no navigator call"
+        "cascade: prior p=0.947, evidence score 0.66, no navigator call"
       ],
       "anchor_ids": []
     },
@@ -49,7 +49,7 @@
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.955, evidence score 0.71, no navigator call"
+        "cascade: prior p=0.931, evidence score 0.71, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -80,7 +80,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -93,7 +97,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -106,7 +114,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -119,7 +131,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -132,7 +148,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -141,19 +161,20 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
+        "F41.1",
+        0.958
+      ],
+      [
         "N39.0",
-        0.967
+        0.947
       ],
       [
         "B96.20",
-        0.955
-      ],
-      [
-        "N39.42",
-        0.932
+        0.931
       ]
     ],
     "accepted_without_navigator": [
@@ -161,7 +182,7 @@
       "B96.20"
     ],
     "unsupported": [
-      "N39.42"
+      "F41.1"
     ]
   },
   "usage": {

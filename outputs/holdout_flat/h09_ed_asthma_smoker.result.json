@@ -1,0 +1,211 @@
+{
+  "note_id": "h09_ed_asthma_smoker",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "F17.200",
+      "description": "Nicotine dependence, unspecified, uncomplicated",
+      "finding_ids": [
+        "F6"
+      ],
+      "path": [
+        "5",
+        "F10-F19",
+        "F17",
+        "F17.2",
+        "F17.20",
+        "F17.200"
+      ],
+      "decisiveness": 0.988,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.994,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "R06.02",
+      "description": "Shortness of breath",
+      "finding_ids": [
+        "F1"
+      ],
+      "path": [
+        "18",
+        "R00-R09",
+        "R06",
+        "R06.0",
+        "R06.02"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.9,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J45.21', 'F17.200']; confirm it is not integral"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "F17.200"
+  ],
+  "review_codes": [
+    "R06.02"
+  ],
+  "rejected": [
+    {
+      "code": "R06.2",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "Excludes1 with J45.21 (OGCR I.A.12.a; tabular note at J45)"
+      ]
+    },
+    {
+      "code": "J45.21",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "Excludes1 with R06.2 (OGCR I.A.12.a; tabular note at R06.2)"
+      ]
+    }
+  ],
+  "findings": {
+    "F1": {
+      "fid": "F1",
+      "quote": "shortness of breath",
+      "start": 31,
+      "end": 50,
+      "concept": "shortness of breath",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F2": {
+      "fid": "F2",
+      "quote": "wheezing",
+      "start": 55,
+      "end": 63,
+      "concept": "wheezing",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F3": {
+      "fid": "F3",
+      "quote": "No pneumonia",
+      "start": 136,
+      "end": 148,
+      "concept": "no pneumonia",
+      "assertion": "negated",
+      "section": "impression",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F4": {
+      "fid": "F4",
+      "quote": "45-year-old with asthma presents with wheezing after a cold",
+      "start": 197,
+      "end": 256,
+      "concept": "45-year-old with asthma presents with wheezing after a cold",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F5": {
+      "fid": "F5",
+      "quote": "Mild intermittent asthma with acute exacerbation",
+      "start": 329,
+      "end": 377,
+      "concept": "mild intermittent asthma with acute exacerbation",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute",
+        "mild",
+        "intermittent",
+        "exacerbation"
+      ],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "F6": {
+      "fid": "F6",
+      "quote": "Nicotine dependence",
+      "start": 382,
+      "end": 401,
+      "concept": "nicotine dependence",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "R06.02"
+    ]
+  },
+  "documents": {},
+  "prior": {
+    "top": [],
+    "accepted_without_navigator": [],
+    "unsupported": []
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 8,
+    "model_calls": 8
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}

@@ -48,7 +48,7 @@
       "status": "accepted",
       "reasons": [
         "navigator:classifier-prior",
-        "cascade: prior p=0.988, evidence score 1.00, no navigator call"
+        "cascade: prior p=0.941, evidence score 1.00, no navigator call"
       ],
       "anchor_ids": []
     }
@@ -86,7 +86,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F2": {
       "fid": "F2",
@@ -99,7 +103,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F3": {
       "fid": "F3",
@@ -112,7 +120,11 @@
       "laterality": null,
       "encounter": null,
       "attributes": [],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F4": {
       "fid": "F4",
@@ -130,7 +142,11 @@
         "mild intermittent",
         "stable"
       ],
-      "in_assessment": false
+      "in_assessment": false,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F5": {
       "fid": "F5",
@@ -145,7 +161,11 @@
       "attributes": [
         "right lower lobe"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     },
     "F6": {
       "fid": "F6",
@@ -162,7 +182,11 @@
         "intermittent",
         "uncomplicated"
       ],
-      "in_assessment": true
+      "in_assessment": true,
+      "doc_id": "",
+      "note_type": "",
+      "trust": 1.0,
+      "also_in": []
     }
   },
   "uncoded_findings": [],
@@ -171,27 +195,23 @@
     "route": "auto_finalize",
     "review_codes": []
   },
+  "documents": {},
   "prior": {
     "top": [
       [
-        "J45.20",
-        0.988
-      ],
-      [
         "J18.9",
-        0.986
+        0.942
       ],
       [
-        "J45.51",
-        0.96
+        "J45.20",
+        0.941
       ]
     ],
     "accepted_without_navigator": [
       "J45.20"
     ],
     "unsupported": [
-      "J18.9",
-      "J45.51"
+      "J18.9"
     ]
   },
   "usage": {

@@ -2,24 +2,24 @@
   "mode": "mock",
   "engine": "python",
   "prior": "json:data/priors/sim_noisy.json",
-  "notes": 7,
-  "precision": 0.75,
-  "recall": 0.6,
-  "f1": 0.6666666666666665,
+  "notes": 9,
+  "precision": 0.7857142857142857,
+  "recall": 0.6111111111111112,
+  "f1": 0.6875000000000001,
   "recall_with_review": 0.6666666666666666,
   "review_codes_per_chart": 1.0,
   "auto_finalized": 2,
   "auto_finalized_exact": 1,
-  "first_listed_correct": 5,
-  "model_calls": 40,
+  "first_listed_correct": 6,
+  "model_calls": 51,
   "model_calls_kind": "llm-equivalent (offline, counted)",
   "llm_tokens": 0,
-  "codes_accepted_without_navigator": 7,
+  "codes_accepted_without_navigator": 9,
   "rows": [
     [
       "h01_copd_smoker",
       [
-        "F17.200",
+        "F17.210",
         "J44.1"
       ],
       [
@@ -117,6 +117,32 @@
         "Z79.4"
       ],
       "auto_finalize"
+    ],
+    [
+      "h08_ed_migraine_multi",
+      [],
+      [
+        "G43.001"
+      ],
+      [
+        "G43.009"
+      ],
+      "human_review"
+    ],
+    [
+      "h09_ed_asthma_smoker",
+      [
+        "F17.200",
+        "J45.21"
+      ],
+      [
+        "R06.02"
+      ],
+      [
+        "F17.210",
+        "J45.21"
+      ],
+      "human_review"
     ]
   ]
 }

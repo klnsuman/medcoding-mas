@@ -63,7 +63,7 @@ def main(argv=None):
             others = [c for c in all_gold if c not in gold and c not in out]
             out[rng.choice(others)] = round(rng.uniform(0.90, 0.97), 3)
             stats["decoy"] += 1
-        preds[n["note_id"]] = [{"code": c, "prob": p} for c, p in sorted(out.items(), key=lambda x: -x[1])]
+        preds[n.get("account_id") or n["note_id"]] = [{"code": c, "prob": p} for c, p in sorted(out.items(), key=lambda x: -x[1])]
     os.makedirs(a.out, exist_ok=True)
     path = os.path.join(a.out, f"{a.name}.json")
     with open(path, "w") as f:

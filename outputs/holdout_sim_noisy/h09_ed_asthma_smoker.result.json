@@ -1,0 +1,242 @@
+{
+  "note_id": "h09_ed_asthma_smoker",
+  "setting": "ed",
+  "llm": "mock",
+  "codes": [
+    {
+      "code": "J45.21",
+      "description": "Mild intermittent asthma with (acute) exacerbation",
+      "finding_ids": [
+        "D3.F1",
+        "D3.F2"
+      ],
+      "path": [
+        "10",
+        "J40-J4A",
+        "J45",
+        "J45.2",
+        "J45.21"
+      ],
+      "decisiveness": 0.929,
+      "used_default": false,
+      "source": "classifier_prior",
+      "rule_ids": [],
+      "confidence": 0.965,
+      "status": "accepted",
+      "reasons": [
+        "navigator:classifier-prior",
+        "cascade: prior p=0.929, evidence score 1.00, no navigator call"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "F17.200",
+      "description": "Nicotine dependence, unspecified, uncomplicated",
+      "finding_ids": [
+        "D3.F3"
+      ],
+      "path": [
+        "5",
+        "F10-F19",
+        "F17",
+        "F17.2",
+        "F17.20",
+        "F17.200"
+      ],
+      "decisiveness": 0.988,
+      "used_default": true,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.994,
+      "status": "accepted",
+      "reasons": [
+        "navigator:offline-heuristic"
+      ],
+      "anchor_ids": []
+    },
+    {
+      "code": "R06.02",
+      "description": "Shortness of breath",
+      "finding_ids": [
+        "D1.F1"
+      ],
+      "path": [
+        "18",
+        "R00-R09",
+        "R06",
+        "R06.0",
+        "R06.02"
+      ],
+      "decisiveness": 1.0,
+      "used_default": false,
+      "source": "navigator",
+      "rule_ids": [],
+      "confidence": 0.8,
+      "status": "review",
+      "reasons": [
+        "navigator:offline-heuristic",
+        "SYMPTOM_MAYBE_INTEGRAL: symptom coded alongside definitive diagnoses ['J45.21', 'F17.200']; confirm it is not integral",
+        "NON_PROVIDER_SOURCE: only documented in triage; needs provider documentation"
+      ],
+      "anchor_ids": []
+    }
+  ],
+  "final_codes": [
+    "J45.21",
+    "F17.200"
+  ],
+  "review_codes": [
+    "R06.02"
+  ],
+  "rejected": [],
+  "findings": {
+    "D3.F1": {
+      "fid": "D3.F1",
+      "quote": "45-year-old with asthma presents with wheezing after a cold",
+      "start": 25,
+      "end": 84,
+      "concept": "45-year-old with asthma presents with wheezing after a cold",
+      "assertion": "present",
+      "section": "hpi",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": [
+        "D1"
+      ]
+    },
+    "D3.F2": {
+      "fid": "D3.F2",
+      "quote": "Mild intermittent asthma with acute exacerbation",
+      "start": 157,
+      "end": 205,
+      "concept": "mild intermittent asthma with acute exacerbation",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [
+        "acute",
+        "mild",
+        "intermittent",
+        "exacerbation"
+      ],
+      "in_assessment": true,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "D3.F3": {
+      "fid": "D3.F3",
+      "quote": "Nicotine dependence",
+      "start": 210,
+      "end": 229,
+      "concept": "nicotine dependence",
+      "assertion": "present",
+      "section": "assessment",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "D3",
+      "note_type": "ed_physician",
+      "trust": 1.0,
+      "also_in": []
+    },
+    "D2.F1": {
+      "fid": "D2.F1",
+      "quote": "No pneumonia",
+      "start": 355,
+      "end": 367,
+      "concept": "no pneumonia",
+      "assertion": "negated",
+      "section": "impression",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": true,
+      "doc_id": "D2",
+      "note_type": "radiology",
+      "trust": 0.7,
+      "also_in": []
+    },
+    "D1.F1": {
+      "fid": "D1.F1",
+      "quote": "shortness of breath",
+      "start": 422,
+      "end": 441,
+      "concept": "shortness of breath",
+      "assertion": "present",
+      "section": "chief complaint",
+      "laterality": null,
+      "encounter": null,
+      "attributes": [],
+      "in_assessment": false,
+      "doc_id": "D1",
+      "note_type": "triage",
+      "trust": 0.3,
+      "also_in": []
+    }
+  },
+  "uncoded_findings": [],
+  "decision": {
+    "auto_finalize": false,
+    "route": "human_review",
+    "review_codes": [
+      "R06.02"
+    ]
+  },
+  "documents": {
+    "read": [
+      [
+        "D3",
+        "ed_physician"
+      ],
+      [
+        "D2",
+        "radiology"
+      ],
+      [
+        "D1",
+        "triage"
+      ]
+    ],
+    "skipped": []
+  },
+  "prior": {
+    "top": [
+      [
+        "J45.32",
+        0.963
+      ],
+      [
+        "J45.21",
+        0.929
+      ],
+      [
+        "F17.210",
+        0.538
+      ]
+    ],
+    "accepted_without_navigator": [
+      "J45.21"
+    ],
+    "unsupported": [
+      "J45.32"
+    ]
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 0,
+    "seconds": 0.0,
+    "offline_equiv_calls": 8,
+    "model_calls": 8
+  },
+  "kb": "simple_icd_10_cm 1.5.0 (CDC/NCHS ICD-10-CM tabular list)"
+}
