@@ -1,0 +1,116 @@
+[
+  {
+    "agent": "extractor",
+    "before": {
+      "dev": {
+        "n": 14,
+        "precision": 0.968,
+        "recall": 0.968,
+        "f1": 0.968,
+        "mean_score": 0.964
+      },
+      "holdout": {
+        "n": 9,
+        "precision": 0.455,
+        "recall": 0.556,
+        "f1": 0.5,
+        "mean_score": 0.487
+      }
+    },
+    "after": {
+      "dev": {
+        "n": 14,
+        "precision": 0.968,
+        "recall": 0.968,
+        "f1": 0.968,
+        "mean_score": 0.964
+      },
+      "holdout": {
+        "n": 9,
+        "precision": 0.455,
+        "recall": 0.556,
+        "f1": 0.5,
+        "mean_score": 0.487
+      }
+    },
+    "kept": false,
+    "changed": false,
+    "path": null
+  },
+  {
+    "agent": "navigator",
+    "before": {
+      "dev": {
+        "n": 47,
+        "precision": 0.979,
+        "recall": 0.979,
+        "f1": 0.979,
+        "mean_score": 0.979
+      },
+      "holdout": {
+        "n": 20,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f1": 0.7,
+        "mean_score": 0.775
+      }
+    },
+    "after": {
+      "dev": {
+        "n": 47,
+        "precision": 0.979,
+        "recall": 0.979,
+        "f1": 0.979,
+        "mean_score": 0.979
+      },
+      "holdout": {
+        "n": 20,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f1": 0.7,
+        "mean_score": 0.775
+      }
+    },
+    "kept": false,
+    "changed": false,
+    "path": null
+  },
+  {
+    "agent": "critic",
+    "before": {
+      "dev": {
+        "n": 44,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_score": 0.659
+      },
+      "holdout": {
+        "n": 28,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_score": 0.393
+      }
+    },
+    "after": {
+      "dev": {
+        "n": 44,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_score": 0.659
+      },
+      "holdout": {
+        "n": 28,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_score": 0.393
+      }
+    },
+    "kept": false,
+    "changed": false,
+    "path": null
+  }
+]

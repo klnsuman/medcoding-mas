@@ -191,6 +191,16 @@ inside the employer's own environment.
 (LLM critic only), debate rounds instead of targeted critic, exclude instead of route. Report F1, review load and
 cost for each, so every agent earns its place.
 
+**Prompt tuning (GEPA).** Each agent prompt is tuned on its own with GEPA (`python -m medcoding_mas tune`), so a
+gain or loss can be traced to one agent. The metric for each agent returns a score and written feedback: what
+was missed, what was extra, which child was chosen over which and why, which quote was not in the note. GEPA's
+reflection model reads that feedback, which is what lets it learn coding rules (episode of care, laterality,
+"unspecified" defaults) from a few dozen examples instead of thousands of rollouts. Guard rails: the held-out
+split is never shown to GEPA, a tuned prompt is kept only if neither dev nor held-out F1 drops, and tuning
+changes instructions only, so grounding and the closed candidate list still hold. With 14 synthetic dev charts
+GEPA will mostly memorise their wording; tune on a few hundred real labelled charts per agent and re-check on a
+held-out month before switching a prompt on. Re-tune when the model, the code set or the documentation mix changes.
+
 **Process.** Freeze heuristics and prompts before scoring a held-out split (this repo's own dev vs held-out gap
 shows why); add every production miss as a regression note; rerun rule tests on each guideline release.
 
@@ -245,6 +255,11 @@ Each group is a job for the LLM extractor and navigator plus the full Index, whi
     win a conflict, never auto-accept a diagnosis only a nurse or triage note states, and send the chart to
     review if any document went unread. The trust order is configuration, owned by the coding team.
 
+12. **"How do you tune three agent prompts without them fighting each other?"** One agent at a time, each against
+    its own metric, with the others fixed; then an end-to-end eval on the held-out split before switching any
+    prompt on. GEPA's written feedback per example (not just a score) is what makes small labelled sets usable,
+    and the keep rule (no drop on dev or held-out) stops a prompt that only learned the dev notes.
+
 ## 10. References (public)
 
 - Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (orchestrator–worker, parallel subagents, effort scaling)
@@ -254,4 +269,5 @@ Each group is a job for the LLM extractor and navigator plus the full Index, whi
 - [Automated clinical coding using off-the-shelf large language models](https://arxiv.org/abs/2310.06552) (tree search over the ICD hierarchy)
 - [Large language models are good medical coders, if provided with tools](https://arxiv.org/abs/2407.12849) (Retrieve-Rank)
 - [Hybrid-Code v2: neuro-symbolic verification for ICD-10 coding](https://arxiv.org/abs/2512.23743)
+- Agrawal et al., [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457) (ICLR 2026); implemented as `dspy.GEPA`
 - CDC/NCHS ICD-10-CM files and the ICD-10-CM Official Guidelines for Coding and Reporting (public domain)

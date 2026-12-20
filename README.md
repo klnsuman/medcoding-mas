@@ -27,7 +27,8 @@ python -m medcoding_mas run  data/notes/n05_hf_htn_ckd.json
 python -m medcoding_mas eval data/notes                       # 11 dev notes
 python -m medcoding_mas eval data/notes_holdout               # 7 held-out notes
 python -m medcoding_mas eval data/notes --engine langgraph    # same nodes as a LangGraph StateGraph
-python tests/test_core.py                                     # or: python -m pytest -q tests
+python -m pytest -q tests                                     # or: python tests/test_core.py; python tests/test_tuning.py
+python -m medcoding_mas tune --agent all --dry-run            # GEPA prompt tuning loop, offline (pip install dspy)
 
 # classifier cascade (see below)
 python -m medcoding_mas eval data/notes_holdout --prior json:data/priors/sim_good.json
@@ -140,6 +141,47 @@ Read these with care:
 
 Full table: `outputs/cascade_report.md`; per-chart results and audits in `outputs/<set>_<prior>/`.
 
+## Prompt tuning with GEPA
+
+The Extractor, Navigator and Critic prompts are hand-written. `python -m medcoding_mas tune` tunes each one
+separately with [GEPA](https://arxiv.org/abs/2507.19457) through DSPy: the task model answers, a metric scores
+the answer and writes feedback in coding terms ("missed E11.22", "chose K35.890, correct is K35.80: right
+category, wrong level of detail", "quote not found in the note"), and a reflection model rewrites the prompt
+from those failures. Pareto selection keeps prompts that win on different examples.
+
+```bash
+pip install dspy                                       # GEPA ships with DSPy 3.x
+export MEDCODING_LLM=anthropic MEDCODING_MODEL=<claude-model-id>   # or the AZURE_OPENAI_* variables
+python -m medcoding_mas tune --agent all               # light budget; --auto medium|heavy, or --max-metric-calls N
+python -m medcoding_mas tune --agent navigator --dev data/notes my_charts/dev --holdout my_charts/test
+python -m medcoding_mas tune --agent all --dry-run     # no model: runs the whole loop offline
+```
+
+| Agent | Example | Metric (micro P/R/F1) |
+|---|---|---|
+| Extractor | one chart; the exact message the agent sends | gold codes reached end to end: the findings go through the navigator and guideline engine |
+| Navigator | one finding with its closed candidate list | chosen leaf vs the labelled leaf (for a combined code such as I12.9, the label is the part the navigator picks, I10) |
+| Critic | one proposed code with its evidence and concern | catching codes that are not in the gold set |
+
+How the result is used:
+
+- Dev charts are GEPA's training and validation set; held-out charts are never shown to it and are scored
+  before and after.
+- A tuned prompt is **kept only if neither dev nor held-out F1 drops**. Kept prompts go to
+  `prompts/tuned/<agent>.json` with their scores, models and a hash of the base prompt; others go to
+  `prompts/tuned/rejected/` for reading.
+- At run time `MEDCODING_PROMPTS=auto` (default) uses a kept prompt when one exists, `base` ignores them,
+  `tuned` requires them. Every agent call records which prompt it used in the audit trail.
+- Tuning changes the instructions only. The message format, the JSON contract, grounding and the closed
+  candidate list stay in code, so a tuned prompt cannot make an agent return an invented code.
+- The task model follows the same environment variables as `llm.py`; DSPy calls it through its own client.
+  `MEDCODING_TUNE_LM` and `MEDCODING_REFLECTION_LM` take DSPy model strings to override either model.
+
+**Overfitting warning.** 14 synthetic dev charts are far too few to tune on: GEPA will learn their wording.
+Use this repo's notes only to check that the loop works. Real tuning belongs on your own labelled charts, with
+a held-out split of a few hundred, inside your own environment. No tuned prompts are committed, because no
+model was available when this was built; `outputs/tuning_dryrun/tuning_report.json` is the offline dry run.
+
 ## What was verified, and what was not
 
 Verified in the sandbox (no API key was available, so no live model calls were made):
@@ -153,6 +195,9 @@ Verified in the sandbox (no API key was available, so no live model calls were m
   documents route the chart to review).
 - The LLM code paths run with a scripted stub model: an invented quote is dropped by grounding, an invented
   code is caught by the closed-world check, and usage is counted.
+- GEPA tuning (5 more tests, 26 in all): the prompt registry modes, the per-agent datasets and labels, the
+  metrics and their feedback, a full GEPA dry run with DSPy's `DummyLM` (no model), and a run that shows the
+  agent sends the tuned prompt and logs it. A real tuning run was not possible without a key.
 - The Claude and Azure OpenAI adapters were exercised through the real SDKs against a fake HTTP transport:
   request shape (`output_config.effort`, `fallbacks`, JSON mode) and response parsing are checked. That test
   skips itself when the SDKs are not installed, and they were not installed for the cascade build.
@@ -180,6 +225,8 @@ medcoding_mas/
   text.py          sections, NegEx-style assertion, laterality/episode/attributes, span grounding
   guidelines.py    deterministic guideline engine: combinations, checks (with citations), sequencing
   llm.py           pluggable LLM (mock | anthropic | azure), JSON parsing, per-chart Budget
+  prompts.py       base prompts, tuned-prompt loading (MEDCODING_PROMPTS), save with scores
+  tuning/          GEPA tuning: datasets.py (per-agent examples), metrics.py (score + feedback), gepa_tune.py
   prior.py         classifier prior for the cascade: interface, JsonPrior, KnnPrior stand-in, CascadeConfig
   chart.py         multi-document charts: note-type trust policy (placeholder values), reading plan, merging
   agents/
@@ -189,7 +236,7 @@ medcoding_mas/
     arbiter.py     confidence, accept / repair / review / reject, chart-level route
   orchestrator.py  Supervisor graph: python engine and LangGraph engine over the same nodes
   audit.py         append-only JSONL audit trail
-  cli.py           run / eval / cascade-report
+  cli.py           run / eval / cascade-report / tune
 data/
   index_seed.json  46-entry stand-in for the CDC Alphabetic Index (the sandbox could not download the real one)
   notes/           11 synthetic dev notes + 3 multi-document ED charts (m01-m03), with gold codes
@@ -199,7 +246,8 @@ scripts/
   simulate_prior.py  writes the simulated priors
 docs/              architecture diagrams, overview and detailed (Mermaid source + PNG)
 outputs/           results, audit trails and eval reports from the runs above
-tests/test_core.py
+prompts/tuned/     kept tuned prompts (none committed yet)
+tests/test_core.py, tests/test_tuning.py
 ```
 
 ## Known limits

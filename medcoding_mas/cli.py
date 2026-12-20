@@ -147,6 +147,10 @@ def cmd_cascade_report(args):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["tune"]:                       # GEPA prompt tuning has its own options
+        from .tuning.gepa_tune import main as tune_main
+        return tune_main(argv[1:])
     ap = argparse.ArgumentParser(prog="medcoding_mas")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
@@ -155,6 +159,7 @@ def main(argv=None):
     e.add_argument("dir")
     c = sub.add_parser("cascade-report")
     c.add_argument("dirs", nargs="+")
+    sub.add_parser("tune", help="GEPA prompt tuning (see: python -m medcoding_mas tune --help)")
     for x in (r, e, c):
         x.add_argument("--engine", choices=["python", "langgraph"], default="python")
         x.add_argument("--out", default="outputs")

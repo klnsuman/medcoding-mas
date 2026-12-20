@@ -25,3 +25,6 @@ credentials*
 .vscode/
 .idea/
 .DS_Store
+
+# GEPA run state (large; the summary is tuning_report.json)
+gepa_logs/

@@ -5,3 +5,5 @@ langgraph>=0.2
 # Optional LLM providers (pick one; offline mock mode needs neither)
 anthropic>=0.70
 openai>=1.40
+# Optional: GEPA prompt tuning (python -m medcoding_mas tune)
+dspy>=3.0

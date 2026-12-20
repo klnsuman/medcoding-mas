@@ -12,23 +12,12 @@ import os
 import re
 
 from ..kb import ICD10KB, expand_abbrev, tokenize
+from ..prompts import BASE_PROMPTS, get_prompt, prompt_source
 from ..llm import BaseLLM, Budget
 from ..schemas import Finding, Note
 from .. import text as T
 
-SYSTEM = """You are the Evidence Extractor on a medical coding team (ICD-10-CM).
-Read the clinical note and list every item that could be coded: diagnoses, symptoms, injuries
-(with mechanism / external cause), long-term drug use, devices, and personal or family history.
-Rules:
-- `quote`: copy the exact words from the note (short, verbatim). Never paraphrase in `quote`.
-- `concept`: the condition phrased like an ICD-10-CM index entry, carrying every documented detail
-  (type, stage, acuity, organism, laterality, episode of care). Add nothing that is not documented.
-- `assertion`: present | negated | uncertain | historical | family.
-- `laterality`: right | left | bilateral | null. `encounter`: initial | subsequent | sequela | null.
-- `in_assessment`: true if the item is a diagnosis in the assessment/impression.
-Do not assign codes.
-JSON shape: {"findings": [{"quote": str, "concept": str, "assertion": str, "laterality": str|null,
- "encounter": str|null, "attributes": [str], "in_assessment": bool}]}"""
+SYSTEM = BASE_PROMPTS["extractor"]   # base prompt; at run time get_prompt() may return a tuned one
 
 # words that only modify a neighbouring condition ("right lower lobe", "stable", "recurrent")
 MODIFIER_TOKENS = set("""right left bilateral lower upper middle lobe lobes stable mild moderate severe acute chronic
@@ -76,12 +65,18 @@ class EvidenceExtractor:
         return findings
 
     # ---------------- LLM path ----------------
-    def _llm(self, note: Note, budget: Budget, audit) -> list[Finding]:
-        user = f"Setting: {note.setting}\n\nNOTE:\n{note.text}"
-        data, usage = self.llm.complete_json(SYSTEM, user, budget=budget, effort="medium")
+    @staticmethod
+    def user_message(note: Note) -> str:
+        return f"Setting: {note.setting}\n\nNOTE:\n{note.text}"
+
+    @staticmethod
+    def parse_findings(note: Note, data: dict) -> tuple[list[Finding], list[str]]:
+        """Turn the model's JSON into grounded Findings. Quotes not found in the note are dropped."""
         out, dropped = [], []
         hint = 0
-        for i, item in enumerate(data.get("findings", [])):
+        for i, item in enumerate(data.get("findings", []) if isinstance(data, dict) else []):
+            if not isinstance(item, dict):
+                continue
             q = (item.get("quote") or "").strip()
             span = T.ground(note.text, q, hint)
             if not span:
@@ -100,8 +95,14 @@ class EvidenceExtractor:
             if det != llm_assert:
                 f.attributes.append(f"assertion_disagreement:{det}")
             out.append(f)
+        return out, dropped
+
+    def _llm(self, note: Note, budget: Budget, audit) -> list[Finding]:
+        data, usage = self.llm.complete_json(get_prompt("extractor"), self.user_message(note), budget=budget,
+                                             effort="medium")
+        out, dropped = self.parse_findings(note, data)
         audit.log(self.name, "extract", mode=self.llm.name, n=len(out), ungrounded_dropped=dropped,
-                  usage=usage.__dict__)
+                  usage=usage.__dict__, prompt=prompt_source("extractor"))
         return out
 
     # ---------------- offline heuristic path ----------------

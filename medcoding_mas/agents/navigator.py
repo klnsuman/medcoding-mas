@@ -14,20 +14,14 @@ from __future__ import annotations
 import re
 
 from ..kb import DEFAULT_TOKENS, ICD10KB, expand_abbrev, tokenize
+from ..prompts import BASE_PROMPTS, get_prompt, prompt_source
 from ..llm import BaseLLM, Budget
 from ..schemas import CodeChoice, Finding
 from .extractor import index_lookup
 
 SUBTREE_MAX = 40
 
-SYSTEM = """You are the Hierarchy Navigator on an ICD-10-CM coding team.
-You get ONE finding with its exact evidence from the note, plus a closed list of candidate codes from the
-ICD-10-CM tabular list (with their parent descriptions). Pick the single most specific code that the
-evidence fully supports.
-Rules: never assume detail the note does not state; if the note lacks the detail a more specific code
-needs, choose the 'unspecified' option. Respect laterality and 7th character (episode of care).
-If none fits, answer code "NONE".
-JSON shape: {"code": str, "confidence": number 0-1, "rationale": str, "missing_detail": str|null}"""
+SYSTEM = BASE_PROMPTS["navigator"]   # base prompt; at run time get_prompt() may return a tuned one
 
 
 class HierarchyNavigator:
@@ -154,26 +148,39 @@ class HierarchyNavigator:
                           decisiveness=round(decisive, 3), used_default=used_default,
                           reasons=[r for r in (rationale, f"navigator:{mode}") if r])
 
+    @staticmethod
+    def evidence_text(f: Finding, setting: str) -> str:
+        return (f"Finding: {f.quote!r} (assertion={f.assertion}, laterality={f.laterality}, "
+                f"episode={f.encounter}, details={f.attributes})\nNormalised: {f.concept}\nSetting: {setting}")
+
+    def flat_view(self, f: Finding, setting: str) -> tuple[str, list[str], list[tuple[float, str]]]:
+        """The single-call (flat) prompt this finding would get: (user message, closed option list, ranking).
+        Used by the GEPA tuner so it scores exactly the message format the agent sends."""
+        query = self.query_for(f)
+        cands, from_index, entry = self.candidates(f, query, set())
+        ranked = sorted(((self.score(query, c, from_index, entry), c) for c in cands), key=lambda x: (-x[0], x[1]))
+        options = self._shortlist(ranked, None)
+        return f"{self.evidence_text(f, setting)}\n\nCandidates:\n{self._render(options)}", options, ranked
+
     def _render(self, codes: list[str]) -> str:
         return "\n".join(f"- {c}: {self.kb.full_text(c)}" for c in codes)
 
     def _llm(self, f: Finding, query: str, ranked, budget: Budget, audit, setting: str,
              extra: list[str] | None = None) -> CodeChoice | None:
-        evidence = (f"Finding: {f.quote!r} (assertion={f.assertion}, laterality={f.laterality}, "
-                    f"episode={f.encounter}, details={f.attributes})\nNormalised: {f.concept}\nSetting: {setting}")
+        evidence = self.evidence_text(f, setting)
         shortlist = self._shortlist(ranked, extra)
         # If the shortlist spans one small subtree, show it flat; otherwise descend category -> leaf.
         cats = sorted({self.kb.category(c) for c in shortlist})
         if len(shortlist) <= SUBTREE_MAX and len(cats) <= 6:
             options = shortlist
-            data, usage = self.llm.complete_json(SYSTEM, f"{evidence}\n\nCandidates:\n{self._render(options)}",
+            data, usage = self.llm.complete_json(get_prompt("navigator"), f"{evidence}\n\nCandidates:\n{self._render(options)}",
                                                  budget=budget, effort="low")
             steps = [("flat", len(options))]
         else:
             # level 1: choose a category, level 2+: choose a child until a leaf
             node_opts = cats[:15]
             data, usage = self.llm.complete_json(
-                SYSTEM, f"{evidence}\n\nPick the best CATEGORY first (answer one of these codes):\n{self._render(node_opts)}",
+                get_prompt("navigator"), f"{evidence}\n\nPick the best CATEGORY first (answer one of these codes):\n{self._render(node_opts)}",
                 budget=budget, effort="low")
             node = data.get("code")
             steps = [("category", len(node_opts))]
@@ -181,7 +188,7 @@ class HierarchyNavigator:
                 kids = [k for k in self.kb.children(node) if self.kb.valid(k)]
                 leaves = self.kb.leaf_descendants(node)
                 node_opts = list(leaves) if len(leaves) <= SUBTREE_MAX else kids
-                data, u2 = self.llm.complete_json(SYSTEM, f"{evidence}\n\nCandidates:\n{self._render(node_opts)}",
+                data, u2 = self.llm.complete_json(get_prompt("navigator"), f"{evidence}\n\nCandidates:\n{self._render(node_opts)}",
                                                   budget=budget, effort="low")
                 usage.add(u2)
                 steps.append(("descend", len(node_opts)))
@@ -202,5 +209,5 @@ class HierarchyNavigator:
         if data.get("missing_detail"):
             choice.reasons.append(f"missing detail: {data['missing_detail']}")
         audit.log(self.name, "navigate", finding=f.fid, query=query, mode=self.llm.name, chosen=code,
-                  steps=steps, usage=usage.__dict__)
+                  steps=steps, usage=usage.__dict__, prompt=prompt_source("navigator"))
         return choice
